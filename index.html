@@ -2240,7 +2240,18 @@ async function init(){
 
   // Service Worker registreren
   if('serviceWorker' in navigator){
-    navigator.serviceWorker.register('sw.js').catch(()=>{});
+    // Nieuwe versie geactiveerd → één keer herladen (niet bij allereerste installatie)
+    const hadController=!!navigator.serviceWorker.controller;
+    let herladen=false;
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{
+      if(!hadController||herladen) return;
+      herladen=true; location.reload();
+    });
+    navigator.serviceWorker.register('sw.js').then(reg=>{
+      reg.update();
+      // Een app op het beginscherm blijft vaak open op de achtergrond: check bij terugkeren
+      document.addEventListener('visibilitychange',()=>{ if(!document.hidden) reg.update(); });
+    }).catch(()=>{});
   }
 }
 

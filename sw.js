@@ -1,5 +1,5 @@
 /* Service Worker — Bart's Cellar */
-const CACHE = 'bartscellar-v2';
+const CACHE = 'bartscellar-v3';
 const FILES = ['./index.html', './wijndata.js', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', e => {
