@@ -1,6 +1,6 @@
 /* Service Worker — Bart's Cellar */
-const CACHE = 'bartscellar-v1';
-const FILES = ['./index.html', './manifest.json', './icon.svg'];
+const CACHE = 'bartscellar-v2';
+const FILES = ['./index.html', './wijndata.js', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
@@ -14,8 +14,16 @@ self.addEventListener('activate', e => {
   self.clients.claim();
 });
 
+// Netwerk eerst (zodat updates direct binnenkomen), cache als offline
 self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET') return;
   e.respondWith(
-    caches.match(e.request).then(r => r || fetch(e.request).catch(() => caches.match('./index.html')))
+    fetch(e.request)
+      .then(r => {
+        const kopie = r.clone();
+        caches.open(CACHE).then(c => c.put(e.request, kopie));
+        return r;
+      })
+      .catch(() => caches.match(e.request).then(r => r || caches.match('./index.html')))
   );
 });
