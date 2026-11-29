@@ -1,0 +1,11 @@
+naam;wijnhuis;jaargang;druif;land;regio;kleur;aantal;aankoopprijs;waarde;drinken_vanaf;drinken_tot;locatie
+Château Margaux;Château Margaux;2018;Cabernet Sauvignon;Frankrijk;Bordeaux;rood;6;120;180;2025;2040;Rek A vak 1
+Barolo Riserva;Giacomo Conterno;2017;Nebbiolo;Italië;Piemonte;rood;3;85;120;2026;2038;Rek A vak 2
+Pouilly-Fumé;Didier Dagueneau;2021;Sauvignon Blanc;Frankrijk;Loire;wit;4;45;55;2022;2028;Rek B vak 1
+Dom Pérignon;Moët & Chandon;2013;Pinot Noir / Chardonnay;Frankrijk;Champagne;mousserend;2;180;220;2023;2033;Rek C vak 1
+Sauternes;Château d'Yquem;2016;Sémillon;Frankrijk;Bordeaux;dessert;1;250;320;2026;2060;Rek C vak 2
+Chablis Premier Cru;William Fèvre;2020;Chardonnay;Frankrijk;Bourgogne;wit;5;38;45;2022;2030;Rek B vak 2
+Brunello di Montalcino;Biondi-Santi;2016;Sangiovese;Italië;Toscane;rood;2;160;200;2026;2045;Rek A vak 3
+Côtes de Provence Rosé;Château d'Esclans;2022;Grenache;Frankrijk;Provence;rose;8;22;25;2023;2025;Rek B vak 3
+Rioja Reserva;La Rioja Alta;2016;Tempranillo;Spanje;Rioja;rood;4;28;38;2022;2032;Rek A vak 4
+Riesling Spätlese;Dr. Loosen;2020;Riesling;Duitsland;Moezel;wit;3;25;30;2022;2032;Rek B vak 4

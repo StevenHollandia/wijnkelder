@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" rx="230" fill="#0D0005"/>
+  <!-- Wine rack background -->
+  <rect x="80" y="380" width="864" height="560" rx="20" fill="#1A0810"/>
+  <!-- Rack lines -->
+  <rect x="80" y="490" width="864" height="8" rx="4" fill="#2D1020" opacity="0.8"/>
+  <rect x="80" y="620" width="864" height="8" rx="4" fill="#2D1020" opacity="0.8"/>
+  <rect x="80" y="750" width="864" height="8" rx="4" fill="#2D1020" opacity="0.8"/>
+  <!-- Wine bottle 1 -->
+  <g transform="translate(220,180)">
+    <rect x="30" y="0" width="44" height="52" rx="8" fill="#9B1B30"/>
+    <rect x="10" y="52" width="84" height="300" rx="16" fill="#7A1525"/>
+    <rect x="10" y="140" width="84" height="12" fill="#5C0F1C"/>
+    <rect x="22" y="165" width="60" height="80" rx="6" fill="#F5E6C8" opacity="0.9"/>
+    <rect x="30" y="175" width="44" height="5" rx="2" fill="#9B1B30"/>
+    <rect x="34" y="185" width="36" height="4" rx="2" fill="#9B1B30" opacity="0.6"/>
+    <rect x="34" y="193" width="36" height="4" rx="2" fill="#9B1B30" opacity="0.4"/>
+  </g>
+  <!-- Wine bottle 2 -->
+  <g transform="translate(390,160)">
+    <rect x="30" y="0" width="44" height="52" rx="8" fill="#8B6914"/>
+    <rect x="10" y="52" width="84" height="320" rx="16" fill="#6B5010"/>
+    <rect x="10" y="145" width="84" height="12" fill="#4A3808"/>
+    <rect x="22" y="170" width="60" height="80" rx="6" fill="#F5E6C8" opacity="0.85"/>
+    <rect x="30" y="180" width="44" height="5" rx="2" fill="#8B6914"/>
+    <rect x="34" y="190" width="36" height="4" rx="2" fill="#8B6914" opacity="0.5"/>
+  </g>
+  <!-- Wine bottle 3 -->
+  <g transform="translate(560,170)">
+    <rect x="30" y="0" width="44" height="52" rx="8" fill="#9B1B30"/>
+    <rect x="10" y="52" width="84" height="310" rx="16" fill="#8B1A30"/>
+    <rect x="10" y="142" width="84" height="12" fill="#6B1025"/>
+    <rect x="22" y="165" width="60" height="80" rx="6" fill="#F5E6C8" opacity="0.9"/>
+    <rect x="30" y="175" width="44" height="5" rx="2" fill="#9B1B30"/>
+    <rect x="34" y="185" width="36" height="4" rx="2" fill="#9B1B30" opacity="0.6"/>
+  </g>
+  <!-- Glow under bottles -->
+  <ellipse cx="512" cy="390" rx="300" ry="20" fill="#9B1B30" opacity="0.15"/>
+</svg>
