@@ -232,6 +232,8 @@ a{color:var(--goud);text-decoration:none}
 .finput.naam{font-family:var(--f-disp);font-weight:500;font-size:24px}
 .finput-l{flex:1;font-size:17px;line-height:1.5;padding:12px 0;text-align:left;width:100%}
 .finfo{font-size:15px;color:var(--rook);padding:8px 0 0;line-height:1.4}
+#sheet-add{z-index:206}
+#sheet-add.wens .alleen-kelder{display:none}
 .rekvak{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
 .rekvak .frow{gap:8px}
 .rekvak .flbl{min-width:0}
@@ -446,6 +448,41 @@ a{color:var(--goud);text-decoration:none}
 .as-btn.red{background:var(--ecrin);color:var(--perk)}
 .as-btn.cancel{color:var(--rook);font-family:var(--f-disp);font-style:italic;font-variant-caps:normal;letter-spacing:0;font-size:20px}
 
+/* VERLANGLIJST */
+.wensregel{width:100%;min-height:60px;margin:-4px 0 14px;padding:6px 0;border-top:1px solid var(--lijn2);border-bottom:1px solid var(--lijn2);display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left}
+.wensregel svg{width:24px;height:24px;color:var(--goud)}
+.wensregel .t{display:block;font-family:var(--f-disp);font-weight:600;font-size:20px;line-height:24px}
+.wensregel .s{display:block;font-size:15px;line-height:20px;color:var(--rook)}
+.wensregel .pijl{font-family:var(--f-disp);font-size:24px;color:var(--goud)}
+.wens-rij{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:14px;align-items:center;min-height:68px;padding:8px 0;border-bottom:1px solid var(--lijn2);cursor:pointer;width:100%;text-align:left}
+.wens-rij:active{background:var(--kelder)}
+.wens-rij .prijs{font-family:var(--f-disp);font-weight:500;font-size:20px;color:var(--lgoud);white-space:nowrap}
+.keuze{position:fixed;inset:0;z-index:420;display:none;flex-direction:column;justify-content:flex-end}
+.keuze.on{display:flex}
+.keuze .as-backdrop{position:absolute;inset:0;background:rgba(5,3,3,.7)}
+.as-btn.goud{background:var(--goud);color:var(--zwart)}
+.as-btn.lijn{border:1px solid var(--goud);color:var(--goud)}
+.as-btn.rood{border:1px solid rgba(180,52,74,.6);color:#E0A397}
+.seg.seg2{grid-template-columns:repeat(2,1fr);margin-top:0}
+
+/* KALENDER */
+.kal-kop{display:flex;align-items:center;justify-content:space-between;margin:4px 0 8px}
+.kal-kop h2{font-family:var(--f-disp);font-weight:500;font-size:26px;text-transform:capitalize}
+.kal-nav{width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-family:var(--f-disp);font-size:30px;color:var(--goud)}
+.kal-nav:disabled{opacity:.25}
+.kal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--lijn)}
+.kal-wd{text-align:center;font-variant-caps:all-small-caps;letter-spacing:.08em;font-size:14px;color:var(--rook);padding:8px 0 6px}
+.kal-dag{height:52px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;padding-top:7px;font-family:var(--f-disp);font-size:19px;color:var(--rook3);border-radius:2px;position:relative}
+.kal-dag.heeft{color:var(--perk);cursor:pointer}
+.kal-r{display:flex;gap:4px;height:7px;align-items:center}
+.kal-r i{width:6px;height:6px;background:var(--goud);transform:rotate(45deg)}
+.kal-dag.vandaag{color:var(--goud);font-weight:600}
+.kal-dag.gekozen{background:var(--kelder);box-shadow:inset 0 0 0 1px var(--lijn3)}
+.kal-leeg{height:52px}
+.kal-sam{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 2px;font-family:var(--f-disp);font-style:italic;font-size:18px;color:var(--rook)}
+.kal-sam .mini{font-family:var(--f-tekst);font-style:normal}
+.kal-dagtitel{font-family:var(--f-disp);font-style:italic;font-weight:500;font-size:21px;color:var(--goud);padding:18px 0 2px;border-bottom:1px solid rgba(200,165,100,.35)}
+
 /* MISC */
 #backup-import,#csv-import{display:none}
 .mb16{height:16px}.mb32{height:32px}
@@ -575,6 +612,11 @@ a{color:var(--goud);text-decoration:none}
           <div class="sum-s"><span class="sum-v" id="sum-nu">0</span><span class="sum-l">Nu drinken</span></div>
         </div>
       </section>
+      <button class="wensregel" onclick="openWensen()" id="wensregel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 H20 V20.5 H4 Z M3 6.5 H21 V9.5 H3 Z M12 6.5 V20.5 M12 6.5 C10 3 6.5 3.2 7 5.2 C7.4 6.5 12 6.5 12 6.5 C12 6.5 16.6 6.5 17 5.2 C17.5 3.2 14 3 12 6.5" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span><span class="t">Verlanglijst</span><span class="s" id="wens-sub">Wensen voor cadeaus</span></span>
+        <span class="pijl" aria-hidden="true">›</span>
+      </button>
       <div class="chips" id="color-filters" role="group" aria-label="Filter op soort">
         <button class="chip on" data-color="" onclick="setFilter(this,'')">Alles</button>
         <button class="chip" data-color="rood" onclick="setFilter(this,'rood')"><span class="cdot rood"></span>Rood</button>
@@ -639,7 +681,12 @@ a{color:var(--goud);text-decoration:none}
         <h1>Proefnotities</h1>
         <p>Herinneringen per fles.</p>
       </div>
+      <div class="seg seg2" role="tablist" aria-label="Weergave">
+        <button id="pn-seg-lijst" class="on" onclick="pnWeergave('lijst')" role="tab">Notities</button>
+        <button id="pn-seg-kal" onclick="pnWeergave('kal')" role="tab">Kalender</button>
+      </div>
       <div id="pn-content"></div>
+      <div id="kal-content" hidden></div>
     </div>
 
   </div>
@@ -763,7 +810,7 @@ a{color:var(--goud);text-decoration:none}
         </div>
       </div>
     </div>
-    <div class="fsec">
+    <div class="fsec alleen-kelder">
       <div class="fsec-l">Voorraad &amp; plek in de kelder</div>
       <div class="fgrp">
         <div class="frow">
@@ -783,23 +830,23 @@ a{color:var(--goud);text-decoration:none}
       </div>
     </div>
     <div class="fsec">
-      <div class="fsec-l">Aankoop</div>
+      <div class="fsec-l" id="aankoop-titel">Aankoop</div>
       <div class="fgrp">
-        <div class="frow" onclick="openJaarKiezer('aankoopjaar')">
+        <div class="frow alleen-kelder" onclick="openJaarKiezer('aankoopjaar')">
           <span class="flbl">Gekocht in</span>
           <div class="pick" id="p-aankoopjaar"></div>
         </div>
         <div class="frow">
-          <span class="flbl">Aankoopprijs</span>
+          <span class="flbl" id="prijs-lbl">Aankoopprijs</span>
           <input class="finput" id="f-buy" type="number" placeholder="€ per fles" min="0" step="0.01">
         </div>
-        <div class="frow">
+        <div class="frow alleen-kelder">
           <span class="flbl">Huidige waarde</span>
           <input class="finput" id="f-val" type="number" placeholder="€ per fles" min="0" step="0.01">
         </div>
       </div>
     </div>
-    <div class="fsec">
+    <div class="fsec alleen-kelder">
       <div class="fsec-l">Drinkvenster</div>
       <div class="fgrp">
         <div class="frow">
@@ -876,6 +923,28 @@ a{color:var(--goud);text-decoration:none}
     <div style="min-width:44px"></div>
   </div>
   <div class="shbody" id="stats-body">
+  </div>
+</div>
+
+<!-- VERLANGLIJST -->
+<div class="sheet" id="sheet-wensen" style="height:90svh">
+  <div class="shdl"></div>
+  <div class="shhdr">
+    <button class="shbtn" onclick="closeSheet('wensen')">Sluiten</button>
+    <span class="shtitle">Verlanglijst</span>
+    <button class="shbtn r" onclick="openAddSheet(null,{wens:true})">Nieuw</button>
+  </div>
+  <div class="shbody" id="wensen-body"></div>
+</div>
+
+<!-- KEUZEMENU -->
+<div id="keuze" class="keuze">
+  <div class="as-backdrop" onclick="sluitKeuze()"></div>
+  <div class="as-box">
+    <div class="as-title" id="keuze-titel"></div>
+    <div class="as-name" id="keuze-naam"></div>
+    <div id="keuze-knoppen"></div>
+    <button class="as-btn cancel" onclick="sluitKeuze()">Annuleer</button>
   </div>
 </div>
 
@@ -979,11 +1048,13 @@ let statsTab = 'stats';
 let db;
 function dbOpen(){
   return new Promise((res,rej)=>{
-    const r = indexedDB.open('bartscellar',2);
+    const r = indexedDB.open('bartscellar',3);
     r.onupgradeneeded = e=>{
       const d = e.target.result;
       if(!d.objectStoreNames.contains('geschiedenis'))
         d.createObjectStore('geschiedenis',{keyPath:'id'});
+      if(!d.objectStoreNames.contains('wensen'))
+        d.createObjectStore('wensen',{keyPath:'id'});
       if(!d.objectStoreNames.contains('wijnen')){
         const s = d.createObjectStore('wijnen',{keyPath:'id'});
         s.createIndex('kleur','kleur',{unique:false});
@@ -1030,6 +1101,21 @@ function dbLog(entries){
     tx.oncomplete=res; tx.onerror=rej;
   });
 }
+function dbWensen(){
+  return new Promise((res,rej)=>{
+    const tx=db.transaction('wensen','readonly');
+    tx.objectStore('wensen').getAll().onsuccess=e=>res(e.target.result);
+    tx.onerror=rej;
+  });
+}
+function dbWens(actie,x){
+  return new Promise((res,rej)=>{
+    const tx=db.transaction('wensen','readwrite');
+    const st=tx.objectStore('wensen');
+    if(actie==='put') st.put(x); else if(actie==='del') st.delete(x); else st.clear();
+    tx.oncomplete=res; tx.onerror=rej;
+  });
+}
 function dbLeegGeschiedenis(){
   return new Promise((res,rej)=>{
     const tx=db.transaction('geschiedenis','readwrite');
@@ -1038,9 +1124,9 @@ function dbLeegGeschiedenis(){
   });
 }
 // type 'in' = gekocht/toegevoegd, 'uit' = gedronken/weg
-function logEntry(w,type,aantal,jaar){
+function logEntry(w,type,aantal,jaar,datum){
   return {
-    id:uid(), datum:new Date().toISOString(),
+    id:uid(), datum:datum||new Date().toISOString(),
     jaar: jaar||new Date().getFullYear(),
     type, aantal, wijnId:w.id, naam:w.naam,
     land:w.land||'', regio:w.regio||'', kleur:w.kleur||'',
@@ -1048,9 +1134,9 @@ function logEntry(w,type,aantal,jaar){
     prijs:w.aankoopprijs||0, waarde:w.huidigeWaarde||w.aankoopprijs||0,
   };
 }
-async function log(w,type,aantal,jaar){
+async function log(w,type,aantal,jaar,datum){
   if(!aantal) return;
-  await dbLog([logEntry(w,type,aantal,jaar)]);
+  await dbLog([logEntry(w,type,aantal,jaar,datum)]);
 }
 function druivenVan(w){
   if(Array.isArray(w.druiven)) return w.druiven;
@@ -1169,7 +1255,7 @@ function switchTab(tab){
   knop.classList.add('on'); knop.setAttribute('aria-current','page');
   document.getElementById('main-content').scrollTo(0,0);
   if(tab==='dw') renderDrinkvenster();
-  if(tab==='pn') renderProefnotities();
+  if(tab==='pn'){ renderProefnotities(); if(pnModus==='kal') renderKalender(); }
 }
 function toggleZoek(){
   const zb=document.getElementById('zoekbalk');
@@ -1437,12 +1523,20 @@ async function updateAantal(id,delta){
 /* ================================================================
    WIJN TOEVOEGEN / BEWERKEN
    ================================================================ */
-function openAddSheet(prefill){
+let formModus='kelder', vanWensId=null;
+function openAddSheet(prefill,opt={}){
+  formModus=opt.wens?'wens':'kelder';
+  vanWensId=opt.vanWens||null;
   editWijnId=prefill?.id||null;
   huidigFoto=prefill?.foto||null;
   const w=prefill||{};
-
-  document.getElementById('add-sheet-title').textContent=editWijnId?'Wijn bewerken':'Nieuwe wijn';
+  const wens=formModus==='wens';
+  document.getElementById('sheet-add').classList.toggle('wens',wens);
+  document.getElementById('aankoop-titel').textContent=wens?'Prijs':'Aankoop';
+  document.getElementById('prijs-lbl').textContent=wens?'Richtprijs':'Aankoopprijs';
+  document.getElementById('add-sheet-title').textContent=wens
+    ?(editWijnId?'Wens bewerken':'Nieuwe wens')
+    :(editWijnId?'Wijn bewerken':'Nieuwe wijn');
   document.getElementById('f-name').value=w.naam||'';
   document.getElementById('f-winery').value=w.wijnhuis||'';
   fs={
@@ -1728,6 +1822,7 @@ async function comprimeerFoto(file){
 async function saveWine(){
   const naam=document.getElementById('f-name').value.trim();
   if(!naam){ toast('Geef de wijn eerst een naam.'); document.getElementById('f-name').focus(); return; }
+  if(formModus==='wens') return saveWens(naam);
 
   const barcode=huidigBarcode||'';
   const id=editWijnId||uid();
@@ -1771,6 +1866,7 @@ async function saveWine(){
   closeSheet('add');
   renderKelderTab();
   toast(editWijnId?'Wijziging bewaard.':'Toegevoegd aan de kelder.');
+  if(vanWensId){ await dbWens('del',vanWensId); vanWensId=null; renderWensRegel(); }
   editWijnId=null; huidigFoto=null;
   if(huidigTab==='scan') switchTab('kelder');
 }
@@ -1819,11 +1915,11 @@ async function saveTasting(){
   const wasEr=(w.aantal||0)>0;
   w.aantal=Math.max(0,(w.aantal||0)-1);
   await dbSlaWijnOp(w);
-  if(wasEr) await log(w,'uit',1,new Date(datum).getFullYear());
+  if(wasEr) await log(w,'uit',1,new Date(datum).getFullYear(),datum);
   wijnen=await dbAlleWijnen();
   closeSheet('tasting');
   renderKelderTab();
-  if(huidigTab==='pn') renderProefnotities();
+  if(huidigTab==='pn'){ renderProefnotities(); if(pnModus==='kal') renderKalender(); }
   if(huidigTab==='dw') renderDrinkvenster();
   toast(w.aantal?`Proost. Nog ${w.aantal} ${w.aantal===1?'fles':'flessen'} in de kelder.`:'Proost. Dat was de laatste.');
 }
@@ -2192,7 +2288,7 @@ function renderBackupSectie(laatste,dagSinds,warn){
    BACKUP / EXPORT / IMPORT
    ================================================================ */
 async function maakBackup(){
-  const data={ versie:2, datum:new Date().toISOString(), wijnen, geschiedenis:await dbAlleGeschiedenis() };
+  const data={ versie:3, datum:new Date().toISOString(), wijnen, geschiedenis:await dbAlleGeschiedenis(), wensen:await dbWensen() };
   const json=JSON.stringify(data);
   const blob=new Blob([json],{type:'application/json'});
   const url=URL.createObjectURL(blob);
@@ -2223,6 +2319,8 @@ async function importBackup(evt){
     wijnen=await dbAlleWijnen();
     if(Array.isArray(data.geschiedenis)) await dbLog(data.geschiedenis);
     else await vulStartHistorie(true);
+    if(Array.isArray(data.wensen)){ await dbWens('clear'); for(const x of data.wensen) await dbWens('put',x); }
+    await renderWensRegel();
     renderKelderTab();
     closeSheet('stats');
     toast(`${wijnen.length} wijnen teruggezet.`);
@@ -2338,6 +2436,8 @@ async function bevestigAllesVerwijderen(){
   tx.objectStore('wijnen').clear();
   await new Promise((res,rej)=>{tx.oncomplete=res;tx.onerror=rej;});
   await dbLeegGeschiedenis();
+  await dbWens('clear');
+  await renderWensRegel();
   wijnen=[];
   renderKelderTab();
   closeSheet('stats');
@@ -2375,6 +2475,169 @@ function hideAc(inp){
 }
 
 /* ================================================================
+   VERLANGLIJST
+   ================================================================ */
+let wensen=[];
+const ICON_CADEAU='<svg class="empty-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 H20 V20.5 H4 Z M3 6.5 H21 V9.5 H3 Z M12 6.5 V20.5 M12 6.5 C10 3 6.5 3.2 7 5.2 C7.4 6.5 12 6.5 12 6.5 C12 6.5 16.6 6.5 17 5.2 C17.5 3.2 14 3 12 6.5" fill="none" stroke="currentColor" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
+
+async function renderWensRegel(){
+  wensen=await dbWensen();
+  const n=wensen.length;
+  document.getElementById('wens-sub').textContent=n?`${n} ${n===1?'wens':'wensen'} · deel met de familie`:'Wensen voor cadeaus';
+  if(openSheets.includes('wensen')) renderWensen();
+}
+async function openWensen(){ await renderWensen(); openSheet('wensen'); }
+async function renderWensen(){
+  wensen=(await dbWensen()).sort((a,b)=>new Date(b.aangemaaktOp)-new Date(a.aangemaaktOp));
+  const el=document.getElementById('wensen-body');
+  if(!wensen.length){
+    el.innerHTML=`<div class="empty">${ICON_CADEAU}<h2>Nog geen wensen</h2><p>Zet hier flessen op die je graag zou krijgen, en deel de lijst met de familie.</p></div>
+      <button class="btn-prim" onclick="openAddSheet(null,{wens:true})">Wens toevoegen</button>`;
+    return;
+  }
+  el.innerHTML=`<div class="shdr" style="margin-top:16px"><span>Gewenst</span><span class="mini">${wensen.length} ${wensen.length===1?'wens':'wensen'}</span></div>`+
+    wensen.map(w=>`<button class="wens-rij" onclick="wensKeuze('${w.id}')">
+      <span class="wdot ${w.kleur||''}" aria-hidden="true"></span>
+      <span class="winfo">
+        <span class="wname">${esc(w.naam)}${w.jaargang?` <span class="jr">${w.jaargang}</span>`:''}</span>
+        <span class="wmeta">${esc([w.wijnhuis,w.regio||w.land].filter(Boolean).join(' · '))||'&nbsp;'}</span>
+        ${w.notitie?`<span class="wmeta" style="font-style:italic">${esc(w.notitie)}</span>`:''}
+      </span>
+      <span class="prijs">${w.aankoopprijs?'± '+fmt(w.aankoopprijs):''}</span>
+    </button>`).join('')+
+    `<div style="height:22px"></div>
+    <button class="btn-prim" onclick="deelWensen()">Deel verlanglijst</button>
+    <div class="finfo">Via WhatsApp, Berichten of mail. Tik op een wens om hem te wijzigen, of als je hem gekregen hebt.</div>
+    <div class="mb32"></div>`;
+}
+async function saveWens(naam){
+  const oud=editWijnId?wensen.find(x=>x.id===editWijnId):null;
+  const w={
+    id:editWijnId||uid(), naam,
+    wijnhuis:document.getElementById('f-winery').value.trim(),
+    jaargang:fs.jaargang||null, druiven:[...fs.druiven],
+    land:fs.land||'', regio:fs.regio||'', kleur:getSelectedColor(),
+    aankoopprijs:parseFloat(document.getElementById('f-buy').value)||null,
+    notitie:document.getElementById('f-notitie').value.trim(),
+    foto:huidigFoto, aangemaaktOp:oud?.aangemaaktOp||new Date().toISOString(),
+  };
+  await dbWens('put',w);
+  closeSheet('add');
+  editWijnId=null; huidigFoto=null; formModus='kelder';
+  await renderWensRegel();
+  if(!openSheets.includes('wensen')) openWensen();
+  toast(oud?'Wens bewaard.':'Op de verlanglijst gezet.');
+}
+function wensKeuze(id){
+  const w=wensen.find(x=>x.id===id); if(!w) return;
+  toonKeuze('Verlanglijst',w.naam+(w.jaargang?' '+w.jaargang:''),[
+    {label:'Gekregen — in de kelder',cls:'goud',fn:()=>wensGekregen(id)},
+    {label:'Wijzig',cls:'lijn',fn:()=>openAddSheet(w,{wens:true})},
+    {label:'Van de lijst halen',cls:'rood',fn:async()=>{ await dbWens('del',id); await renderWensRegel(); toast('Van de verlanglijst gehaald.'); }},
+  ]);
+}
+function wensGekregen(id){
+  const w=wensen.find(x=>x.id===id); if(!w) return;
+  const van=prompt('Van wie kreeg je hem?','');
+  if(van===null) return;
+  const notitie=[van.trim()?`Cadeau van ${van.trim()}`:'Cadeau',w.notitie].filter(Boolean).join(' — ');
+  openAddSheet({...w,id:null,aantal:1,aankoopjaar:new Date().getFullYear(),notitie},{vanWens:id});
+}
+async function deelWensen(){
+  const regels=wensen.map(w=>{
+    const kop=[w.naam+(w.jaargang?' '+w.jaargang:''),w.wijnhuis].filter(Boolean).join(' — ');
+    const her=[w.regio,w.land].filter(Boolean).join(', ');
+    return '◆ '+kop+(her?` (${her})`:'')+(w.aankoopprijs?` · ± ${fmt(w.aankoopprijs)}`:'')+(w.notitie?`\n   ${w.notitie}`:'');
+  });
+  const tekst=`Bart’s verlanglijst\n\n${regels.join('\n')}\n\n— Bart’s Cellar, The Treasure Room of the Flumserberg`;
+  if(navigator.share){ try{ await navigator.share({title:'Bart’s verlanglijst',text:tekst}); }catch(e){} return; }
+  try{ await navigator.clipboard.writeText(tekst); toast('Gekopieerd — plak hem in een bericht.'); }
+  catch(e){ prompt('Kopieer de lijst:',tekst); }
+}
+
+/* Keuzemenu */
+let keuzeActies=[];
+function toonKeuze(titel,naam,acties){
+  keuzeActies=acties;
+  document.getElementById('keuze-titel').textContent=titel;
+  document.getElementById('keuze-naam').textContent=naam;
+  document.getElementById('keuze-knoppen').innerHTML=acties.map((a,i)=>`<button class="as-btn ${a.cls||''}" onclick="doeKeuze(${i})">${esc(a.label)}</button>`).join('');
+  document.getElementById('keuze').classList.add('on');
+}
+function sluitKeuze(){ document.getElementById('keuze').classList.remove('on'); }
+function doeKeuze(i){ const a=keuzeActies[i]; sluitKeuze(); if(a) a.fn(); }
+
+/* ================================================================
+   KALENDER — wanneer is welke fles gedronken
+   ================================================================ */
+let pnModus='lijst', kalMaand=null, kalDag=null;
+const MAANDEN=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+function dagKey(iso){ const d=new Date(iso); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function pnWeergave(m){
+  pnModus=m;
+  document.getElementById('pn-seg-lijst').classList.toggle('on',m==='lijst');
+  document.getElementById('pn-seg-kal').classList.toggle('on',m==='kal');
+  document.getElementById('pn-content').hidden=m!=='lijst';
+  document.getElementById('kal-content').hidden=m!=='kal';
+  if(m==='kal') renderKalender(); else renderProefnotities();
+}
+function kalStap(d){ if(!kalMaand){ const n=new Date(); kalMaand=new Date(n.getFullYear(),n.getMonth(),1); } kalMaand=new Date(kalMaand.getFullYear(),kalMaand.getMonth()+d,1); kalDag=null; renderKalender(); }
+function kiesKalDag(k){ kalDag=k; renderKalender(); }
+async function renderKalender(){
+  const el=document.getElementById('kal-content');
+  const per={};
+  (await dbAlleGeschiedenis()).filter(e=>e.type==='uit').forEach(e=>(per[dagKey(e.datum)]||=[]).push(e));
+  const nu=new Date();
+  if(!kalMaand) kalMaand=new Date(nu.getFullYear(),nu.getMonth(),1);
+  const j=kalMaand.getFullYear(), m=kalMaand.getMonth();
+  const prefix=`${j}-${String(m+1).padStart(2,'0')}`;
+  const vandaag=dagKey(nu.toISOString());
+  const inMaand=Object.keys(per).filter(k=>k.startsWith(prefix)).sort();
+  if(!kalDag||!kalDag.startsWith(prefix)) kalDag=per[vandaag]&&vandaag.startsWith(prefix)?vandaag:(inMaand[inMaand.length-1]||null);
+  const flessen=inMaand.reduce((s,k)=>s+per[k].reduce((a,e)=>a+(e.aantal||1),0),0);
+  const offset=(new Date(j,m,1).getDay()+6)%7, dagen=new Date(j,m+1,0).getDate();
+  const laatsteMaand=j===nu.getFullYear()&&m===nu.getMonth();
+
+  let cellen=['ma','di','wo','do','vr','za','zo'].map(d=>`<div class="kal-wd">${d}</div>`).join('');
+  for(let i=0;i<offset;i++) cellen+='<div class="kal-leeg"></div>';
+  for(let d=1;d<=dagen;d++){
+    const k=`${prefix}-${String(d).padStart(2,'0')}`;
+    const n=per[k]?per[k].reduce((a,e)=>a+(e.aantal||1),0):0;
+    const cls=['kal-dag',n?'heeft':'',k===vandaag?'vandaag':'',k===kalDag?'gekozen':''].filter(Boolean).join(' ');
+    cellen+=n
+      ?`<button class="${cls}" onclick="kiesKalDag('${k}')" aria-label="${d} ${MAANDEN[m]}: ${n} ${n===1?'fles':'flessen'}">${d}<span class="kal-r" aria-hidden="true">${'<i></i>'.repeat(Math.min(n,3))}</span></button>`
+      :`<div class="${cls}">${d}</div>`;
+  }
+
+  let dagLijst='';
+  if(kalDag&&per[kalDag]){
+    const [jj,mm,dd]=kalDag.split('-').map(Number);
+    dagLijst=`<div class="kal-dagtitel">${dd} ${MAANDEN[mm-1]} ${jj}</div>`+per[kalDag].map(e=>{
+      const w=wijnen.find(x=>x.id===e.wijnId);
+      const pn=w&&(w.proefnotities||[]).find(p=>dagKey(p.datum)===kalDag);
+      const sub=[w?.wijnhuis||'',pn?.gelegenheid||'',e.aantal>1?`${e.aantal} flessen`:''].filter(Boolean).join(' · ');
+      return `<div class="pn-row" ${w?`onclick="openWijnDetail('${w.id}')"`:''}>
+        <span class="pn-top"><span class="pn-name">${esc(e.naam)}${w?.jaargang?` <span class="jr">${w.jaargang}</span>`:''}</span>${pn?.score?brilHTML(pn.score):''}</span>
+        ${sub?`<span class="pn-meta">${esc(sub)}</span>`:''}
+        ${pn?.notitie?`<span class="pn-note">${esc(pn.notitie)}</span>`:''}
+      </div>`;
+    }).join('');
+  } else if(!Object.keys(per).length){
+    dagLijst=`<div class="empty" style="padding-top:28px">${ICON_BOEK}<h2>Nog geen fles geopend</h2><p>Zodra je een fles opent, verschijnt hier de datum met een gouden ruitje.</p></div>`;
+  }
+
+  el.innerHTML=`
+    <div class="kal-kop">
+      <button class="kal-nav" onclick="kalStap(-1)" aria-label="Vorige maand">‹</button>
+      <h2>${MAANDEN[m]} ${j}</h2>
+      <button class="kal-nav" onclick="kalStap(1)" aria-label="Volgende maand" ${laatsteMaand?'disabled':''}>›</button>
+    </div>
+    <div class="kal-grid">${cellen}</div>
+    <div class="kal-sam"><span>Deze maand geopend</span><span class="mini">${flessen} ${flessen===1?'fles':'flessen'}</span></div>
+    ${dagLijst}`;
+}
+
+/* ================================================================
    INITIALISATIE
    ================================================================ */
 async function init(){
@@ -2390,6 +2653,7 @@ async function init(){
 
   wijnen=await dbAlleWijnen();
   await vulStartHistorie();
+  await renderWensRegel();
   renderKelderTab();
 
   // Service Worker registreren
