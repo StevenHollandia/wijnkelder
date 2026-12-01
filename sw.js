@@ -1,7 +1,7 @@
 /* Service Worker — Bart's Cellar */
-const CACHE = 'bartscellar-v4';
+const CACHE = 'bartscellar-v5';
 const FILES = ['./index.html', './wijndata.js', './manifest.json',
-  './apple-touch-icon.png', './icon-192.png', './icon-512.png',
+  './apple-touch-icon-v2.png', './icon-192.png', './icon-512.png',
   './fonts/pinyon-script.woff2', './fonts/cormorant.woff2', './fonts/cormorant-italic.woff2',
   './fonts/eb-garamond.woff2', './fonts/eb-garamond-italic.woff'];
 
