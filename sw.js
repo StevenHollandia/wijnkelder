@@ -1,6 +1,9 @@
 /* Service Worker — Bart's Cellar */
-const CACHE = 'bartscellar-v3';
-const FILES = ['./index.html', './wijndata.js', './manifest.json', './icon.svg'];
+const CACHE = 'bartscellar-v4';
+const FILES = ['./index.html', './wijndata.js', './manifest.json',
+  './apple-touch-icon.png', './icon-192.png', './icon-512.png',
+  './fonts/pinyon-script.woff2', './fonts/cormorant.woff2', './fonts/cormorant-italic.woff2',
+  './fonts/eb-garamond.woff2', './fonts/eb-garamond-italic.woff'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
