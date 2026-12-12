@@ -554,7 +554,7 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
 .w-orn .ruit{width:5px;height:5px}
 
 /* kop */
-.kop{justify-content:flex-start;gap:8px}.kop-merk{margin-right:auto}
+.kop{justify-content:flex-start;gap:8px}.kop-merk{margin-right:auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 .ic-knop{width:44px;height:44px;border-radius:22px;background:var(--vat);margin-right:0}
 .ic-knop.plus{background:var(--goud);color:#FBF8F2;box-shadow:0 6px 16px rgba(156,85,36,.25)}
 .ptitel h1{font-size:38px;line-height:42px}
@@ -919,7 +919,7 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
     <!-- TAB: KELDER -->
     <div class="tab-panel active" id="tab-kelder">
       <header class="kop">
-        <div class="kop-merk" onclick="demoTik()">
+        <div class="kop-merk" id="kop-merk">
           <svg viewBox="0 0 80 104" width="24" height="31" aria-hidden="true">
             <ellipse cx="40" cy="56" rx="34" ry="45" fill="none" stroke="#C8A564" stroke-width="2.4"></ellipse>
             <g transform="translate(40 11) scale(0.62)"><path d="M-11 -3.5 L-6 -9 H6 L11 -3.5 L0 9 Z" fill="#110D0C" stroke="#C8A564" stroke-width="3" stroke-linejoin="round"></path></g>
@@ -3186,14 +3186,16 @@ async function deelWensen(){
 /* Keuzemenu */
 let keuzeActies=[];
 function toonKeuze(titel,naam,acties){
-  keuzeActies=acties;
+  keuzeActies=acties; keuzeGeopend=Date.now();
   document.getElementById('keuze-titel').textContent=titel;
   document.getElementById('keuze-naam').textContent=naam;
   document.getElementById('keuze-knoppen').innerHTML=acties.map((a,i)=>`<button class="as-btn ${a.cls||''}" onclick="doeKeuze(${i})">${esc(a.label)}</button>`).join('');
   document.getElementById('keuze').classList.add('on');
 }
-function sluitKeuze(){ document.getElementById('keuze').classList.remove('on'); }
-function doeKeuze(i){ const a=keuzeActies[i]; sluitKeuze(); if(a) a.fn(); }
+// Een tik vlak na het openen (bijv. de vinger die nog op het scherm lag) sluit het menu niet
+let keuzeGeopend=0;
+function sluitKeuze(){ if(Date.now()-keuzeGeopend<800) return; document.getElementById('keuze').classList.remove('on'); }
+function doeKeuze(i){ const a=keuzeActies[i]; document.getElementById('keuze').classList.remove('on'); if(a) a.fn(); }
 
 /* ================================================================
    KALENDER — wanneer is welke fles gedronken
@@ -4130,15 +4132,20 @@ async function vulDemo(){
   await wens({naam:'Sassicaia',wijnhuis:'Tenuta San Guido',jaargang:2020,druiven:['Cabernet Sauvignon','Cabernet Franc'],land:'Italië',regio:'Toscane',kleur:'rood',aankoopprijs:280,notitie:'Ooit eens proeven'});
   await wens({naam:'Cornas Reynard',wijnhuis:'Thierry Allemand',jaargang:2019,druiven:['Syrah'],land:'Frankrijk',regio:'Rhône',kleur:'rood',aankoopprijs:160});
 }
-let demoTikken=[];
-function demoTik(){
-  const nu=Date.now(); demoTikken=demoTikken.filter(t=>nu-t<3000); demoTikken.push(nu);
-  if(demoTikken.length<5) return;
-  demoTikken=[];
+// Voorbeeldkelder openen of sluiten: ongeveer 2 seconden op het logo linksboven drukken
+function demoKeuze(){
   if(DEMO){ toonKeuze('Voorbeeldkelder','Terug naar je eigen kelder?',[{label:'Voorbeeld wissen',cls:'goud',fn:demoWissen}]); return; }
   toonKeuze('Voorbeeldkelder','Voorbeeldwijnen bekijken?',[
     {label:'Voorbeeld bekijken',cls:'goud',fn:()=>{ try{ localStorage.setItem('bcDemo','1'); }catch(e){} location.reload(); }},
   ]);
+}
+function demoLangDrukken(){
+  const el=document.getElementById('kop-merk'); if(!el) return;
+  let t=null;
+  const stop=()=>{ clearTimeout(t); t=null; };
+  el.addEventListener('pointerdown',()=>{ stop(); t=setTimeout(()=>{ t=null; demoKeuze(); },1800); });
+  ['pointerup','pointerleave','pointercancel'].forEach(n=>el.addEventListener(n,stop));
+  el.addEventListener('contextmenu',e=>e.preventDefault());
 }
 async function demoWissen(){
   try{ localStorage.removeItem('bcDemo'); }catch(e){}
@@ -4148,6 +4155,7 @@ async function demoWissen(){
 }
 
 async function init(){
+  demoLangDrukken();
   await dbOpen();
   if(DEMO){ await vulDemo(); toon('demo-banner',true); }
 
