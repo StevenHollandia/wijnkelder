@@ -1,5 +1,5 @@
 /* Service Worker — Bart's Cellar */
-const CACHE = 'bartscellar-v13';
+const CACHE = 'bartscellar-v14';
 const FILES = ['./index.html', './wijndata.js', './manifest.json',
   './icon-180-zegel.png', './icon-192-zegel.png', './icon-512-zegel.png', './merk-120.png',
   './fonts/pinyon-script.woff2', './fonts/cormorant.woff2', './fonts/cormorant-italic.woff2',
@@ -26,6 +26,7 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   if (url.origin !== location.origin || url.pathname.includes('/api/')) return; // online kopie: nooit uit de cache
+  if (url.pathname.endsWith('/manifest.json') && url.search) return;           // manifest bij een uitnodiging
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const navigatie = e.request.mode === 'navigate';

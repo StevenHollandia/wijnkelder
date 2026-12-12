@@ -10,7 +10,9 @@
  *   k:<code>:voorleeg:<tijd>   stand vlak voor "Alles verwijderen", 92 dagen bewaard
  *   k:<code>:foto:<sha256>     etiketfoto (data-URL), één keer per foto
  *   k:<code>:inbox:<id>        fles geopend door een meekijker, tot Bart's telefoon hem verwerkt
- *   m:<meekijkcode>            verwijst naar de keldercode (meekijkers zien die zelf nooit)
+ *   m:<meekijkcode>            oude meekijkcode (letters): verwijst naar de keldercode, recht "kijken"
+ *   t:<toegangscode>           toegang per persoon (zes getallen): {kelder, naam, recht, sinds, laatst}
+ *   k:<code>:toegang:<tcode>   lijst van toegangscodes per kelder (waarde leeg)
  *
  * API (alles onder /api/):
  *   GET  /api/status
@@ -24,6 +26,11 @@
  *   DELETE /api/k/<code>/inbox/<id>   verwerkt
  *   GET  /api/m/<meekijkcode>/kelder  en  /foto/<hash>   alleen lezen
  *   PUT  /api/m/<meekijkcode>/geopend/<id>   fles geopend (zelfde id = zelfde bericht)
+ *   GET  /api/m/<code>/info           recht en naam van deze toegang
+ *   PUT  /api/m/<code>/wijziging/<id> wijziging door iemand met volledige toegang (naar de inbox)
+ *   PUT  /api/m/<code>/foto/<hash>    foto bij zo'n wijziging (alleen volledige toegang)
+ *   GET  /api/k/<code>/toegang        wie heeft toegang (alleen de eigenaar)
+ *   PUT|DELETE /api/k/<code>/toegang/<tcode>   toegang geven/wijzigen of intrekken
  * Alle andere adressen zijn de app zelf (statische bestanden).
  */
 
@@ -36,6 +43,9 @@ const MAX_FOTO = 3 * 1024 * 1024;
 const MAX_BERICHT = 20 * 1024;
 const BERICHT_ID = /^[a-z0-9]{8,40}$/;
 const DAG_TTL = 92 * 24 * 3600;
+const TCODE = /^\d\d(?:-\d\d){5}$/;
+const RECHT = ['kijken', 'volledig'];
+const SOORT = ['geopend', 'nieuw', 'wijzig', 'aantal', 'verwijder'];
 
 export default {
   async fetch(request, env) {
@@ -46,6 +56,14 @@ export default {
       } catch (e) {
         return json({ ok: false, fout: 'Interne fout: ' + (e && e.message || e) }, 500);
       }
+    }
+    // Uitnodiging: de app op het beginscherm moet meteen met de code openen
+    const uitn = url.searchParams.get('uitnodiging');
+    if (url.pathname === '/manifest.json' && uitn && /^\d{12}$/.test(uitn)) {
+      const r = await env.ASSETS.fetch(new Request(new URL('/manifest.json', url)));
+      const m = await r.json();
+      m.start_url = `./?uitnodiging=${uitn}`;
+      return new Response(JSON.stringify(m), { headers: { 'content-type': 'application/manifest+json', 'cache-control': 'no-store' } });
     }
     // De app: "/" is index.html; de rest komt rechtstreeks uit de statische bestanden
     if (url.pathname === '/') {
@@ -84,6 +102,41 @@ async function api(request, env, url) {
       return json({ ok: true });
     }
   }
+  if (soort === 'toegang' && delen.length === 4 && m === 'GET') {
+    const sleutels = await lijst(env, `k:${code}:toegang:`);
+    const personen = [];
+    for (const s of sleutels) {
+      const tcode = s.slice(`k:${code}:toegang:`.length);
+      const r = await env.KELDER.get(`t:${tcode}`, 'json');
+      if (r && r.kelder === code) personen.push({ code: tcode, naam: r.naam, recht: r.recht, sinds: r.sinds, laatst: r.laatst || null });
+    }
+    personen.sort((a, b) => String(a.sinds).localeCompare(String(b.sinds)));
+    return json({ ok: true, personen });
+  }
+  if (soort === 'toegang' && delen.length === 5 && TCODE.test(delen[4])) {
+    const tcode = delen[4];
+    const huidig = await env.KELDER.get(`t:${tcode}`, 'json');
+    if (huidig && huidig.kelder !== code) return json({ ok: false, fout: 'Code al in gebruik' }, 409);
+    if (m === 'PUT') {
+      const body = await leesBody(request, MAX_BERICHT);
+      let e = {}; try { e = JSON.parse(body || '{}'); } catch {}
+      const r = {
+        kelder: code,
+        naam: String(e.naam || huidig?.naam || '').trim().slice(0, 40),
+        recht: RECHT.includes(e.recht) ? e.recht : (huidig?.recht || 'kijken'),
+        sinds: huidig?.sinds || new Date().toISOString(),
+        laatst: huidig?.laatst || null,
+      };
+      await env.KELDER.put(`t:${tcode}`, JSON.stringify(r));
+      if (!huidig) await env.KELDER.put(`k:${code}:toegang:${tcode}`, '');
+      return json({ ok: true, toegang: { code: tcode, ...r } });
+    }
+    if (m === 'DELETE') {
+      if (huidig) await env.KELDER.delete(`t:${tcode}`);
+      await env.KELDER.delete(`k:${code}:toegang:${tcode}`);
+      return json({ ok: true });
+    }
+  }
   if (soort === 'inbox' && delen.length === 4 && m === 'GET') {
     const sleutels = await lijst(env, `k:${code}:inbox:`);
     const berichten = [];
@@ -115,12 +168,51 @@ async function api(request, env, url) {
   return json({ ok: false, fout: 'Onbekend adres' }, 404);
 }
 
-// Meekijkers: alleen lezen, plus "fles geopend" in de inbox van Bart zetten
+// Gasten: met een toegangscode (zes getallen, per persoon) of een oude meekijkcode (letters).
+// Iedereen mag lezen en een fles openen; met volledige toegang ook wijnen toevoegen, wijzigen en
+// verwijderen. Alles wat een gast doet, gaat als bericht naar de inbox van de eigenaar; diens
+// telefoon past het toe en blijft zo de enige die de kelder echt wijzigt.
 async function meekijker(request, env, delen) {
-  const code = await env.KELDER.get(`m:${delen[2]}`);
+  let code = null, toegang = null;
+  if (TCODE.test(delen[2])) {
+    toegang = await env.KELDER.get(`t:${delen[2]}`, 'json');
+    code = toegang ? toegang.kelder : null;
+  } else {
+    code = await env.KELDER.get(`m:${delen[2]}`);
+    if (code !== null) toegang = { naam: '', recht: 'kijken', oud: true };
+  }
   if (code === null || !CODE.test(code)) return json({ ok: false, fout: 'Meekijkcode onbekend' }, 404);
   const m = request.method;
+  const volledig = toegang.recht === 'volledig';
+  // Laatste activiteit bijhouden, hooguit eens per zes uur (spaart schrijfacties)
+  if (!toegang.oud && (delen[3] === 'kelder' || delen[3] === 'info') && (!toegang.laatst || Date.now() - Date.parse(toegang.laatst) > 6 * 3600e3)) {
+    toegang.laatst = new Date().toISOString();
+    await env.KELDER.put(`t:${delen[2]}`, JSON.stringify(toegang));
+  }
+  if (delen[3] === 'info' && delen.length === 4 && m === 'GET') {
+    const k = await env.KELDER.getWithMetadata(`k:${code}:kelder`);
+    if (k.value === null) return json({ ok: false, fout: 'Geen kelder gevonden bij deze code' }, 404);
+    return json({ ok: true, naam: toegang.naam || '', recht: toegang.recht, wijnen: k.metadata?.wijnen || 0 });
+  }
   if (delen[3] === 'kelder' && delen.length === 4 && m === 'GET') return haalKelder(env, code, null);
+  if (delen[3] === 'foto' && delen.length === 5 && HASH.test(delen[4]) && m === 'PUT') {
+    if (!volledig) return json({ ok: false, fout: 'Alleen met volledige toegang' }, 403);
+    const body = await leesBody(request, MAX_FOTO);
+    if (body === null) return json({ ok: false, fout: 'Foto te groot' }, 413);
+    if (!body.startsWith('data:image/')) return json({ ok: false, fout: 'Geen foto' }, 400);
+    await env.KELDER.put(`k:${code}:foto:${delen[4]}`, body);
+    return json({ ok: true });
+  }
+  if (delen[3] === 'wijziging' && delen.length === 5 && BERICHT_ID.test(delen[4]) && m === 'PUT') {
+    if (!volledig) return json({ ok: false, fout: 'Alleen met volledige toegang' }, 403);
+    const body = await leesBody(request, MAX_BERICHT);
+    if (body === null) return json({ ok: false, fout: 'Bericht te groot' }, 413);
+    let e; try { e = JSON.parse(body); } catch { return json({ ok: false, fout: 'Ongeldig bericht' }, 400); }
+    if (!e || e.id !== delen[4] || !SOORT.includes(e.soort) || e.soort === 'geopend') return json({ ok: false, fout: 'Ongeldig bericht' }, 400);
+    const bericht = { ...e, door: toegang.naam || String(e.door || '').slice(0, 40), ontvangen: new Date().toISOString() };
+    await env.KELDER.put(`k:${code}:inbox:${bericht.id}`, JSON.stringify(bericht));
+    return json({ ok: true });
+  }
   if (delen[3] === 'foto' && delen.length === 5 && HASH.test(delen[4]) && m === 'GET') {
     const v = await env.KELDER.get(`k:${code}:foto:${delen[4]}`);
     return v === null ? json({ ok: false, fout: 'Foto niet gevonden' }, 404) : tekst(v);
@@ -136,7 +228,7 @@ async function meekijker(request, env, delen) {
       score: Math.max(0, Math.min(5, parseInt(e.score) || 0)),
       notitie: String(e.notitie || '').slice(0, 4000),
       gelegenheid: String(e.gelegenheid || '').slice(0, 200),
-      door: String(e.door || '').slice(0, 40),
+      door: toegang.naam || String(e.door || '').slice(0, 40),
       personen: Array.isArray(e.personen) ? e.personen.slice(0, 12).map(x => String(x).slice(0, 40)) : [],
       ontvangen: new Date().toISOString(),
     };

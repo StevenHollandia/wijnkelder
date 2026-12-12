@@ -8,7 +8,8 @@
 <meta name="apple-mobile-web-app-title" content="Bart's Cellar">
 <meta name="theme-color" content="#F3EDE3">
 <title>Bart's Cellar</title>
-<link rel="manifest" href="manifest.json">
+<script>/* Uitnodiging: de beginscherm-app opent dan meteen met deze code */
+(function(){var m=location.search.match(/[?&]uitnodiging=(\d{12})/);document.write('<link rel="manifest" href="manifest.json'+(m?'?uitnodiging='+m[1]:'')+'">');})();</script>
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180-zegel.png">
 <link rel="icon" type="image/png" href="icon-192-zegel.png">
 <link rel="preload" href="fonts/pinyon-script.woff2" as="font" type="font/woff2" crossorigin>
@@ -412,6 +413,7 @@ a{color:var(--goud);text-decoration:none}
 .alleen-meekijk{display:none}
 body.meekijk .alleen-meekijk{display:block}
 body.meekijk .alleen-eigenaar{display:none!important}
+body.meekijk:not(.volledig) .bewerk{display:none!important}
 body.meekijk #tabbar{grid-template-columns:repeat(3,minmax(0,1fr))}
 .bc-inf .bc-code{display:block;font-family:var(--f-disp);font-style:italic;font-weight:600;font-size:26px;letter-spacing:.08em;color:var(--goud);margin:2px 0 4px;user-select:all;-webkit-user-select:all}
 .bc-link{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;color:var(--goud);font-variant-caps:all-small-caps;letter-spacing:.12em;font-size:17px;margin-bottom:12px}
@@ -557,8 +559,10 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
 .kop-merk{gap:10px}
 .kop-merk .merkje{flex:none;width:38px;height:38px}
 .kop-merk .woordmerk{display:flex;flex-direction:column;line-height:1;font-family:'Tenor Sans',sans-serif;font-size:15px}
-.woordmerk b{font-family:'Tenor Sans',sans-serif;font-weight:400;font-size:15px;text-transform:uppercase;letter-spacing:.24em!important;color:var(--perk)}
-.woordmerk small{font-family:'Inter',sans-serif;font-size:9px;text-transform:uppercase;letter-spacing:.32em!important;color:#7C6C5E;margin-top:5px}
+.woordmerk b{font-family:'Tenor Sans',sans-serif;font-weight:400;font-size:14px;text-transform:uppercase;letter-spacing:.18em!important;color:var(--perk);white-space:nowrap}
+.kop .ic-knop{flex:none}
+.kop{gap:6px!important}
+.woordmerk small{font-family:'Inter',sans-serif;font-size:9px;text-transform:uppercase;letter-spacing:.3em!important;white-space:nowrap;color:#7C6C5E;margin-top:5px}
 .woordmerk b,.woordmerk small{font-size-adjust:none!important}
 .w-zegel{width:96px;height:96px;margin-bottom:22px}
 .w-woord{font-family:'Tenor Sans',sans-serif;font-size:24px;text-transform:uppercase;letter-spacing:.2em!important;color:var(--perk);margin:4px 0 2px;font-size-adjust:none!important}
@@ -642,6 +646,7 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
 
 /* wijndetail */
 .det-kop{border-radius:24px;height:210px}
+.det-kop:not(.foto) svg{height:78%;width:auto}
 .loc-pil{background:rgba(43,31,24,.25)!important;border:0;color:#FBF3E8}
 .det-boven{color:var(--goud);font-size:15px}
 .det-name{font-size:38px;line-height:42px}
@@ -844,7 +849,7 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
 #kluis button:focus-visible,#kluis input:focus-visible{outline:2px solid var(--goud);outline-offset:3px}
 #kluis .tel{position:relative;width:100%;height:100%;background:var(--zwart);overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:calc(var(--safe-t) + 44px) 24px calc(var(--safe-b) + 20px)}
 #kluis .tel *{font-variant-numeric:lining-nums!important}
-#kluis .merk{font-family:var(--script);font-size:26px;color:var(--goud);height:36px}
+#kluis .merk{font-family:var(--disp);font-size:14px;text-transform:uppercase;letter-spacing:.24em;color:var(--perk);height:auto;margin-top:4px}
 #kluis h1{margin:10px 0 0;font:400 34px/1.05 var(--disp);text-align:center}
 #kluis .uitleg{margin:8px 0 0;font-size:16px;color:var(--rook);text-align:center;max-width:300px}
 #kluis .slots{display:flex;gap:8px;margin-top:18px}
@@ -858,7 +863,7 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
 #kluis .stage.open .deur{transform:rotateY(-108deg)}
 #kluis .binnen{position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle at 50% 45%,#FFF3D6 0%,#E0A872 20%,var(--binnen) 58%,#2B1408 100%);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 1.2s .6s;box-shadow:inset 0 0 40px rgba(0,0,0,.5)}
 #kluis .stage.open .binnen{opacity:1}
-#kluis .binnen span{font:110px var(--script);color:var(--binnen);opacity:0;transform:scale(.8);transition:opacity 1s 1.4s,transform 1.4s 1.4s}
+#kluis .binnen span{width:46%;color:#FBF3E8;opacity:0;transform:scale(.8);transition:opacity 1s 1.4s,transform 1.4s 1.4s}
 #kluis .stage.open .binnen span{opacity:.9;transform:scale(1)}
 #kluis .rand{position:absolute;inset:0;border-radius:50%;background:var(--ring);box-shadow:0 18px 40px rgba(80,45,20,.35),inset 0 0 0 1px rgba(255,240,200,.4)}
 #kluis .wijzer{position:absolute;left:50%;top:-6px;width:14px;height:14px;margin-left:-7px;background:var(--perk);transform:rotate(45deg);box-shadow:0 0 0 3px var(--zwart);z-index:4}
@@ -883,6 +888,9 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
 #kluis .klaar .welkom{opacity:1;transform:none;pointer-events:auto}
 #kluis .welkom h2{margin:0;font:400 36px/1.05 var(--disp)}
 #kluis .welkom p{margin:8px 0 22px;color:var(--rook)}
+#kluis .welkom h2{font-size:28px;line-height:1.1}
+#kluis .stage{transition:transform 1s 1.6s}
+#kluis .tel.klaar .stage{transform:translateY(-90px) scale(.66)}
 #kluis .welkom .hoofd{width:100%}
 #kluis .klaar .verberg{opacity:0;pointer-events:none;transition:opacity .6s}
 #kluis .blad{position:absolute;left:0;right:0;bottom:0;background:var(--kelder);border-radius:24px 24px 0 0;padding:22px 24px calc(var(--safe-b) + 30px);transform:translateY(105%);transition:transform .4s cubic-bezier(.32,.72,0,1);z-index:10;box-shadow:0 -20px 50px rgba(80,45,20,.2)}
@@ -899,6 +907,50 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
 #kluis .terug{position:absolute;left:16px;top:calc(var(--safe-t) + 4px);height:44px;z-index:20;font-size:17px;color:var(--goud)}
 @media(prefers-reduced-motion:reduce){#kluis *{transition-duration:.01ms!important;animation-duration:.01ms!important;transition-delay:0s!important}}
 </style>
+<style id="toegang-stijl">
+/* instellingen */
+.inst-kop{font-family:var(--f-disp);font-size:20px;color:var(--perk);margin:18px 4px 10px}
+.inst-kop:first-child{margin-top:8px}
+.persoon{background:var(--kaart);border-radius:18px;padding:14px;margin-bottom:10px;box-shadow:var(--zacht)}
+.p-kop{display:flex;align-items:center;gap:12px}
+.p-ic{flex:none;width:40px;height:40px;border-radius:20px;background:var(--vat);color:var(--goud);display:flex;align-items:center;justify-content:center;font-family:var(--f-disp);font-size:18px}
+.p-naam{display:flex;flex-direction:column;min-width:0}
+.p-naam b{font-weight:500;font-size:17px}
+.p-naam small{font-size:13px;color:var(--rook);margin-top:2px}
+.p-recht{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0 8px;background:var(--vat);border-radius:20px;padding:4px}
+.p-recht button{height:36px;border-radius:17px;font-size:14px;color:var(--perk)}
+.p-recht button.on{background:var(--goud);color:#FBF8F2}
+.p-acties{display:flex;gap:8px;flex-wrap:wrap}
+.p-acties button{min-height:40px;padding:0 12px;border-radius:14px;font-size:14px;color:var(--goud);box-shadow:inset 0 0 0 1px var(--lijn3)}
+.p-acties button.weg{color:#9A2A3C;box-shadow:inset 0 0 0 1px rgba(180,52,74,.3)}
+.persoon.nieuw .p-lbl{display:block;font-size:13px;color:var(--rook);margin:0 2px 6px}
+.p-inp{width:100%;height:48px;border-radius:14px;background:var(--zwart);box-shadow:inset 0 0 0 1px var(--lijn3);padding:0 14px;font-size:17px}
+.ic-knop.klein{width:36px;height:36px;background:transparent;color:var(--rook);margin-left:-4px}
+.ic-knop.klein svg{width:20px;height:20px}
+/* uitnodiging ontvangen */
+#uitnodiging{position:fixed;inset:0;z-index:940;background:var(--zwart);display:none;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#uitnodiging.on{display:block}
+.u-binnen{max-width:420px;margin:0 auto;padding:calc(var(--safe-t) + 36px) 24px calc(var(--safe-b) + 32px);text-align:center}
+.u-zegel{width:110px;height:110px;margin:0 auto 18px}
+.u-zegel svg{width:100%;height:100%}
+.u-boven{font-size:12px;text-transform:uppercase;letter-spacing:.24em!important;color:var(--rook)}
+#uitnodiging h1{font-family:var(--f-disp);font-weight:400;font-size:32px;line-height:1.1;margin:8px 0 10px}
+.u-tekst{font-size:16px;color:var(--rook);margin-bottom:20px}
+.u-stappen{list-style:none;text-align:left;background:var(--kaart);border-radius:20px;padding:6px 14px;box-shadow:var(--zacht)}
+.u-stappen li{display:flex;align-items:center;gap:14px;padding:12px 0;font-size:16px;line-height:1.35}
+.u-stappen li+li{border-top:1px solid var(--lijn2)}
+.u-ic{flex:none;width:44px;height:44px;border-radius:14px;background:var(--vat);color:#2F7BF6;display:flex;align-items:center;justify-content:center}
+.u-ic svg{width:24px;height:24px}
+.u-ic.u-b{background:#F3EDE3;box-shadow:inset 0 0 0 1px var(--lijn3)}
+.u-ic.u-b svg{width:34px;height:34px}
+.u-code{margin:20px 0 8px;padding:16px;border-radius:20px;background:linear-gradient(155deg,#A85E2A,#6E3514);color:#FBF8F2}
+.u-code small{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.2em!important;color:#F0D9C2}
+.u-code b{display:block;font-family:var(--f-disp);font-weight:400;font-size:26px;margin-top:6px;letter-spacing:.04em!important}
+.u-hier{margin-top:14px;min-height:44px;font-size:15px;color:var(--goud);text-decoration:underline;text-underline-offset:4px}
+#kluis .k-rechten{list-style:none;text-align:left;margin:0 auto 20px;max-width:320px;font-size:15px;color:var(--rook)}
+#kluis .k-rechten li{padding:4px 0 4px 18px;position:relative}
+#kluis .k-rechten li::before{content:'';position:absolute;left:2px;top:12px;width:6px;height:6px;border-radius:3px;background:var(--goud)}
+</style>
 </head>
 <body>
 
@@ -907,7 +959,7 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
      ============================================================ -->
 <div id="welcome">
   <div class="w-stars" id="w-stars"></div>
-  <svg class="w-zegel" viewBox="0 0 180 180" role="img" aria-label="Zegel van Bart’s Cellar"><circle cx="90" cy="90" r="64" fill="none" stroke="#9C5524" stroke-width="2.2"/><circle cx="90" cy="90" r="45" fill="none" stroke="#9C5524" stroke-width="1"/><path id="zegelRand" d="M37 90 a53 53 0 1 1 106 0 a53 53 0 1 1 -106 0" fill="none"/><text font-family="Inter, sans-serif" font-size="10" font-weight="500" fill="#9C5524"><textPath href="#zegelRand" startOffset="0" textLength="333" lengthAdjust="spacing">· BART’S CELLAR · FLUMSERBERG · SINDS 2026 </textPath></text><text x="90" y="108" text-anchor="middle" font-family="Tenor Sans, sans-serif" font-size="50" fill="#2B1F18">B</text></svg>
+  <svg class="w-zegel" viewBox="0 0 180 180" role="img" aria-label="Zegel van Bart’s Cellar"><circle cx="90" cy="90" r="64" fill="none" stroke="#9C5524" stroke-width="2.2"/><circle cx="90" cy="90" r="45" fill="none" stroke="#9C5524" stroke-width="1"/><path id="zegelRand" d="M37 90 a53 53 0 1 1 106 0 a53 53 0 1 1 -106 0" fill="none"/><text font-family="Inter, sans-serif" font-size="10" font-weight="500" fill="#9C5524"><textPath href="#zegelRand" startOffset="0" textLength="333" lengthAdjust="spacing">· BART’S CELLAR · FLUMSERBERG · SINDS 2026 </textPath></text><path d="M120 0H371Q438 0 484.0 17.5Q530 35 558.0 63.0Q586 91 598.5 126.5Q611 162 611 198Q611 255 586.5 289.0Q562 323 528.0 341.0Q494 359 458.0 365.0Q422 371 400 372V376Q435 376 466.0 389.5Q497 403 520.5 424.5Q544 446 558.0 474.5Q572 503 572 535Q572 563 560.0 592.0Q548 621 523.5 645.0Q499 669 460.5 684.5Q422 700 370 700H120ZM211 44V350H321Q370 350 406.0 337.0Q442 324 465.5 302.0Q489 280 500.5 251.0Q512 222 512 190Q512 155 499.5 128.0Q487 101 466.0 82.0Q445 63 416.5 53.5Q388 44 356 44ZM211 394V656H333Q372 656 399.5 645.0Q427 634 444.5 616.0Q462 598 470.0 575.0Q478 552 478 529Q478 500 466.5 475.0Q455 450 434.5 432.0Q414 414 387.5 404.0Q361 394 331 394Z" transform="translate(73.475 108) scale(0.05 -0.05)" fill="#2B1F18"/></svg>
   <div class="w-xmas" id="w-xmas">Fijne Kerst!</div>
   <div class="w-woord" id="w-title">Bart’s Cellar</div>
   <div class="w-orn" aria-hidden="true"><span class="parels"></span><span class="ruit"></span><span class="parels"></span></div>
@@ -925,10 +977,11 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
     <div class="tab-panel active" id="tab-kelder">
       <header class="kop">
         <div class="kop-merk" id="kop-merk">
-          <svg class="merkje" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#9C5524" stroke-width="1.3"/><circle cx="20" cy="20" r="14.5" fill="none" stroke="#9C5524" stroke-width=".7"/><text x="20" y="26.5" text-anchor="middle" font-family="Tenor Sans, sans-serif" font-size="18" fill="#2B1F18">B</text></svg>
+          <svg class="merkje" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#9C5524" stroke-width="1.3"/><circle cx="20" cy="20" r="14.5" fill="none" stroke="#9C5524" stroke-width=".7"/><path d="M120 0H371Q438 0 484.0 17.5Q530 35 558.0 63.0Q586 91 598.5 126.5Q611 162 611 198Q611 255 586.5 289.0Q562 323 528.0 341.0Q494 359 458.0 365.0Q422 371 400 372V376Q435 376 466.0 389.5Q497 403 520.5 424.5Q544 446 558.0 474.5Q572 503 572 535Q572 563 560.0 592.0Q548 621 523.5 645.0Q499 669 460.5 684.5Q422 700 370 700H120ZM211 44V350H321Q370 350 406.0 337.0Q442 324 465.5 302.0Q489 280 500.5 251.0Q512 222 512 190Q512 155 499.5 128.0Q487 101 466.0 82.0Q445 63 416.5 53.5Q388 44 356 44ZM211 394V656H333Q372 656 399.5 645.0Q427 634 444.5 616.0Q462 598 470.0 575.0Q478 552 478 529Q478 500 466.5 475.0Q455 450 434.5 432.0Q414 414 387.5 404.0Q361 394 331 394Z" transform="translate(14.051 26.5) scale(0.018 -0.018)" fill="#2B1F18"/></svg>
           <span class="woordmerk"><b>Bart’s Cellar</b><small>Flumserberg</small></span>
         </div>
-        <button class="ic-knop plus alleen-eigenaar" onclick="switchTab('scan')" aria-label="Wijn toevoegen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button>
+        <button class="ic-knop plus bewerk" onclick="switchTab('scan')" aria-label="Wijn toevoegen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button>
+        <button class="ic-knop klein" onclick="openInstellingen()" aria-label="Instellingen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 1 0 0-6.8z M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.5-2-3.4-2.3 1a7.6 7.6 0 0 0-2.6-1.5L14.2 2.6h-4l-.4 2.5a7.6 7.6 0 0 0-2.6 1.5l-2.3-1-2 3.4 2 1.5a7.6 7.6 0 0 0 0 3l-2 1.5 2 3.4 2.3-1a7.6 7.6 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 2.6-1.5l2.3 1 2-3.4z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></button>
         <button class="ic-knop" onclick="toggleZoek()" aria-label="Zoeken in de kelder">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 a6.5 6.5 0 1 0 13 0 a6.5 6.5 0 1 0 -13 0 M15.3 15.3 L20.5 20.5" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"></path></svg>
         </button>
@@ -1058,7 +1111,7 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 21 V10.5 A7.5 7.5 0 0 1 19.5 10.5 V21 M2.5 21 H21.5 M7.5 14 a1 1 0 1 0 2 0 a1 1 0 1 0 -2 0 M11 14 a1 1 0 1 0 2 0 a1 1 0 1 0 -2 0 M14.5 14 a1 1 0 1 0 2 0 a1 1 0 1 0 -2 0 M7.5 17.6 a1 1 0 1 0 2 0 a1 1 0 1 0 -2 0 M11 17.6 a1 1 0 1 0 2 0 a1 1 0 1 0 -2 0 M14.5 17.6 a1 1 0 1 0 2 0 a1 1 0 1 0 -2 0" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"></path><path d="M12 1.5 L13.3 3 L12 4.5 L10.7 3 Z" fill="currentColor"></path></svg>
       <span class="tbtn-lbl">Kelder</span><span class="ruit"></span>
     </button>
-    <button class="tbtn alleen-eigenaar" id="tab-btn-scan" onclick="switchTab('scan')">
+    <button class="tbtn bewerk" id="tab-btn-scan" onclick="switchTab('scan')">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.9 4 H11.1 V7.2 C11.1 8.3 13 8.8 13 10.8 V20.5 H7 V10.8 C7 8.8 8.9 8.3 8.9 7.2 Z M7 12.5 H13 M7 16.5 H13 M14.6 6.5 a3.4 3.4 0 1 0 6.8 0 a3.4 3.4 0 1 0 -6.8 0 M18 5 V8 M16.5 6.5 H19.5" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 13.6 L10.9 14.5 L10 15.4 L9.1 14.5 Z" fill="currentColor"></path></svg>
       <span class="tbtn-lbl">Toevoegen</span><span class="ruit"></span>
     </button>
@@ -1087,7 +1140,7 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
   <div class="shhdr">
     <button class="shbtn" onclick="closeSheet('detail')">Sluiten</button>
     <span class="shtitle" id="detail-sheet-title"></span>
-    <button class="shbtn r alleen-eigenaar" onclick="editCurrentWine()">Wijzig</button>
+    <button class="shbtn r bewerk" onclick="editCurrentWine()">Wijzig</button>
   </div>
   <div class="shbody" id="detail-body"></div>
 </div>
@@ -1301,6 +1354,17 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
 </div>
 
 <!-- VERLANGLIJST -->
+<div class="sheet" id="sheet-instellingen" style="height:92svh">
+  <div class="shdl"></div>
+  <div class="shhdr">
+    <button class="shbtn" onclick="closeSheet('instellingen')">Sluiten</button>
+    <span class="shtitle">Instellingen</span>
+    <div style="min-width:44px"></div>
+  </div>
+  <div class="shbody" id="inst-body"></div>
+</div>
+<div id="uitnodiging" role="dialog" aria-label="Uitnodiging"></div>
+
 <div class="sheet" id="sheet-wensen" style="height:90svh">
   <div class="shdl"></div>
   <div class="shhdr">
@@ -1394,12 +1458,12 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
   <button class="terug verberg" onclick="sluitKluis()">Annuleer</button>
   <div class="licht"></div>
   <div class="merk verberg">Bart’s Cellar</div>
-  <h1 class="verberg">Kelder terughalen</h1>
-  <p class="uitleg verberg">Draai de knop naar elk getal van je keldercode en zet het vast.</p>
+  <h1 class="verberg" id="k-titel">Kelder terughalen</h1>
+  <p class="uitleg verberg" id="k-uitleg">Draai de knop naar elk getal van je keldercode en zet het vast.</p>
   <div class="slots verberg" id="k-slots" aria-live="polite"></div>
   <div class="stap verberg" id="k-stap">Eerste getal</div>
   <div class="stage" id="k-stage">
-    <div class="binnen"><span>B</span></div>
+    <div class="binnen"><span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M120 0H371Q438 0 484.0 17.5Q530 35 558.0 63.0Q586 91 598.5 126.5Q611 162 611 198Q611 255 586.5 289.0Q562 323 528.0 341.0Q494 359 458.0 365.0Q422 371 400 372V376Q435 376 466.0 389.5Q497 403 520.5 424.5Q544 446 558.0 474.5Q572 503 572 535Q572 563 560.0 592.0Q548 621 523.5 645.0Q499 669 460.5 684.5Q422 700 370 700H120ZM211 44V350H321Q370 350 406.0 337.0Q442 324 465.5 302.0Q489 280 500.5 251.0Q512 222 512 190Q512 155 499.5 128.0Q487 101 466.0 82.0Q445 63 416.5 53.5Q388 44 356 44ZM211 394V656H333Q372 656 399.5 645.0Q427 634 444.5 616.0Q462 598 470.0 575.0Q478 552 478 529Q478 500 466.5 475.0Q455 450 434.5 432.0Q414 414 387.5 404.0Q361 394 331 394Z" transform="translate(14.051 26.5) scale(0.018 -0.018)" fill="currentColor"/></svg></span></div>
     <div class="deur">
       <div class="rand"></div>
       <div class="wijzer"></div>
@@ -1416,8 +1480,8 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
   </div>
   <button class="typ verberg" id="k-typknop">Liever de code intypen</button>
   <div class="welkom">
-    <h2>De kelder is open</h2>
-    <p id="k-welkomtekst"></p>
+    <h2 id="k-welkomtitel">De kelder is open</h2>
+    <div id="k-welkomtekst"></div>
     <button class="hoofd" id="k-klaar">Naar mijn kelder</button>
   </div>
   <div class="blad" id="k-blad" role="dialog" aria-label="Code intypen">
@@ -1614,13 +1678,11 @@ const ICON_KELDER='<svg class="empty-ic" viewBox="0 0 24 24" aria-hidden="true">
 const ICON_BOEK='<svg class="empty-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5 H18 A1 1 0 0 1 19 3.5 V20.5 A1 1 0 0 1 18 21.5 H6 A1 1 0 0 1 5 20.5 V3.5 A1 1 0 0 1 6 2.5 Z M8.5 2.5 V21.5 M14.5 2.5 V8.5 L15.75 7.3 L17 8.5 V2.5 M12 12 H16.5 M12 15 H16.5 M12 18 H15" fill="none" stroke="currentColor" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10.4 11.1 L11.3 12 L10.4 12.9 L9.5 12 Z" fill="currentColor"></path></svg>';
 const ICON_GLAS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 H16 C16 9 14.5 11.5 12 11.5 C9.5 11.5 8 9 8 3 Z M12 11.5 V20 M8.5 20.5 H15.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
 const ICON_WEG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5 H19.5 M9.5 6.5 V4 H14.5 V6.5 M6.5 6.5 L7.5 20.5 H16.5 L17.5 6.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
-const MEDAILLON=`<svg viewBox="0 0 200 260" aria-hidden="true">
-  <ellipse cx="100" cy="136" rx="80" ry="108" fill="none" stroke="#E2CB93" stroke-width="1.6"></ellipse>
-  <ellipse cx="100" cy="136" rx="74" ry="102" fill="none" stroke="#E2CB93" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0 1" pathLength="80"></ellipse>
-  <ellipse cx="100" cy="136" rx="68" ry="96" fill="none" stroke="#E2CB93" stroke-width="0.7"></ellipse>
-  <g transform="translate(100 28)"><path d="M-11 -3.5 L-6 -9 H6 L11 -3.5 L0 9 Z" fill="#6A1020" stroke="#E2CB93" stroke-width="1.3" stroke-linejoin="round"></path><path d="M-11 -3.5 H11 M-6 -9 L-3.5 -3.5 L0 9 M6 -9 L3.5 -3.5 L0 9" fill="none" stroke="#E2CB93" stroke-width="0.7"></path></g>
-  <text x="104" y="178" text-anchor="middle" font-family="'Pinyon Script', cursive" font-size="138" fill="#E2CB93">B</text>
-</svg>`;
+const B_PAD='M120 0H371Q438 0 484.0 17.5Q530 35 558.0 63.0Q586 91 598.5 126.5Q611 162 611 198Q611 255 586.5 289.0Q562 323 528.0 341.0Q494 359 458.0 365.0Q422 371 400 372V376Q435 376 466.0 389.5Q497 403 520.5 424.5Q544 446 558.0 474.5Q572 503 572 535Q572 563 560.0 592.0Q548 621 523.5 645.0Q499 669 460.5 684.5Q422 700 370 700H120ZM211 44V350H321Q370 350 406.0 337.0Q442 324 465.5 302.0Q489 280 500.5 251.0Q512 222 512 190Q512 155 499.5 128.0Q487 101 466.0 82.0Q445 63 416.5 53.5Q388 44 356 44ZM211 394V656H333Q372 656 399.5 645.0Q427 634 444.5 616.0Q462 598 470.0 575.0Q478 552 478 529Q478 500 466.5 475.0Q455 450 434.5 432.0Q414 414 387.5 404.0Q361 394 331 394Z';
+function zegelSVG(kleur,tekst){ return `<svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="64" fill="none" stroke="${kleur}" stroke-width="2.2"/><circle cx="90" cy="90" r="45" fill="none" stroke="${kleur}" stroke-width="1"/><path id="zr${kleur.slice(1)}" d="M37 90 a53 53 0 1 1 106 0 a53 53 0 1 1 -106 0" fill="none"/><text font-family="Inter, sans-serif" font-size="10" font-weight="500" fill="${kleur}"><textPath href="#zr${kleur.slice(1)}" textLength="333" lengthAdjust="spacing">· BART’S CELLAR · FLUMSERBERG · SINDS 2026 </textPath></text><path d="${B_PAD}" transform="translate(73.475 108) scale(0.05 -0.05)" fill="${tekst}"/></svg>`; }
+const MEDAILLON=zegelSVG('#F0D9C2','#FBF3E8');
+const ZEGEL_GROOT=zegelSVG('#9C5524','#2B1F18');
+const ZEGEL_KLEIN=`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#9C5524" stroke-width="1.3"/><circle cx="20" cy="20" r="14.5" fill="none" stroke="#9C5524" stroke-width=".7"/><path d="M120 0H371Q438 0 484.0 17.5Q530 35 558.0 63.0Q586 91 598.5 126.5Q611 162 611 198Q611 255 586.5 289.0Q562 323 528.0 341.0Q494 359 458.0 365.0Q422 371 400 372V376Q435 376 466.0 389.5Q497 403 520.5 424.5Q544 446 558.0 474.5Q572 503 572 535Q572 563 560.0 592.0Q548 621 523.5 645.0Q499 669 460.5 684.5Q422 700 370 700H120ZM211 44V350H321Q370 350 406.0 337.0Q442 324 465.5 302.0Q489 280 500.5 251.0Q512 222 512 190Q512 155 499.5 128.0Q487 101 466.0 82.0Q445 63 416.5 53.5Q388 44 356 44ZM211 394V656H333Q372 656 399.5 645.0Q427 634 444.5 616.0Q462 598 470.0 575.0Q478 552 478 529Q478 500 466.5 475.0Q455 450 434.5 432.0Q414 414 387.5 404.0Q361 394 331 394Z" transform="translate(14.051 26.5) scale(0.018 -0.018)" fill="#2B1F18"/></svg>`;
 function kleurLabel(k){ return {rood:'Rood',wit:'Wit',rose:'Rosé',mousserend:'Mousserend',dessert:'Dessert'}[k]||k||''; }
 
 function toon(el,v){ if(typeof el==='string')el=document.getElementById(el); if(el)el.style.display=v?'':'none'; }
@@ -1911,6 +1973,13 @@ async function checkBackupBanner(){
     toon(bb,true);
   };
   if(!wijnen.length){ toon(bb,false); return; }
+  // 0. Verzamelfles geopend door iemand anders
+  const meld=((await dbInstelling('meldingen'))||[]).filter(m=>!m.gezien);
+  if(meld.length){
+    const m=meld[meld.length-1];
+    zet(meld.length>1?`${meld.length} verzamelflessen geopend`:'Verzamelfles geopend',`${m.door||'Iemand'} opende ${m.naam} op ${fmtDatum(m.datum)}.`,'Gezien',meldingenGezien);
+    return;
+  }
   // 1. De online kopie lukt al een tijd niet
   const cs=await cloudStatus();
   if(cs.alarm){
@@ -1937,7 +2006,7 @@ function renderKelderLijst(){
       ${ICON_KELDER}
       <h2>${isFiltered?'Niets gevonden':'De kelder is nog leeg'}</h2>
       <p>${isFiltered?'Probeer een ander woord of filter.':'Voeg je eerste fles toe via Toevoegen, onderin.'}</p>
-      ${isFiltered||isMeekijk?'':'<p style="margin-top:12px">Nieuwe telefoon? Haal je kelder terug met je keldercode.</p><button class="bc-link" onclick="vraagKeldercode()">Kelder terughalen</button><p style="margin-top:12px">Wil je meekijken in de kelder van Bart?</p><button class="bc-link" onclick="vraagMeekijkcode()">Meekijken</button>'}
+      ${isFiltered||isMeekijk?'':'<p style="margin-top:12px">Nieuwe telefoon? Haal je kelder terug met je keldercode.</p><button class="bc-link" onclick="vraagKeldercode()">Kelder terughalen</button><p style="margin-top:12px">Kreeg je een uitnodiging van Bart?</p><button class="bc-link" onclick="vraagMeekijkcode()">Ik heb een uitnodiging</button>'}
     </div>`;
     return;
   }
@@ -1959,7 +2028,7 @@ function wijnRijHTML(w){
   return `<div class="wrow" data-id="${w.id}">
     <div class="wrow-acts">
       <button class="sact open-a" onclick="openFlesSheet(event,'${w.id}')" ${n?'':'disabled'}>${ICON_GLAS}Openen</button>
-      <button class="sact del-a alleen-eigenaar" onclick="vraagVerwijder(event,'${w.id}')">${ICON_WEG}Verwijder</button>
+      <button class="sact del-a bewerk" onclick="vraagVerwijder(event,'${w.id}')">${ICON_WEG}Verwijder</button>
     </div>
     <div class="wrow-c">
       <span class="wdot ${w.kleur||''}" aria-hidden="true"></span>
@@ -2080,7 +2149,7 @@ function renderWijnDetail(w){
     <dl class="det-dl">
       <div class="vol" style="display:flex;align-items:center;justify-content:space-between">
         <div><dt>Voorraad</dt><dd>${n} ${n===1?'fles':'flessen'}</dd></div>
-        <div class="cnt-ctrl alleen-eigenaar">
+        <div class="cnt-ctrl bewerk">
           <button class="cnt-btn" onclick="updateAantal('${w.id}',-1)" ${n<=0?'disabled':''} aria-label="Eén fles minder">−</button>
           <button class="cnt-btn" onclick="updateAantal('${w.id}',1)" aria-label="Eén fles erbij">+</button>
         </div>
@@ -2091,10 +2160,10 @@ function renderWijnDetail(w){
     ${dw}
     ${w.notitie?`<div class="det-note"><b>Notitie</b>${esc(w.notitie)}</div>`:''}
     <div style="height:18px"></div>
-    <button class="btn-prim" onclick="openFlesSheet(null,'${w.id}')" ${n<=0||(isMeekijk&&w.verzamel)?'disabled':''}>Fles openen</button>
+    <button class="btn-prim" onclick="openFlesSheet(null,'${w.id}')" ${n<=0?'disabled':''}>Fles openen</button>
     ${noten?`<div class="shdr" style="margin-top:22px"><span>Proefnotities</span><span class="mini">${w.proefnotities.length}</span></div><div>${noten}</div>`:''}
     <div style="height:28px"></div>
-    <button class="btn-danger alleen-eigenaar" onclick="vraagVerwijder(event,'${w.id}')">Wijn verwijderen</button>
+    <button class="btn-danger bewerk" onclick="vraagVerwijder(event,'${w.id}')">Wijn verwijderen</button>
     <div class="mb32"></div>`;
 }
 
@@ -2102,6 +2171,7 @@ async function updateAantal(id,delta){
   const w=wijnen.find(x=>x.id===id); if(!w) return;
   const oud=w.aantal||0;
   w.aantal=Math.max(0,oud+delta);
+  if(isMeekijk&&w.aantal!==oud) await gastGebeurtenis({soort:'aantal',wijnId:id,delta:w.aantal-oud});
   await dbSlaWijnOp(w);
   if(w.aantal>oud) await log(w,'in',w.aantal-oud);
   if(w.aantal<oud) await log(w,'uit',oud-w.aantal);
@@ -2467,6 +2537,19 @@ async function saveWine(){
   };
 
   wijn.locatie=locLabel(wijn);
+  const nu=new Date().toISOString();
+  if(oudeWijn?.veldTijd) wijn.veldTijd=oudeWijn.veldTijd;
+  const velden=veldenVerschil(oudeWijn,wijn);
+  if(!isMeekijk) stempelVelden(wijn,velden,nu);
+  else {
+    const rij={};
+    if(!oudeWijn){ const w={...wijn}; delete w.proefnotities; delete w.verzamel; await gastFoto(w,rij); await gastGebeurtenis({soort:'nieuw',wijn:w,...rij}); }
+    else {
+      if(Object.keys(velden).length){ await gastFoto(velden,rij); await gastGebeurtenis({soort:'wijzig',wijnId:id,velden,...rij}); }
+      const delta=wijn.aantal-(oudeWijn.aantal||0);
+      if(delta) await gastGebeurtenis({soort:'aantal',wijnId:id,delta});
+    }
+  }
   await dbSlaWijnOp(wijn);
   if(!oudeWijn) await log(wijn,'in',wijn.aantal,wijn.aankoopjaar);
   else {
@@ -2489,10 +2572,10 @@ async function saveWine(){
 function openFlesSheet(evt,id,bevestigd){
   if(evt) evt.stopPropagation();
   const w=wijnen.find(x=>x.id===id); if(!w) return;
-  if(w.verzamel&&isMeekijk){ toast('Dit is een verzamelfles van Bart. Die open je niet via de app.',3500); return; }
   if(w.verzamel&&!bevestigd){
     vzWacht=()=>openFlesSheet(null,id,true);
-    document.getElementById('vz-tekst').textContent='Dit is een verzamelfles. Wil je hem openen?';
+    document.getElementById('vz-tekst').textContent=isMeekijk?'Dit is een verzamelfles van Bart. Toch openen? Bart krijgt daar een melding van.':'Dit is een verzamelfles. Wil je hem openen?';
+    document.querySelector('#vz-vraag .ja').textContent=isMeekijk?'Toch openen':'Ja, openen';
     document.getElementById('vz-vraag').classList.add('open');
     return;
   }
@@ -2558,6 +2641,7 @@ async function pasOpeningToe(w,n){
   if((w.proefnotities||[]).some(x=>x.id===n.id)) return false;
   const notitie={id:n.id,datum:n.datum,score:n.score||0,notitie:n.notitie||'',gelegenheid:n.gelegenheid||''};
   if(n.door) notitie.door=n.door;
+  if(w.verzamel) notitie.verzamel=true;
   if(Array.isArray(n.personen)&&n.personen.length) notitie.personen=n.personen.slice(0,12).map(x=>String(x).slice(0,40));
   w.proefnotities=[...(w.proefnotities||[]),notitie];
   const wasEr=(w.aantal||0)>0;
@@ -2585,6 +2669,7 @@ function closeActionSheet(){
 
 async function confirmDelete(){
   if(!deleteWijnId) return;
+  if(isMeekijk) await gastGebeurtenis({soort:'verwijder',wijnId:deleteWijnId});
   await dbVerwijderWijn(deleteWijnId);
   wijnen=await dbAlleWijnen();
   closeActionSheet(); closeSheet('detail');
@@ -2659,6 +2744,7 @@ function renderDrinkvenster(){
    STATISTIEKEN SHEET
    ================================================================ */
 function openStatsSheet(tab='stats'){
+  if(tab==='backup') return openInstellingen();
   statsTab=tab;
   document.getElementById('stats-sheet-title').textContent=tab==='backup'?'Back-up & Herstel':'Statistieken';
   renderStatsBody();
@@ -2696,22 +2782,13 @@ function toonAlles(id){ uitgeklapt[id]=true; renderStatsBody(); }
 
 async function renderStatsBody(){
   const sb=document.getElementById('stats-body');
-  const seg=`<div class="seg">
+  if(statsTab==='backup') statsTab='stats';
+  const seg=`<div class="seg seg2">
     <button class="${statsTab==='stats'?'on':''}" onclick="switchStatTab('stats')">Voorraad</button>
     <button class="${statsTab==='balans'?'on':''}" onclick="switchStatTab('balans')">Balans</button>
-    <button class="${statsTab==='backup'?'on':''}" onclick="switchStatTab('backup')">Back-up</button>
   </div>`;
   document.getElementById('stats-sheet-title').textContent={stats:'Voorraad',balans:'Balans per jaar',backup:'Back-up & Herstel'}[statsTab];
 
-  if(statsTab==='backup'&&isMeekijk){ sb.innerHTML=seg+'<div style="height:12px"></div>'+await renderMeekijkSectie()+'<div style="height:32px"></div>'; return; }
-  if(statsTab==='backup'){
-    const laatste=await dbInstelling('lastBackup');
-    const dagSinds=dagenSinds(laatste);
-    const cs=await cloudStatus();
-    const grens=cs.gezond?CFG.backupDagenCloud:CFG.backupDagen;
-    sb.innerHTML=seg+`<div style="height:12px"></div>${await renderBackupSectie(laatste,dagSinds,dagSinds===null||dagSinds>=grens,cs)}<div style="height:32px"></div>`;
-    return;
-  }
   if(statsTab==='balans'){ sb.innerHTML=seg+await renderBalans(); return; }
 
   // ---------- VOORRAAD ----------
@@ -2872,7 +2949,6 @@ async function renderBackupSectie(laatste,dagSinds,warn,cs){
     </div>
     <button class="btn-prim" onclick="maakBackup()">Back-up maken</button>
     <div class="finfo" style="padding:8px 0 16px">Een bestand met al je wijnen, foto’s en notities. Bewaar het in iCloud Drive of mail het naar Steven.</div>
-    ${await meekijkRegel()}
     <button class="btn-sec" onclick="vraagKeldercode()">Kelder terughalen met code</button>
     <button class="btn-sec" onclick="document.getElementById('backup-import').click()">Back-up-bestand terugzetten</button>
     <button class="bc-link" onclick="openHulp()">Hulp bij de back-up</button>
@@ -3373,7 +3449,8 @@ async function cloudSync(){
         wijnen:await Promise.all(wijnen.map(zonderFoto)),
         geschiedenis:await dbAlleGeschiedenis(),
         wensen:await Promise.all(wensenNu.map(zonderFoto)),
-        fotos:[...fotos.keys()], bewustLeeg:bewustLeeg&&!heeftData };
+        fotos:[...fotos.keys()], bewustLeeg:bewustLeeg&&!heeftData,
+        verwerkt:(await dbInstelling('verwerkteIds'))||[] };
       const r=await cloudFetch(`k/${code}/kelder`,{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify(data)});
       for(const h of (r.ontbrekend||[])){
         if(fotos.has(h)) await cloudFetch(`k/${code}/foto/${h}`,{method:'PUT',headers:{'content-type':'text/plain'},body:fotos.get(h)});
@@ -3389,7 +3466,7 @@ async function cloudSync(){
     }
   }finally{ cloudBezig=false; }
   checkBackupBanner();
-  if(openSheets.includes('stats')&&statsTab==='backup') renderStatsBody();
+  if(openSheets.includes('instellingen')) renderInstellingen();
 }
 
 function vraagKeldercode(){ openKluis(); }
@@ -3446,20 +3523,31 @@ let isMeekijk=false, laatsteInbox=0, laatsteMeekijk=0, meekijkBezig=false;
 
 // --- Bart's kant ---
 async function verwerkInbox(code){
-  const mk=await dbInstelling('meekijkcode');
-  if(!mk||Date.now()-laatsteInbox<45000) return [];
+  const actief=(await dbInstelling('meekijkcode'))||(await dbInstelling('toegangActief'));
+  if(!actief||Date.now()-laatsteInbox<45000) return [];
   laatsteInbox=Date.now();
   let r; try{ r=await cloudFetch(`k/${code}/inbox`); }catch(e){ return []; }
-  const ids=[], namen=[];
+  const gedaan=new Set((await dbInstelling('verwerkteIds'))||[]);
+  const ids=[], namen=[], nieuw=[];
+  const fotoVan=async ref=>{ try{ const x=await fetch(CLOUD_API+`k/${code}/foto/${ref.slice(5)}`,{cache:'no-store'}); return x.ok?await x.text():null; }catch(e){ return null; } };
   for(const e of (r.berichten||[])){
-    const w=wijnen.find(x=>x.id===e.wijnId);
-    if(w&&await pasOpeningToe(w,e)) namen.push((e.door||'Iemand')+': '+w.naam);
     ids.push(e.id); // ook als de wijn intussen weg is: bericht opruimen
+    if(gedaan.has(e.id)) continue;
+    nieuw.push(e.id);
+    if(!e.soort||e.soort==='geopend'){
+      const w=wijnen.find(x=>x.id===e.wijnId);
+      if(w&&await pasOpeningToe(w,e)){
+        namen.push((e.door||'Iemand')+': '+w.naam);
+        if(w.verzamel) await nieuweMelding({id:e.id,door:e.door||'',naam:w.naam+(w.jaargang?' '+w.jaargang:''),datum:e.datum});
+      }
+    } else if(await pasGebeurtenisToe(e,fotoVan)) namen.push((e.door||'Iemand')+' wijzigde de kelder');
   }
+  await onthoudVerwerkt(nieuw);
   if(namen.length){
     wijnen=await dbAlleWijnen(); renderKelderTab();
     if(huidigTab==='pn') renderProefnotities();
-    toast(namen.length===1?`Geopend door ${namen[0]}.`:`${namen.length} flessen geopend door meekijkers.`,3500);
+    if(huidigTab==='dw') renderDrinkvenster();
+    toast(namen.length===1?namen[0]+'.':`${namen.length} wijzigingen van anderen verwerkt.`,3500);
   }
   return ids;
 }
@@ -3500,32 +3588,16 @@ async function stopMeekijkcode(){
 }
 
 // --- Kant van de meekijker ---
-function zetMeekijkModus(aan){
+let meekijkRecht='kijken';
+function zetMeekijkModus(aan,recht){
   isMeekijk=aan;
+  if(recht) meekijkRecht=recht;
   document.body.classList.toggle('meekijk',aan);
+  document.body.classList.toggle('volledig',aan&&meekijkRecht==='volledig');
   document.getElementById('kelder-titel').textContent=aan?'Bart’s kelder':'Mijn kelder';
-  if(aan&&huidigTab==='scan') switchTab('kelder');
+  if(aan&&huidigTab==='scan'&&meekijkRecht!=='volledig') switchTab('kelder');
 }
-async function vraagMeekijkcode(vooringevuld){
-  if(wijnen.length&&!isMeekijk){ toast('Op deze telefoon staat al een eigen kelder. Meekijken kan op een telefoon zonder eigen kelder.',4500); return; }
-  const invoer=vooringevuld||prompt('Typ de meekijkcode die je van Bart kreeg, bijvoorbeeld ABCD-EFGH-JKLM.');
-  if(!invoer) return;
-  const mk=normaliseerCode(invoer);
-  if(!CODE_RE.test(mk)){ toast('Die code klopt niet helemaal. Hij heeft twaalf letters en cijfers.',3500); return; }
-  const naam=(prompt('Wat is je naam? Bart ziet dan wie er een fles opende.')||'').trim().slice(0,40);
-  if(!navigator.onLine){ toast('Daarvoor is internet nodig.'); return; }
-  toast('De kelder wordt opgehaald…',15000);
-  try{ await cloudFetch(`m/${mk}/kelder`); }
-  catch(e){ toast(/onbekend|Geen kelder/i.test(e.message)?'Bij deze code staat geen kelder. Kijk de code nog eens na.':'Ophalen lukte niet: '+e.message,4000); return; }
-  await dbInstelling('modus','meekijk');
-  await dbInstelling('meekijkcode',mk);
-  await dbInstelling('meekijkNaam',naam);
-  await dbInstelling('wachtrij',[]);
-  zetMeekijkModus(true);
-  laatsteMeekijk=0;
-  await meekijkVernieuw(true);
-  toast(`Je kijkt mee in de kelder van Bart.`,3000);
-}
+function vraagMeekijkcode(code){ openKluis({modus:'uitnodiging',code:code?normaliseerCode(code):null}); }
 async function meekijkVernieuw(forceer){
   if(!isMeekijk||meekijkBezig||!navigator.onLine) return;
   if(!forceer&&Date.now()-laatsteMeekijk<45000){ stuurWachtrij(); return; }
@@ -3559,20 +3631,26 @@ async function meekijkVernieuw(forceer){
       tx.oncomplete=res; tx.onerror=rej;
     });
     wijnen=await dbAlleWijnen();
-    // Eigen openingen die Bart's telefoon nog niet verwerkt heeft: hier alvast tonen
+    // Eigen openingen en wijzigingen die Bart's telefoon nog niet verwerkt heeft: hier alvast tonen
     let rij=(await dbInstelling('wachtrij'))||[];
-    const verwerkt=new Set(wijnen.flatMap(w=>(w.proefnotities||[]).map(n=>n.id)));
+    const verwerkt=new Set([...wijnen.flatMap(w=>(w.proefnotities||[]).map(n=>n.id)),...(data.verwerkt||[])]);
     rij=rij.filter(e=>!verwerkt.has(e.id));
-    for(const e of rij){ const w=wijnen.find(x=>x.id===e.wijnId); if(w) await pasOpeningToe(w,e); }
+    const eigenFoto=async(ref,e)=>e.fotoData||null;
+    for(const e of rij){
+      if(e.soort&&e.soort!=='geopend') await pasGebeurtenisToe(e,eigenFoto);
+      else { const w=wijnen.find(x=>x.id===e.wijnId); if(w) await pasOpeningToe(w,e); }
+    }
+    // Rechten kunnen veranderd zijn
+    try{ const info=await cloudFetch(`m/${mk}/info`); if(info.recht&&info.recht!==meekijkRecht){ await dbInstelling('meekijkRecht',info.recht); zetMeekijkModus(true,info.recht); } }catch(e){}
     await dbInstelling('wachtrij',rij);
     await dbInstelling('meekijkOk',new Date().toISOString());
     wijnen=await dbAlleWijnen();
     renderKelderTab(); await renderWensRegel();
     if(huidigTab==='pn'){ renderProefnotities(); if(pnModus==='kal') renderKalender(); }
     if(huidigTab==='dw') renderDrinkvenster();
-    if(openSheets.includes('stats')&&statsTab==='backup') renderStatsBody();
+    if(openSheets.includes('instellingen')) renderInstellingen();
   }catch(e){
-    if(/onbekend/i.test(e.message)) toast('Bart heeft het meekijken gestopt of een nieuwe code gemaakt.',4000);
+    if(/onbekend/i.test(e.message)){ meekijkBezig=false; await stopMeekijken(true); toast('Bart heeft je toegang tot zijn kelder ingetrokken.',5000); }
   }finally{ meekijkBezig=false; }
 }
 async function stuurWachtrij(){
@@ -3582,8 +3660,14 @@ async function stuurWachtrij(){
   let veranderd=false;
   for(const e of rij){
     if(e.verzonden) continue;
-    const {verzonden,...bericht}=e;
-    try{ await cloudFetch(`m/${mk}/geopend/${e.id}`,{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify(bericht)}); e.verzonden=true; veranderd=true; }
+    const {verzonden,fotoData,...bericht}=e;
+    try{
+      if(e.soort&&e.soort!=='geopend'){
+        if(fotoData){ const ref=(bericht.velden||bericht.wijn||{}).foto; if(ref) await cloudFetch(`m/${mk}/foto/${ref.slice(5)}`,{method:'PUT',headers:{'content-type':'text/plain'},body:fotoData}); }
+        await cloudFetch(`m/${mk}/wijziging/${e.id}`,{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify(bericht)});
+      } else await cloudFetch(`m/${mk}/geopend/${e.id}`,{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify(bericht)});
+      e.verzonden=true; veranderd=true;
+    }
     catch(err){ break; } // later opnieuw; hetzelfde id telt nooit dubbel
   }
   if(veranderd){
@@ -3596,25 +3680,26 @@ async function renderMeekijkSectie(){
   const ok=await dbInstelling('meekijkOk');
   const rij=(await dbInstelling('wachtrij'))||[];
   const naam=await dbInstelling('meekijkNaam');
-  return `<div class="bc-row"><div class="bc-inf"><strong>Je kijkt mee</strong><span>Dit is de kelder van Bart${ok?`, bijgewerkt op ${fmtDatum(ok)} om ${new Date(ok).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}`:''}. Alleen Bart voegt wijnen toe; jij kunt een fles openen${naam?` als ${esc(naam)}`:''}.</span></div></div>
-    ${rij.length?`<div class="bc-row warn"><div class="bc-inf"><strong>${rij.length===1?'Eén geopende fles':rij.length+' geopende flessen'} onderweg</strong><span>${rij.some(e=>!e.verzonden)?'Wordt verstuurd zodra er internet is.':'Komt binnen zodra Bart de app opent.'}</span></div></div>`:''}
+  const vol=meekijkRecht==='volledig';
+  return `<div class="inst-kop">Delen en toegang</div><div class="bc-row"><div class="bc-inf"><strong>${vol?'Je hebt volledige toegang':'Je kijkt mee'}</strong><span>Dit is de kelder van Bart${ok?`, bijgewerkt op ${fmtDatum(ok)} om ${new Date(ok).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}`:''}. ${vol?'Je kunt wijnen toevoegen, wijzigen en flessen openen':'Je kunt een fles openen'}${naam?` als ${esc(naam)}`:''}. Verzamelflessen markeren en toegang geven doet alleen Bart.</span></div></div>
+    ${rij.length?`<div class="bc-row warn"><div class="bc-inf"><strong>${rij.length===1?'Eén wijziging':rij.length+' wijzigingen'} onderweg</strong><span>${rij.some(e=>!e.verzonden)?'Wordt verstuurd zodra er internet is.':'Komt binnen zodra Bart de app opent.'}</span></div></div>`:''}
     <button class="btn-prim" onclick="meekijkVernieuw(true).then(()=>toast('Bijgewerkt.'))">Nu bijwerken</button>
     <div style="height:24px"></div>
     <button class="btn-danger" onclick="stopMeekijken()">Stoppen met meekijken</button>`;
 }
-async function stopMeekijken(){
+async function stopMeekijken(stil){
   const rij=(await dbInstelling('wachtrij'))||[];
-  if(!confirm(`Stoppen met meekijken?\nDe kelder van Bart verdwijnt van deze telefoon. Bij Bart verandert niets.${rij.some(e=>!e.verzonden)?'\n\nLet op: een geopende fles is nog niet verstuurd.':''}`)) return;
+  if(!stil&&!confirm(`Stoppen met meekijken?\nDe kelder van Bart verdwijnt van deze telefoon. Bij Bart verandert niets.${rij.some(e=>!e.verzonden)?'\n\nLet op: een geopende fles is nog niet verstuurd.':''}`)) return;
   await new Promise((res,rej)=>{
     const tx=db.transaction(['wijnen','geschiedenis','wensen'],'readwrite');
     ['wijnen','geschiedenis','wensen'].forEach(n=>tx.objectStore(n).clear());
     tx.oncomplete=res; tx.onerror=rej;
   });
-  for(const k of ['modus','meekijkcode','meekijkNaam','wachtrij','meekijkOk']) await dbInstelling(k,null);
-  zetMeekijkModus(false);
+  for(const k of ['modus','meekijkcode','meekijkNaam','wachtrij','meekijkOk','meekijkRecht']) await dbInstelling(k,null);
+  zetMeekijkModus(false,'kijken');
   wijnen=[]; renderKelderTab(); await renderWensRegel();
-  closeSheet('stats');
-  toast('Je kijkt niet meer mee.');
+  closeSheet('instellingen');
+  if(!stil) toast('Je kijkt niet meer mee.');
 }
 
 /* ---------- Hulp bij de back-up (ook voor Barts AI-assistent) ---------- */
@@ -3699,7 +3784,7 @@ const VZ_SLOT='<svg class="vz-slot" viewBox="0 0 22 26" aria-label="Verzamelfles
 function prijsNiveau(w){ const p=w.huidigeWaarde||w.aankoopprijs||0; if(!p) return 0; return p<25?1:p<60?2:p<120?3:4; }
 function prijsHTML(w){ const n=prijsNiveau(w); if(!n) return ''; return `<span class="prijsn" aria-label="Prijsniveau ${n} van 4"><em>${CFG.valuta}</em>${[1,2,3,4].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`; }
 function vzRijHTML(w){
-  if(isMeekijk) return w.verzamel?`<p class="vz-uitleg">${VZ_SLOT} Dit is een verzamelfles van Bart. Die open je niet via de app.</p>`:'';
+  if(isMeekijk) return w.verzamel?`<p class="vz-uitleg">${VZ_SLOT} Dit is een verzamelfles van Bart. Open je hem toch, dan krijgt Bart een melding.</p>`:'';
   return `<button class="vz-rij" onclick="zetVerzamel('${w.id}')"><span><b>Verzamelfles</b><small>${w.verzamel?'De sommelier raadt hem niet aan, en voor het openen vraagt de app het eerst.':'Bewaren voor later: de sommelier slaat hem over.'}</small></span><span class="vz-sw ${w.verzamel?'on':''}" role="switch" aria-checked="${!!w.verzamel}"></span></button>`;
 }
 async function zetVerzamel(id){
@@ -3793,7 +3878,7 @@ async function renderProefnotities(){
     if(e.soort==='in'){ soort='Toegevoegd'; extra=`<div class="tl-meta">${e.aantal} ${e.aantal===1?'fles':'flessen'} erbij${w&&locLabel(w)?' · '+esc(locLabel(w)):''}</div>`; }
     else if(e.soort==='open'){ soort='Geopend'; extra=`<div class="tl-meta">${e.aantal>1?e.aantal+' flessen':'Eén fles'} uit de kelder</div>`; }
     else {
-      const n=e.n; soort=n.score?'Geopend en beoordeeld':'Geopend en geproefd';
+      const n=e.n; soort=n.verzamel?'Verzamelfles geopend':n.score?'Geopend en beoordeeld':'Geopend en geproefd';
       const meta=[n.score?brilHTML(n.score)+`<span>${WOORDEN[n.score-1]}</span>`:'',n.gelegenheid?`<span>${n.score?'· ':''}${esc(n.gelegenheid)}</span>`:'',n.door?`<span>· geopend door ${esc(n.door)}</span>`:''].join('');
       extra=`${meta?`<div class="tl-meta">${meta}</div>`:''}${n.notitie?`<div class="tl-noot">${esc(n.notitie)}</div>`:''}${(n.personen||[]).length?`<div class="tl-met">${n.personen.map(p=>`<i>${esc(p.charAt(0))}</i>`).join('')}Met ${esc(metZin(n.personen))}</div>`:''}`;
     }
@@ -4012,10 +4097,18 @@ function kluisInit(){
     document.getElementById('k-blad').classList.remove('on');
     kluisControleer(code);
   };
-  document.getElementById('k-klaar').onclick=()=>{ sluitKluis(); switchTab('kelder'); };
+  document.getElementById('k-klaar').onclick=()=>{ sluitKluis(); switchTab('kelder'); document.getElementById('k-klaar').textContent='Naar mijn kelder'; };
 }
-function openKluis(){
+function openKluis(opts={}){
   kluisInit();
+  kluis.modus=opts.modus||'herstel';
+  const uitn=kluis.modus==='uitnodiging';
+  document.getElementById('k-titel').textContent=uitn?'Bart’s kelder openen':'Kelder terughalen';
+  document.getElementById('k-uitleg').textContent=uitn?'Draai de knop naar elk getal uit je uitnodiging en zet het vast.':'Draai de knop naar elk getal van je keldercode en zet het vast.';
+  document.getElementById('k-welkomtitel').textContent='De kelder is open';
+  document.getElementById('k-bladtekst').textContent=uitn?'De zes getallen uit je uitnodiging.':'De zes getallen van je keldercode.';
+  document.getElementById('k-wissel').textContent='Mijn code heeft letters';
+  document.getElementById('k-oud').hidden=true; document.getElementById('k-velden').hidden=false;
   Object.assign(kluis,{hoek:0,gekozen:[],bezig:false,klaar:false});
   document.getElementById('k-stage').classList.remove('open');
   document.getElementById('tel').classList.remove('klaar');
@@ -4025,6 +4118,21 @@ function openKluis(){
   document.getElementById('k-knop').style.transition='';
   kluisTeken(); kluisSlots();
   document.getElementById('kluis').classList.add('on');
+  if(opts.code&&/^\d\d(-\d\d){5}$/.test(opts.code)) kluisSpeelAf(opts.code.split('-').map(Number));
+}
+// Een code uit een uitnodiging: de knop draait zelf naar elk getal
+async function kluisSpeelAf(rij){
+  const knop=document.getElementById('k-knop');
+  kluis.bezig=true;
+  await new Promise(r=>setTimeout(r,700));
+  for(const v of rij){
+    let doel=-v*3.6; while(doel>kluis.hoek) doel-=360; if(kluis.hoek-doel>360) doel+=360;
+    knop.style.transition='transform .6s cubic-bezier(.4,0,.2,1)';
+    kluis.hoek=doel; kluisTeken();
+    await new Promise(r=>setTimeout(r,750));
+    knop.style.transition='';
+    kluis.bezig=false; kluisZetVast(); if(kluis.gekozen.length<kluis.N) kluis.bezig=true;
+  }
 }
 function sluitKluis(){ document.getElementById('kluis').classList.remove('on'); }
 function kluisZetVast(){
@@ -4039,6 +4147,7 @@ function kluisFout(tekst){
   setTimeout(()=>{ st.classList.remove('schud'); kluis.gekozen=[]; kluis.bezig=false; kluisSlots(tekst); },1400);
 }
 async function kluisControleer(code){
+  if(kluis.modus==='uitnodiging') return kluisUitnodiging(code);
   kluis.bezig=true;
   if(!navigator.onLine){ kluisFout('Daarvoor is internet nodig.'); return; }
   kluisSlots('Even kijken…');
@@ -4047,16 +4156,276 @@ async function kluisControleer(code){
   catch(e){ kluisFout(/Geen kelder/.test(e.message)?'Die code klopt nog niet. Probeer het opnieuw.':'Dat lukte niet: '+e.message); return; }
   if(!Array.isArray(data.wijnen)){ kluisFout('Er ging iets mis met de gegevens.'); return; }
   if(wijnen.length&&!confirm(`Kelder terughalen?\nDit vervangt ${wijnen.length} wijn(en) op deze telefoon door ${data.wijnen.length} wijn(en) uit je online kopie.`)){ kluis.gekozen=[]; kluis.bezig=false; kluisSlots(); return; }
-  document.querySelectorAll('#k-slots .slot').forEach((el,i)=>setTimeout(()=>el.classList.add('goed'),i*120));
   kluisSlots('');
+  document.querySelectorAll('#k-slots .slot').forEach((el,i)=>setTimeout(()=>el.classList.add('goed'),i*120));
   const knop=document.getElementById('k-knop');
   setTimeout(()=>{ knop.style.transition='transform 1.4s cubic-bezier(.5,0,.2,1)'; kluis.hoek-=360; kluisTeken(); kluisKlik(true); },800);
   const terug=zetKelderTerug(code,data);
   setTimeout(()=>{ kluisKlik(true); document.getElementById('k-stage').classList.add('open'); },2300);
   const mis=await terug;
   const fl=wijnen.reduce((s,w)=>s+(w.aantal||0),0), pn=wijnen.reduce((s,w)=>s+(w.proefnotities||[]).length,0);
-  document.getElementById('k-welkomtekst').textContent=`${fl} ${fl===1?'fles':'flessen'}, ${wijnen.length} ${wijnen.length===1?'wijn':'wijnen'} en ${pn} ${pn===1?'proefnotitie':'proefnotities'} zijn terug op hun plek.${mis?` ${mis} foto’s konden niet mee.`:''}`;
+  document.getElementById('k-welkomtekst').innerHTML=`<p>${fl} ${fl===1?'fles':'flessen'}, ${wijnen.length} ${wijnen.length===1?'wijn':'wijnen'} en ${pn} ${pn===1?'proefnotitie':'proefnotities'} zijn terug op hun plek.${mis?` ${mis} foto’s konden niet mee.`:''}</p>`;
   setTimeout(()=>document.getElementById('tel').classList.add('klaar'),2300);
+}
+async function kluisUitnodiging(code){
+  kluis.bezig=true;
+  if(wijnen.length&&!isMeekijk){ kluisFout('Op deze telefoon staat al een eigen kelder.'); return; }
+  if(!navigator.onLine){ kluisFout('Daarvoor is internet nodig.'); return; }
+  kluisSlots('Even kijken…');
+  let info;
+  try{ info=await cloudFetch(`m/${code}/info`); }
+  catch(e){ kluisFout(/onbekend|Geen kelder/i.test(e.message)?'Die code klopt nog niet. Probeer het opnieuw.':'Dat lukte niet: '+e.message); return; }
+  kluisSlots('');
+  document.querySelectorAll('#k-slots .slot').forEach((el,i)=>setTimeout(()=>el.classList.add('goed'),i*120));
+  const knop=document.getElementById('k-knop');
+  setTimeout(()=>{ knop.style.transition='transform 1.4s cubic-bezier(.5,0,.2,1)'; kluis.hoek-=360; kluisTeken(); kluisKlik(true); },800);
+  setTimeout(()=>{ kluisKlik(true); document.getElementById('k-stage').classList.add('open'); },2300);
+  const naam=await koppelGast(code,info);
+  const vol=info.recht==='volledig';
+  document.getElementById('k-welkomtitel').textContent=`Welkom in Bart’s kelder${naam?', '+naam:''}`;
+  document.getElementById('k-welkomtekst').innerHTML=`<ul class="k-rechten">${(vol?['Je ziet alles wat Bart ziet: de wijnen, de sommelier en de tijdlijn.','Je kunt wijnen toevoegen, wijzigen en een fles openen.','Verzamelflessen en wie er meekijkt regelt Bart.']:['Je ziet alle wijnen, de sommelier en de tijdlijn.','Je kunt een fles openen en zeggen hoe hij smaakte.','Toevoegen en wijzigen doet Bart zelf.']).map(t=>`<li>${t}</li>`).join('')}</ul>`;
+  document.getElementById('k-klaar').textContent='Naar de kelder';
+  setTimeout(()=>document.getElementById('tel').classList.add('klaar'),2300);
+}
+
+
+/* ================================================================
+   GEBEURTENISSEN: wijzigingen van gasten met volledige toegang
+   ----------------------------------------------------------------
+   Een gast wijzigt zijn eigen kopie meteen en stuurt de wijziging als gebeurtenis (met een vast
+   id) via de Worker naar Barts inbox. Barts telefoon past hem toe met pasGebeurtenisToe en zet het
+   id in "verwerkteIds" (mee in de online kopie). De gast past nog niet verwerkte gebeurtenissen na
+   elke verversing opnieuw toe op Barts stand. Zo telt niets dubbel, ook niet offline:
+   - per veld wint de laatste wijziging (tijdstempel per veld in wijn.veldTijd);
+   - de voorraad gaat via plus/min (delta), nooit onder nul;
+   - verwijderen gaat niet door als iemand de wijn daarna nog wijzigde.
+   ================================================================ */
+// druif en locatie worden afgeleid (uit druiven en rek/vak) en gaan dus niet apart mee
+const GAST_VELDEN=['naam','wijnhuis','jaargang','druiven','land','regio','kleur','rek','vak','aankoopjaar','aankoopprijs','huidigeWaarde','drinkenVanaf','drinkenTot','dwHandmatig','formaat','notitie','foto'];
+const leegWaarde=v=>v==null||v===''||v===false||(Array.isArray(v)&&!v.length);
+function gelijk(a,b,f){ if(f==='formaat'){ a=a||'standaard'; b=b||'standaard'; } return (leegWaarde(a)&&leegWaarde(b))||JSON.stringify(a)===JSON.stringify(b); }
+function veldenVerschil(oud,nieuw){ const v={}; GAST_VELDEN.forEach(f=>{ if(!gelijk(oud?.[f],nieuw[f],f)) v[f]=nieuw[f]; }); return v; }
+function stempelVelden(w,velden,tijd){ w.veldTijd={...(w.veldTijd||{})}; Object.keys(velden).forEach(f=>w.veldTijd[f]=tijd); }
+// foto: 'foto:<hash>' → data-URL (bij Bart uit de online kopie, bij de gast uit de wachtrij)
+async function pasGebeurtenisToe(e,fotoVan){
+  const tijd=e.tijd||new Date().toISOString();
+  const metFoto=async v=>{ if(typeof v.foto==='string'&&v.foto.startsWith('foto:')&&fotoVan) v.foto=await fotoVan(v.foto,e); return v; };
+  if(e.soort==='nieuw'&&e.wijn&&e.wijn.id){
+    if(wijnen.some(x=>x.id===e.wijn.id)) return false;
+    const w={...e.wijn}; delete w.verzamel; delete w.veldTijd;
+    await metFoto(w);
+    w.aantal=Math.max(0,parseInt(w.aantal)||0); w.proefnotities=[]; w.aangemaaktOp=w.aangemaaktOp||tijd;
+    w.druiven=Array.isArray(w.druiven)?w.druiven:[]; w.druif=w.druiven.join(', '); w.locatie=locLabel(w);
+    stempelVelden(w,Object.fromEntries(GAST_VELDEN.map(f=>[f,1])),tijd);
+    await dbSlaWijnOp(w); wijnen.push(w);
+    if(w.aantal) await log(w,'in',w.aantal,w.aankoopjaar,tijd);
+    return true;
+  }
+  const w=wijnen.find(x=>x.id===e.wijnId); if(!w) return false;
+  if(e.soort==='wijzig'&&e.velden){
+    const v={}; Object.keys(e.velden).forEach(f=>{ if(GAST_VELDEN.includes(f)&&!((w.veldTijd||{})[f]>tijd)) v[f]=e.velden[f]; });
+    if(!Object.keys(v).length) return false;
+    await metFoto(v);
+    Object.assign(w,v);
+    if(v.druiven) w.druif=(w.druiven||[]).join(', ');
+    w.locatie=locLabel(w);
+    stempelVelden(w,v,tijd);
+    await dbSlaWijnOp(w); return true;
+  }
+  if(e.soort==='aantal'){
+    const oud=w.aantal||0; w.aantal=Math.max(0,oud+(parseInt(e.delta)||0));
+    if(w.aantal===oud) return false;
+    await dbSlaWijnOp(w);
+    await log(w,w.aantal>oud?'in':'uit',Math.abs(w.aantal-oud),new Date(tijd).getFullYear(),tijd);
+    return true;
+  }
+  if(e.soort==='verwijder'){
+    if(Object.values(w.veldTijd||{}).some(t=>t>tijd)) return false; // daarna nog gewijzigd: laten staan
+    await dbVerwijderWijn(w.id); wijnen=wijnen.filter(x=>x.id!==w.id); return true;
+  }
+  return false;
+}
+async function onthoudVerwerkt(ids){
+  if(!ids.length) return;
+  const oud=(await dbInstelling('verwerkteIds'))||[];
+  await dbInstelling('verwerkteIds',[...oud.filter(x=>!ids.includes(x)),...ids].slice(-500));
+}
+// Gast met volledige toegang: een wijziging in de wachtrij zetten (en meteen proberen te versturen)
+async function gastGebeurtenis(e){
+  const rij=(await dbInstelling('wachtrij'))||[];
+  rij.push({id:uid(),tijd:new Date().toISOString(),door:(await dbInstelling('meekijkNaam'))||'',verzonden:false,...e});
+  await dbInstelling('wachtrij',rij);
+  stuurWachtrij();
+}
+async function sha256Hex(s){ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+// Een nieuwe foto van een gast: los meesturen, in de gebeurtenis alleen de verwijzing
+async function gastFoto(velden,rij){
+  if(typeof velden.foto==='string'&&velden.foto.startsWith('data:')){
+    const h=await sha256Hex(velden.foto); rij.fotoData=velden.foto; velden.foto='foto:'+h;
+  }
+}
+
+/* ================================================================
+   MELDINGEN (verzamelfles geopend door iemand anders)
+   ================================================================ */
+async function nieuweMelding(m){
+  const lijst=(await dbInstelling('meldingen'))||[];
+  if(lijst.some(x=>x.id===m.id)) return;
+  lijst.push(m); await dbInstelling('meldingen',lijst.slice(-50));
+}
+async function meldingenGezien(){
+  const lijst=((await dbInstelling('meldingen'))||[]).map(m=>({...m,gezien:true}));
+  await dbInstelling('meldingen',lijst); checkBackupBanner();
+}
+
+/* ================================================================
+   INSTELLINGEN: delen en toegang, back-up
+   ================================================================ */
+let instPersonen=null, instFout='', instNieuw=null;
+async function openInstellingen(){ instPersonen=null; instNieuw=null; await renderInstellingen(); openSheet('instellingen'); laadPersonen(); }
+async function laadPersonen(){
+  if(isMeekijk||DEMO) return;
+  if(!navigator.onLine){ instFout='Zonder internet zie je hier niet wie er meekijkt.'; renderInstellingen(); return; }
+  try{ const r=await cloudFetch(`k/${await keldercode()}/toegang`); instPersonen=r.personen||[]; instFout=''; await dbInstelling('toegangActief',instPersonen.length>0||!!(await dbInstelling('meekijkcode'))); }
+  catch(e){ instFout='Ophalen lukte niet: '+e.message; }
+  renderInstellingen();
+}
+const RECHT_LBL={kijken:'Meekijken',volledig:'Volledige toegang'};
+const RECHT_UITLEG={kijken:'Ziet de kelder en kan een fles openen.',volledig:'Kan ook wijnen toevoegen, wijzigen en verwijderen.'};
+function fmtSinds(iso){ return iso?fmtKort(iso):'nog niet'; }
+async function renderInstellingen(){
+  const el=document.getElementById('inst-body'); if(!el) return;
+  if(isMeekijk){ el.innerHTML=await renderMeekijkSectie()+'<div style="height:32px"></div>'; return; }
+  const laatste=await dbInstelling('lastBackup');
+  const dagSinds=dagenSinds(laatste);
+  const cs=await cloudStatus();
+  const grens=cs.gezond?CFG.backupDagenCloud:CFG.backupDagen;
+  let delen='';
+  if(DEMO) delen=`<div class="bc-row"><div class="bc-inf"><strong>Delen</strong><span>In de voorbeeldkelder kun je niemand uitnodigen.</span></div></div>`;
+  else {
+    const mk=await dbInstelling('meekijkcode');
+    const lijst=instPersonen===null?`<div class="finfo" style="padding:4px 4px 12px">${esc(instFout||'Even ophalen…')}</div>`:
+      (instPersonen.length||mk?'':`<div class="finfo" style="padding:4px 4px 12px">Nog niemand. Nodig iemand uit om mee te kijken, of geef volledige toegang om samen de kelder bij te houden.</div>`)+
+      instPersonen.map((p,i)=>`<div class="persoon">
+        <div class="p-kop"><span class="p-ic">${esc((p.naam||'?').charAt(0).toUpperCase())}</span><span class="p-naam"><b>${esc(p.naam||'Zonder naam')}</b><small>Sinds ${fmtSinds(p.sinds)} · laatst actief ${fmtSinds(p.laatst)}</small></span></div>
+        <div class="p-recht">${['kijken','volledig'].map(r=>`<button class="${p.recht===r?'on':''}" onclick="zetRecht(${i},'${r}')">${RECHT_LBL[r]}</button>`).join('')}</div>
+        <div class="p-acties"><button onclick="deelUitnodiging(${i})">Uitnodiging opnieuw delen</button><button class="weg" onclick="trekIn(${i})">Toegang intrekken</button></div>
+      </div>`).join('')+
+      (mk?`<div class="persoon"><div class="p-kop"><span class="p-ic">·</span><span class="p-naam"><b>Oude meekijkcode</b><small>${esc(mk)} · iedereen met deze code kijkt mee</small></span></div><div class="p-acties"><button class="weg" onclick="stopMeekijkcode()">Intrekken</button></div></div>`:'');
+    const form=instNieuw?`<div class="persoon nieuw">
+        <label class="p-lbl" for="inst-naam">Naam</label>
+        <input id="inst-naam" class="p-inp" placeholder="Bijv. Marieke" autocapitalize="words" value="${esc(instNieuw.naam)}" oninput="instNieuw.naam=this.value">
+        <div class="p-recht">${['kijken','volledig'].map(r=>`<button class="${instNieuw.recht===r?'on':''}" onclick="instNieuw.recht='${r}';renderInstellingen()">${RECHT_LBL[r]}</button>`).join('')}</div>
+        <div class="finfo" style="padding:2px 2px 10px">${RECHT_UITLEG[instNieuw.recht]}</div>
+        <button class="btn-prim" onclick="maakUitnodiging()">Uitnodiging maken en delen</button>
+        <button class="bc-link" onclick="instNieuw=null;renderInstellingen()">Annuleer</button>
+      </div>`:`<button class="btn-sec" onclick="instNieuw={naam:'',recht:'kijken'};renderInstellingen();setTimeout(()=>document.getElementById('inst-naam')?.focus(),50)">Iemand uitnodigen</button>`;
+    delen=lijst+form;
+  }
+  el.innerHTML=`<div class="inst-kop">Delen en toegang</div>${delen}
+    <div class="inst-kop">Back-up</div>${await renderBackupSectie(laatste,dagSinds,dagSinds===null||dagSinds>=grens,cs)}
+    <div style="height:32px"></div>`;
+}
+async function zetRecht(i,recht){
+  const p=instPersonen?.[i]; if(!p||p.recht===recht) return;
+  try{ await cloudFetch(`k/${await keldercode()}/toegang/${p.code}`,{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({recht})}); p.recht=recht; renderInstellingen(); toast(`${p.naam||'Deze persoon'}: ${RECHT_LBL[recht].toLowerCase()}.`); }
+  catch(e){ toast('Dat lukte niet: '+e.message,3500); }
+}
+async function trekIn(i){
+  const p=instPersonen?.[i]; if(!p) return;
+  if(!confirm(`Toegang van ${p.naam||'deze persoon'} intrekken?\nDe kelder verdwijnt dan van zijn of haar telefoon bij de volgende keer openen.`)) return;
+  try{ await cloudFetch(`k/${await keldercode()}/toegang/${p.code}`,{method:'DELETE'}); instPersonen.splice(i,1); renderInstellingen(); toast('Toegang ingetrokken.'); }
+  catch(e){ toast('Dat lukte niet: '+e.message,3500); }
+}
+async function maakUitnodiging(){
+  const naam=(instNieuw?.naam||'').trim().slice(0,40);
+  if(!naam){ toast('Vul eerst een naam in.'); document.getElementById('inst-naam')?.focus(); return; }
+  if(!navigator.onLine){ toast('Daarvoor is internet nodig.'); return; }
+  const code=nieuweKeldercode();
+  try{
+    await cloudFetch(`k/${await keldercode()}/toegang/${code}`,{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({naam,recht:instNieuw.recht})});
+  }catch(e){ toast('Dat lukte niet: '+e.message,3500); return; }
+  await dbInstelling('toegangActief',true); laatsteInbox=0;
+  await dbInstelling('cloudDirty',true); cloudSync(); // zorg dat er een online kopie klaarstaat
+  instNieuw=null;
+  (instPersonen||=[]).push({code,naam,recht:'kijken',sinds:new Date().toISOString(),laatst:null});
+  await laadPersonen();
+  const i=instPersonen.findIndex(p=>p.code===code);
+  deelUitnodiging(i);
+}
+function uitnodigingTekst(p){
+  const adres=new URL('.',location.href).href;
+  const link=`${adres}?uitnodiging=${p.code.replace(/-/g,'')}`;
+  const wat=p.recht==='volledig'?'Je kunt meekijken, flessen openen en de kelder mee bijhouden.':'Je kunt meekijken en een fles openen.';
+  return {link,tekst:`${p.naam?p.naam+', ':''}Bart nodigt je uit in zijn wijnkelder, The Treasure Room of the Flumserberg. ${wat}\n\nTik op de link en volg de stappen:\n${link}\n\nJe code: ${toonCode(p.code)}\n\nProost.`};
+}
+async function deelUitnodiging(i){
+  const p=instPersonen?.[i]; if(!p) return;
+  const {tekst}=uitnodigingTekst(p);
+  if(navigator.share){ try{ await navigator.share({title:'Uitnodiging voor Bart’s Cellar',text:tekst}); return; }catch(e){ if(e&&e.name==='AbortError') return; } }
+  try{ await navigator.clipboard.writeText(tekst); toast('Gekopieerd. Plak het in een bericht.'); }
+  catch(e){ prompt('Kopieer de uitnodiging:',tekst); }
+}
+
+/* ================================================================
+   UITNODIGING ONTVANGEN
+   ================================================================ */
+function isBeginscherm(){ return !!(navigator.standalone||window.matchMedia?.('(display-mode: standalone)').matches); }
+function uitnodigingUitAdres(){
+  const m=location.search.match(/[?&]uitnodiging=(\d{12})/); if(!m) return null;
+  return m[1].match(/\d\d/g).join('-');
+}
+async function behandelUitnodiging(code){
+  const schoon=()=>{ try{ history.replaceState(null,'',location.pathname); }catch(e){} };
+  if(isMeekijk&&(await dbInstelling('meekijkcode'))===code){ schoon(); return; }      // al gekoppeld
+  if(wijnen.length&&!isMeekijk){ schoon(); toast('Op deze telefoon staat al een eigen kelder. Een uitnodiging werkt op een telefoon zonder eigen kelder.',5000); return; }
+  if(!isBeginscherm()){ toonUitnodigingScherm(code); return; } // adres met code laten staan voor "Zet op beginscherm"
+  schoon();
+  const w=document.getElementById('welcome'); if(w) w.remove();
+  document.getElementById('app').removeAttribute('hidden');
+  openKluis({modus:'uitnodiging',code});
+}
+function toonUitnodigingScherm(code){
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const android=/Android/.test(navigator.userAgent);
+  const deelIc='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H4.5v10h15v-10H18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const plusIc='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 8.5v7M8.5 12h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  const stappen=ios?`<ol class="u-stappen">
+      <li><span class="u-ic">${deelIc}</span><span>Tik onderin Safari op de <b>Deel-knop</b>.</span></li>
+      <li><span class="u-ic">${plusIc}</span><span>Kies <b>Zet op beginscherm</b> en tik op <b>Voeg toe</b>.</span></li>
+      <li><span class="u-ic u-b">${ZEGEL_KLEIN}</span><span>Open <b>Bart’s Cellar</b> vanaf je beginscherm. De kluis staat dan voor je klaar.</span></li>
+    </ol>`:`<ol class="u-stappen">
+      <li><span class="u-ic">${plusIc}</span><span>${android?'Open het menu van je browser (de drie puntjes) en kies <b>Toevoegen aan startscherm</b>.':'Je kunt de kelder ook gewoon hier in de browser openen.'}</span></li>
+      <li><span class="u-ic u-b">${ZEGEL_KLEIN}</span><span>Open Bart’s Cellar en vul de code in bij de kluis.</span></li>
+    </ol>`;
+  const el=document.getElementById('uitnodiging');
+  el.innerHTML=`<div class="u-binnen">
+    <div class="u-zegel">${ZEGEL_GROOT}</div>
+    <p class="u-boven">Een uitnodiging</p>
+    <h1>Bart nodigt je uit in zijn kelder</h1>
+    <p class="u-tekst">Zet de app eerst op je beginscherm, dan heb je de kelder altijd bij de hand.</p>
+    ${stappen}
+    <div class="u-code"><small>Je code</small><b>${esc(toonCode(code))}</b></div>
+    <button class="u-hier" onclick="document.getElementById('uitnodiging').classList.remove('on');openKluis({modus:'uitnodiging',code:'${code}'})">Liever meteen hier openen</button>
+  </div>`;
+  el.classList.add('on');
+  const w=document.getElementById('welcome'); if(w) w.remove();
+  document.getElementById('app').removeAttribute('hidden');
+}
+// Na de kluis: koppelen aan Barts kelder
+async function koppelGast(code,info){
+  let naam=info.naam||'';
+  if(!naam) naam=(prompt('Wat is je naam? Bart ziet dan wie er een fles opende.')||'').trim().slice(0,40);
+  await dbInstelling('modus','meekijk');
+  await dbInstelling('meekijkcode',code);
+  await dbInstelling('meekijkNaam',naam);
+  await dbInstelling('meekijkRecht',info.recht||'kijken');
+  await dbInstelling('wachtrij',[]);
+  await dbInstelling('welkomGetoond',true);
+  zetMeekijkModus(true,info.recht);
+  laatsteMeekijk=0;
+  await meekijkVernieuw(true);
+  return naam;
 }
 
 /* ================================================================
@@ -4176,7 +4545,9 @@ async function init(){
   try{ if(navigator.storage&&navigator.storage.persist&&!(await navigator.storage.persisted())) await navigator.storage.persist(); }catch(e){}
 
   // Meekijken? (ingesteld op deze telefoon, of via een link met #meekijk=CODE)
-  if((await dbInstelling('modus'))==='meekijk') zetMeekijkModus(true);
+  if((await dbInstelling('modus'))==='meekijk') zetMeekijkModus(true,(await dbInstelling('meekijkRecht'))||'kijken');
+  const uitn=uitnodigingUitAdres();
+  if(uitn&&!DEMO) setTimeout(()=>behandelUitnodiging(uitn),300);
   const hashCode=(location.hash.match(/meekijk=([A-Za-z0-9-]+)/)||[])[1];
   if(hashCode&&!isMeekijk){ history.replaceState(null,'',location.pathname); setTimeout(()=>vraagMeekijkcode(hashCode),600); }
 
