@@ -1,12 +1,13 @@
 /* Service Worker — Bart's Cellar */
-const CACHE = 'bartscellar-v8';
+const CACHE = 'bartscellar-v9';
 const FILES = ['./index.html', './wijndata.js', './manifest.json',
   './apple-touch-icon-v2.png', './icon-192.png', './icon-512.png',
   './fonts/pinyon-script.woff2', './fonts/cormorant.woff2', './fonts/cormorant-italic.woff2',
   './fonts/eb-garamond.woff2', './fonts/eb-garamond-italic.woff'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
+  // Altijd vers van de server, niet uit de browsercache
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))));
   self.skipWaiting();
 });
 
@@ -17,17 +18,24 @@ self.addEventListener('activate', e => {
   self.clients.claim();
 });
 
-// Netwerk eerst (zodat updates direct binnenkomen), cache als offline
+// Eerst uit de cache, zodat de app ook in de kelder zonder bereik meteen opent.
+// Op de achtergrond halen we de nieuwste versie op voor de volgende keer.
+// Een nieuwe release (hoger CACHE-nummer) laadt de app één keer opnieuw (zie init in index.html).
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
-  if (new URL(e.request.url).pathname.includes('/api/')) return; // online kopie: nooit uit de cache
-  e.respondWith(
-    fetch(e.request)
-      .then(r => {
-        const kopie = r.clone();
-        caches.open(CACHE).then(c => c.put(e.request, kopie));
-        return r;
-      })
-      .catch(() => caches.match(e.request).then(r => r || caches.match('./index.html')))
-  );
+  const url = new URL(e.request.url);
+  if (url.origin !== location.origin || url.pathname.includes('/api/')) return; // online kopie: nooit uit de cache
+  e.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    const navigatie = e.request.mode === 'navigate';
+    const bewaard = await cache.match(e.request, { ignoreSearch: true })
+      || (navigatie ? await cache.match('./index.html') : undefined);
+    const netwerk = fetch(e.request).then(r => {
+      if (r.ok && r.type === 'basic') cache.put(e.request, r.clone());
+      return r;
+    });
+    if (bewaard) { e.waitUntil(netwerk.catch(() => {})); return bewaard; }
+    try { return await netwerk; }
+    catch (err) { return (await cache.match('./index.html')) || Response.error(); }
+  })());
 });

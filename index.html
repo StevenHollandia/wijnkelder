@@ -369,35 +369,11 @@ a{color:var(--goud);text-decoration:none}
 /* ================================================================
    TOEVOEGEN TAB
    ================================================================ */
-.scan-vlak{position:relative;height:292px;background:#0A0807;box-shadow:inset 0 0 0 1px rgba(200,165,100,.18);overflow:hidden;cursor:pointer;display:block;width:100%}
-.scan-vlak .hoek{position:absolute;width:28px;height:28px;border-color:var(--goud);border-style:solid;border-width:0}
-.scan-vlak .h1{left:50px;top:60px;border-left-width:1.5px;border-top-width:1.5px;border-top-left-radius:12px}
-.scan-vlak .h2{right:50px;top:60px;border-right-width:1.5px;border-top-width:1.5px;border-top-right-radius:12px}
-.scan-vlak .h3{left:50px;top:192px;border-left-width:1.5px;border-bottom-width:1.5px;border-bottom-left-radius:12px}
-.scan-vlak .h4{right:50px;top:192px;border-right-width:1.5px;border-bottom-width:1.5px;border-bottom-right-radius:12px}
-.scan-vlak .streep{position:absolute;left:62px;right:62px;top:139px;height:1px;background:var(--goud)}
-.scan-vlak .ruit{position:absolute;left:50%;top:135px;width:8px;height:8px;margin-left:-4px}
-.scan-vlak .barcode{position:absolute;left:50%;top:108px;width:170px;height:64px;margin-left:-85px;display:flex;gap:3px;opacity:.45}
-.scan-vlak .barcode i{height:64px;background:#4A3E37}
-.scan-vlak .tik{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-family:var(--f-disp);font-style:italic;font-size:18px;color:var(--lgoud)}
 .optie{width:100%;min-height:64px;padding:8px 0;border-bottom:1px solid var(--lijn2);display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left}
 .optie svg{width:26px;height:26px;color:var(--goud)}
 .optie .t{display:block;font-family:var(--f-disp);font-weight:600;font-size:21px;line-height:25px}
 .optie .s{display:block;font-size:15px;line-height:20px;color:var(--rook)}
 .optie .pijl{font-family:var(--f-disp);font-size:24px;color:var(--goud)}
-
-/* ================================================================
-   SCANNER
-   ================================================================ */
-#scanner-wrap{position:fixed;inset:0;z-index:300;background:#000;display:none;flex-direction:column}
-#scanner-wrap.on{display:flex}
-#scan-video{flex:1;width:100%;object-fit:cover}
-.scan-ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
-.scan-frame{width:260px;height:160px;border:1.5px solid var(--goud);border-radius:12px;box-shadow:0 0 0 2000px rgba(10,8,7,.6);position:relative}
-.scan-laser{position:absolute;top:50%;left:8px;right:8px;height:1px;background:var(--goud);animation:laserscan 2.4s ease-in-out infinite}
-@keyframes laserscan{0%{top:12%}50%{top:86%}100%{top:12%}}
-.scan-hint{position:absolute;bottom:-56px;left:50%;transform:translateX(-50%);white-space:nowrap;color:var(--lgoud);font-family:var(--f-disp);font-style:italic;font-size:19px}
-.scan-close{position:absolute;z-index:1;top:calc(var(--safe-t) + 8px);right:16px;width:44px;height:44px;border-radius:50%;background:rgba(17,13,12,.75);border:1px solid var(--lijn3);display:flex;align-items:center;justify-content:center;color:var(--perk);font-size:20px;pointer-events:auto;cursor:pointer}
 
 /* ================================================================
    STATISTIEKEN
@@ -643,29 +619,14 @@ body.meekijk #tabbar{grid-template-columns:repeat(3,minmax(0,1fr))}
     <div class="tab-panel" id="tab-scan">
       <div class="ptitel" style="margin-top:44px">
         <span class="boven">Toevoegen</span>
-        <h1>Scan een barcode</h1>
-        <p class="tekst">Richt op de barcode — staat de wijn al in je kelder, dan tellen we er een fles bij.</p>
+        <h1>Een fles erbij</h1>
+        <p class="tekst">Typ de naam van de wijn. Land, regio, druif en jaartal kies je uit een lijst.</p>
       </div>
-      <button class="scan-vlak" onclick="startScanner()" aria-label="Start de camera om een barcode te scannen">
-        <span class="barcode" aria-hidden="true" id="scan-barcode"></span>
-        <span class="hoek h1"></span><span class="hoek h2"></span><span class="hoek h3"></span><span class="hoek h4"></span>
-        <span class="streep"></span><span class="ruit"></span>
-        <span class="tik">Tik om de camera te starten</span>
-      </button>
-      <div style="margin-top:8px">
-        <button class="optie" onclick="openAddSheet(null)">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 H8 L19 9 L15 5 L4 16 Z M13 7 L17 11" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-          <span><span class="t">Handmatig invoeren</span><span class="s">Kies land, regio en druif uit de lijst</span></span>
-          <span class="pijl" aria-hidden="true">›</span>
-        </button>
-        <button class="optie" onclick="typBarcode()">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6 V18 M7 6 V18 M10 6 V18 M14 6 V18 M16 6 V18 M20 6 V18" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"></path></svg>
-          <span><span class="t">Barcode intypen</span><span class="s">Als de camera niet wil scannen</span></span>
-          <span class="pijl" aria-hidden="true">›</span>
-        </button>
-        <button class="optie" onclick="document.getElementById('csv-import').click()">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5 H14 L19 7.5 V21.5 H6 Z M14 2.5 V7.5 H19 M9 12 H16 M9 15 H16 M9 18 H13" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-          <span><span class="t">Lijst importeren</span><span class="s">Een CSV-bestand met je hele kelder</span></span>
+      <button class="btn-prim" onclick="openAddSheet(null)" style="margin-top:8px">Nieuwe wijn</button>
+      <div style="margin-top:20px">
+        <button class="optie" onclick="flesBijBestaande()">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5 V19 M5 12 H19" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"></path></svg>
+          <span><span class="t">Meer van een wijn die je al hebt</span><span class="s">Tik in je kelder op de wijn en dan op +</span></span>
           <span class="pijl" aria-hidden="true">›</span>
         </button>
         <button class="optie" onclick="document.getElementById('backup-import').click()">
@@ -728,19 +689,6 @@ body.meekijk #tabbar{grid-template-columns:repeat(3,minmax(0,1fr))}
   </nav>
 </div>
 
-<!-- ============================================================
-     SCANNER
-     ============================================================ -->
-<div id="scanner-wrap">
-  <video id="scan-video" autoplay playsinline muted></video>
-  <div class="scan-ov">
-    <div class="scan-frame">
-      <div class="scan-laser"></div>
-      <div class="scan-hint">Richt op de barcode</div>
-    </div>
-  </div>
-  <button class="scan-close" onclick="stopScanner()" aria-label="Sluiten">✕</button>
-</div>
 
 <!-- ============================================================
      BOTTOM SHEETS
@@ -885,6 +833,8 @@ body.meekijk #tabbar{grid-template-columns:repeat(3,minmax(0,1fr))}
       </div>
       <div class="finfo">Notities zijn doorzoekbaar via het zoekveld in je kelder.</div>
     </div>
+    <div style="height:8px"></div>
+    <button class="btn-prim" onclick="saveWine()">Bewaar</button>
     <div class="mb32"></div>
   </div>
 </div>
@@ -1069,8 +1019,6 @@ let tastingScore = 0;
 let huidigFoto = null;      // base64 string in add-sheet
 let huidigBarcode = '';
 let openSheets = [];        // stack
-let scanStream = null;
-let scanInterval = null;
 let deleteWijnId = null;
 let statsTab = 'stats';
 
@@ -1295,10 +1243,6 @@ function toggleZoek(){
   if(zb.hidden){ zb.hidden=false; inp.focus(); }
   else { zb.hidden=true; inp.value=''; onSearch(); }
 }
-async function typBarcode(){
-  const code=(prompt('Typ de cijfers onder de barcode')||'').replace(/\s/g,'');
-  if(code) verwerkBarcode(code);
-}
 
 
 /* ================================================================
@@ -1408,9 +1352,10 @@ function renderKelderLijst(){
   }
   const volgorde={rood:0,wit:1,rose:2,mousserend:3,dessert:4};
   lijst.sort((a,b)=>((b.aantal||0)>0)-((a.aantal||0)>0) || (volgorde[a.kleur]??9)-(volgorde[b.kleur]??9) || a.naam.localeCompare(b.naam,'nl'));
-  const n=lijst.length;
-  container.innerHTML=`<div class="shdr"><span>${zoekQ?'Gevonden':'In de kelder'}</span><span class="mini">${n} ${n===1?'wijn':'wijnen'}</span></div>
-    <div class="ilist">${lijst.map(wijnRijHTML).join('')}</div>`;
+  const vol=lijst.filter(w=>(w.aantal||0)>0), op=lijst.filter(w=>!(w.aantal||0));
+  const kop=(t,n)=>`<div class="shdr"${t==='Op'?' style="margin-top:22px"':''}><span>${t}</span><span class="mini">${n} ${n===1?'wijn':'wijnen'}</span></div>`;
+  container.innerHTML=(vol.length?kop(zoekQ?'Gevonden':'In de kelder',vol.length)+`<div class="ilist">${vol.map(wijnRijHTML).join('')}</div>`:'')+
+    (op.length?kop('Op',op.length)+`<div class="ilist">${op.map(wijnRijHTML).join('')}</div>`:'');
   container.querySelectorAll('.wrow').forEach(row=>{
     voegSwipeToe(row);
     row.querySelector('.wrow-c').addEventListener('click',()=>openWijnDetail(row.dataset.id));
@@ -1556,6 +1501,8 @@ function renderWijnDetail(w){
     <div style="height:18px"></div>
     <button class="btn-prim" onclick="openFlesSheet(null,'${w.id}')" ${n<=0?'disabled':''}>Fles openen</button>
     ${noten?`<div class="shdr" style="margin-top:22px"><span>Proefnotities</span><span class="mini">${w.proefnotities.length}</span></div><div>${noten}</div>`:''}
+    <div style="height:28px"></div>
+    <button class="btn-danger alleen-eigenaar" onclick="vraagVerwijder(event,'${w.id}')">Wijn verwijderen</button>
     <div class="mb32"></div>`;
 }
 
@@ -2019,62 +1966,9 @@ async function confirmDelete(){
   toast('Uit de kelder verwijderd.');
 }
 
-/* ================================================================
-   BARCODE SCANNER
-   ================================================================ */
-async function startScanner(){
-  if(!('BarcodeDetector' in window)){
-    toast('Scannen lukt niet op dit toestel — typ de code.');
-    return;
-  }
-  try{
-    const stream=await navigator.mediaDevices.getUserMedia({
-      video:{facingMode:'environment',width:{ideal:1920},height:{ideal:1080}}
-    });
-    scanStream=stream;
-    const video=document.getElementById('scan-video');
-    video.srcObject=stream;
-    document.getElementById('scanner-wrap').classList.add('on');
-    const detector=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128','code_39','qr_code']});
-    scanInterval=setInterval(async()=>{
-      if(video.readyState!==video.HAVE_ENOUGH_DATA) return;
-      try{
-        const codes=await detector.detect(video);
-        if(codes.length>0){
-          const code=codes[0].rawValue;
-          stopScanner();
-          verwerkBarcode(code);
-        }
-      }catch(e){}
-    },300);
-  }catch(e){
-    toast('Geef de app toegang tot de camera.');
-  }
-}
-
-function stopScanner(){
-  if(scanStream){ scanStream.getTracks().forEach(t=>t.stop()); scanStream=null; }
-  if(scanInterval){ clearInterval(scanInterval); scanInterval=null; }
-  document.getElementById('scanner-wrap').classList.remove('on');
-  document.getElementById('scan-video').srcObject=null;
-}
-
-function verwerkBarcode(code){
-  // Check of al in kelder
-  const bestaand=wijnen.find(w=>w.barcode===code);
-  if(bestaand){
-    // Verhoog aantal
-    bestaand.aantal=(bestaand.aantal||0)+1;
-    dbSlaWijnOp(bestaand).then(()=>log(bestaand,'in',1)).then(()=>{
-      wijnen=wijnen.map(w=>w.id===bestaand.id?bestaand:w);
-      renderKelderTab();
-      toast(`Een fles ${bestaand.naam} erbij — nu ${bestaand.aantal}.`);
-    });
-    return;
-  }
-  // Nieuwe wijn
-  openAddSheet({barcode:code});
-  setTimeout(()=>toast('Nieuwe wijn — vul de gegevens aan.', 3000),400);
+function flesBijBestaande(){
+  switchTab('kelder');
+  setTimeout(()=>toast('Tik op de wijn en dan op +.',3200),250);
 }
 
 /* ================================================================
@@ -2371,6 +2265,7 @@ async function renderBackupSectie(laatste,dagSinds,warn,cs){
     <button class="btn-sec" onclick="vraagKeldercode()">Kelder terughalen met code</button>
     <button class="btn-sec" onclick="document.getElementById('backup-import').click()">Back-up-bestand terugzetten</button>
     <button class="bc-link" onclick="openHulp()">Hulp bij de back-up</button>
+    <button class="bc-link" onclick="document.getElementById('csv-import').click()">Lijst importeren (CSV)</button>
     <div style="height:24px"></div>
     <button class="btn-danger" onclick="bevestigAllesVerwijderen()">Alles verwijderen</button>
   `;
@@ -3157,7 +3052,6 @@ async function deelHulp(){
    INITIALISATIE
    ================================================================ */
 async function init(){
-  document.getElementById('scan-barcode').innerHTML=[2,1,3,1,1,2,1,3,2,1,1,2,3,1,2,1,1,3,1,2,2,1,3,1].map(b=>`<i style="width:${b}px"></i>`).join('');
   await dbOpen();
 
   // Welkomscherm: toon alleen als nog niet getoond

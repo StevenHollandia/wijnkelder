@@ -16,7 +16,7 @@ Live: wordt verhuisd van GitHub Pages (https://stevenhollandia.github.io/wijnkel
 - `wijndata.js`: lijsten `LANDEN` (land + regio's, meest voorkomend eerst) en `DRUIVEN`.
 - `worker/index.js`: Cloudflare Worker. Serveert de app en de API onder `/api/` (status, kelder per keldercode, foto's los per SHA-256). Bewaart ook dag- (92 dagen), maand- en "voorleeg"-versies. Een lege kelder overschrijft nooit een gevulde kopie, behalve na Alles verwijderen.
 - `wrangler.jsonc`: Cloudflare-instellingen (KV-binding `KELDER`, wordt bij eerste deploy vanzelf aangemaakt). `.assetsignore`: wat niet als website online mag (deze map, worker, node_modules).
-- `sw.js`: service worker, netwerk-eerst met cache als terugval. **Verhoog `CACHE` (`bartscellar-vN`) bij elke release** en zet nieuwe bestanden in `FILES`.
+- `sw.js`: service worker, eerst uit de cache (snel openen zonder bereik), op de achtergrond bijwerken. Een gewijzigde `index.html` komt dus pas bij de tweede keer openen binnen, of meteen als het cachenummer omhoog gaat (de app herlaadt dan één keer). **Verhoog `CACHE` (`bartscellar-vN`) bij elke release** en zet nieuwe bestanden in `FILES`.
 - `manifest.json`, `apple-touch-icon-v2.png`, `icon-192.png`, `icon-512.png`: icoon. iOS toont geen SVG als beginschermicoon; bij een nieuw icoon een nieuwe bestandsnaam gebruiken, anders blijft Safari het oude tonen.
 - `voorbeeldinventaris.csv`: voorbeeld voor de CSV-import (puntkomma's; druiven met komma's ertussen).
 
@@ -34,7 +34,7 @@ Ontwerp (logo, icoon, iconen, stijlgids, schermen): https://claude.ai/artifact/P
 - Kleuren (CSS-variabelen): kelderzwart `#110D0C`, kelder `#1A1413`, vat `#241B19`, écrin `#6A1020`, bladgoud `#C8A564`, licht goud `#E2CB93`, perkament `#F1E8D8`, rook `#A39584`. Wijnsoorten: rood `#B4344A`, wit `#E4D49A`, rosé `#E0A397`, mousserend `#F3EBCF`, dessert `#C2842F`.
 - Letters: Pinyon Script alleen voor de naam en het monogram; Cormorant Garamond voor titels, wijnnamen, jaargangen (cursief, goud) en bedragen; EB Garamond voor tekst en labels in kleinkapitalen.
 - Vormen: rechthoeken 2px, écrinvlakken met dubbele omlijsting, briljanten (ruitjes) in plaats van sterren, één gouden hoofdknop per scherm, tikvlakken minimaal 44px, geen emoji.
-- Vier tabs (Kelder, Toevoegen, Drinkvenster, Proefnotities). Statistieken via het waardeblok, verlanglijst via de regel op de kelderpagina.
+- Vier tabs (Kelder, Toevoegen, Drinkvenster, Proefnotities). Geen barcodescanner: Safari op de iPhone ondersteunt dat niet. CSV-import staat onderaan Back-up, niet op Toevoegen. Statistieken via het waardeblok, verlanglijst via de regel op de kelderpagina.
 - Toon: kort, warm, een tikje plechtig; "je", nooit "u"; geen uitroeptekens.
 
 ## Werkwijze
