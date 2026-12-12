@@ -556,7 +556,7 @@ body.meekijk #tabbar{grid-template-columns:repeat(3,minmax(0,1fr))}
     <!-- TAB: KELDER -->
     <div class="tab-panel active" id="tab-kelder">
       <header class="kop">
-        <div class="kop-merk">
+        <div class="kop-merk" onclick="demoTik()">
           <svg viewBox="0 0 80 104" width="24" height="31" aria-hidden="true">
             <ellipse cx="40" cy="56" rx="34" ry="45" fill="none" stroke="#C8A564" stroke-width="2.4"></ellipse>
             <g transform="translate(40 11) scale(0.62)"><path d="M-11 -3.5 L-6 -9 H6 L11 -3.5 L0 9 Z" fill="#110D0C" stroke="#C8A564" stroke-width="3" stroke-linejoin="round"></path></g>
@@ -997,8 +997,8 @@ body.meekijk #tabbar{grid-template-columns:repeat(3,minmax(0,1fr))}
 /* ================================================================
    CONFIGURATIE  —  pas hier de welkomsttekst aan
    ================================================================ */
-// Voorbeeldkelder: alleen via de verborgen link ...?demo. Eigen opslag, nooit online.
-const DEMO = /[?&]demo(=|&|$)/.test(location.search);
+// Voorbeeldkelder: via de verborgen link ...?demo of vijf keer snel op het monogram tikken. Eigen opslag, nooit online.
+const DEMO = /[?&]demo(=|&|$)/.test(location.search) || (()=>{ try{ return localStorage.getItem('bcDemo')==='1'; }catch(e){ return false; } })();
 const DB_NAAM = DEMO ? 'bartscellar-demo' : 'bartscellar';
 const CFG = {
   welkomXmas:  'Fijne Kerst!',
@@ -3068,11 +3068,15 @@ async function deelHulp(){
 /* ================================================================
    VOORBEELDKELDER (alleen met ?demo in het adres)
    ================================================================ */
+const DEMO_VERSIE=3;
 async function vulDemo(){
-  if((await dbAlleWijnen()).length) return;
+  if((await dbInstelling('demoVersie'))===DEMO_VERSIE) return;
+  // Oudere voorbeeldkelder? Eerst leegmaken (dit is alleen de aparte voorbeeldopslag)
+  await new Promise((res,rej)=>{ const tx=db.transaction('wijnen','readwrite'); tx.objectStore('wijnen').clear(); tx.oncomplete=res; tx.onerror=rej; });
+  await dbLeegGeschiedenis(); await dbWens('clear');
   const nu=new Date(), j=nu.getFullYear();
   const dag=d=>new Date(nu.getTime()-d*864e5).toISOString();
-  const pn=(d,score,notitie,gelegenheid='')=>({id:uid(),datum:dag(d),score,notitie,gelegenheid});
+  const pn=(d,score,notitie,gelegenheid='',extra={})=>({id:uid(),datum:dag(d),score,notitie,gelegenheid,...extra});
   const basis={wijnhuis:'',druiven:[],land:'',regio:'',aantal:1,rek:'',vak:'',aankoopjaar:j-2,aankoopprijs:null,huidigeWaarde:null,drinkenVanaf:null,drinkenTot:null,notitie:'',foto:null,barcode:'',proefnotities:[]};
   const W=o=>({...basis,id:uid(),aangemaaktOp:dag(500),...o});
   const lijst=[
@@ -3081,12 +3085,13 @@ async function vulDemo(){
     W({naam:'Château Pichon Baron',wijnhuis:'Pichon Baron',jaargang:2015,druiven:['Cabernet Sauvignon','Merlot'],land:'Frankrijk',regio:'Bordeaux',kleur:'rood',aantal:6,rek:'A',vak:'3',aankoopjaar:j-5,aankoopprijs:110,huidigeWaarde:150,drinkenVanaf:2025,drinkenTot:2042,proefnotities:[pn(210,4,'Cassis, ceder en tabak. Strak maar al heerlijk.','Etentje met Steven')]}),
     W({naam:'Château Léoville Las Cases',wijnhuis:'Léoville Las Cases',jaargang:2010,druiven:['Cabernet Sauvignon','Merlot','Cabernet Franc'],land:'Frankrijk',regio:'Bordeaux',kleur:'rood',aantal:3,rek:'A',vak:'4',aankoopjaar:j-9,aankoopprijs:260,huidigeWaarde:380,drinkenVanaf:2022,drinkenTot:2045}),
     W({naam:'Gevrey-Chambertin Vieilles Vignes',wijnhuis:'Domaine Fourrier',jaargang:2019,druiven:['Pinot Noir'],land:'Frankrijk',regio:'Bourgogne',kleur:'rood',aantal:4,rek:'B',vak:'1',aankoopjaar:j-2,aankoopprijs:95,huidigeWaarde:120,drinkenVanaf:2024,drinkenTot:2034,proefnotities:[pn(60,4,'Kersen, bosgrond, zijdezacht.','Kerstdiner')]}),
-    W({naam:'Rioja Gran Reserva 904',wijnhuis:'La Rioja Alta',jaargang:2015,druiven:['Tempranillo','Graciano'],land:'Spanje',regio:'Rioja',kleur:'rood',aantal:2,rek:'B',vak:'2',aankoopjaar:j-3,aankoopprijs:55,huidigeWaarde:70,drinkenVanaf:2022,drinkenTot:j,proefnotities:[pn(140,4,'Vanille, gedroogde kers. Nu op zijn best.','Met de buren'),pn(25,5,'Nog mooier dan de vorige fles.','')]}),
+    W({naam:'Rioja Gran Reserva 904',wijnhuis:'La Rioja Alta',jaargang:2015,druiven:['Tempranillo','Graciano'],land:'Spanje',regio:'Rioja',kleur:'rood',aantal:2,rek:'B',vak:'2',aankoopjaar:j-3,aankoopprijs:55,huidigeWaarde:70,drinkenVanaf:2022,drinkenTot:j,proefnotities:[pn(140,4,'Vanille, gedroogde kers. Nu op zijn best.','Met de buren'),pn(25,5,'Nog mooier dan de vorige fles.','Zondagavond',{door:'Steven'})]}),
     W({naam:'Dôle du Valais',wijnhuis:'Provins',jaargang:2022,druiven:['Pinot Noir','Gamay'],land:'Zwitserland',regio:'Wallis',kleur:'rood',aantal:9,rek:'B',vak:'3',aankoopjaar:j-1,aankoopprijs:19,huidigeWaarde:19,drinkenVanaf:2023,drinkenTot:2027,notitie:'Huiswijn voor bij de raclette',proefnotities:[pn(320,3,'Licht en sappig, precies goed bij de raclette.','Skiweekend'),pn(95,3,'','')]}),
     W({naam:'Brunello di Montalcino',wijnhuis:'Biondi-Santi',jaargang:2019,druiven:['Sangiovese'],land:'Italië',regio:'Toscane',kleur:'rood',aantal:0,rek:'B',vak:'4',aankoopjaar:j-2,aankoopprijs:140,huidigeWaarde:160,drinkenVanaf:2027,drinkenTot:2045,proefnotities:[pn(180,3,'Te jong geopend. Strak en gesloten.','')]}),
     W({naam:'Meursault Les Narvaux',wijnhuis:'Domaine Roulot',jaargang:2020,druiven:['Chardonnay'],land:'Frankrijk',regio:'Bourgogne',kleur:'wit',aantal:3,rek:'C',vak:'1',aankoopjaar:j-2,aankoopprijs:120,huidigeWaarde:150,drinkenVanaf:2024,drinkenTot:2032}),
     W({naam:'Pouilly-Fumé Silex',wijnhuis:'Didier Dagueneau',jaargang:2021,druiven:['Sauvignon Blanc'],land:'Frankrijk',regio:'Loire',kleur:'wit',aantal:2,rek:'C',vak:'2',aankoopjaar:j-2,aankoopprijs:130,huidigeWaarde:160,drinkenVanaf:2024,drinkenTot:2033}),
-    W({naam:'Petite Arvine',wijnhuis:'Marie-Thérèse Chappaz',jaargang:2023,druiven:['Petite Arvine'],land:'Zwitserland',regio:'Wallis',kleur:'wit',aantal:5,rek:'C',vak:'3',aankoopjaar:j-1,aankoopprijs:38,huidigeWaarde:40,drinkenVanaf:2025,drinkenTot:2030,proefnotities:[pn(40,4,'Grapefruit en een zoutje. Heerlijk bij de vis.','Zondagmiddag')]}),
+    W({naam:'Petite Arvine',wijnhuis:'Marie-Thérèse Chappaz',jaargang:2023,druiven:['Petite Arvine'],land:'Zwitserland',regio:'Wallis',kleur:'wit',aantal:5,rek:'C',vak:'3',aankoopjaar:j-1,aankoopprijs:38,huidigeWaarde:40,drinkenVanaf:2025,drinkenTot:2030,proefnotities:[pn(40,4,'Grapefruit en een zoutje. Heerlijk bij de vis.','Zondagmiddag'),pn(18,4,'Bij de fondue. Iedereen wilde nog een glas.','Fondue-avond',{door:'Marieke'})]}),
+    W({naam:'Chianti Classico Riserva',wijnhuis:'Fèlsina',jaargang:2012,druiven:['Sangiovese'],land:'Italië',regio:'Toscane',kleur:'rood',aantal:2,rek:'B',vak:'5',aankoopjaar:j-9,aankoopprijs:32,huidigeWaarde:30,drinkenVanaf:2016,drinkenTot:2023,notitie:'Te lang laten liggen. Snel opdrinken.',proefnotities:[pn(260,2,'Over zijn top: bruin aan de rand, de fruit is weg.','',{door:'Marieke'})]}),
     W({naam:'Riesling Smaragd Achleiten',wijnhuis:'Prager',jaargang:2019,druiven:['Riesling'],land:'Oostenrijk',regio:'Wachau',kleur:'wit',aantal:1,rek:'C',vak:'4',aankoopjaar:j-4,aankoopprijs:48,huidigeWaarde:55,drinkenVanaf:2022,drinkenTot:j+1}),
     W({naam:'Whispering Angel',wijnhuis:"Château d'Esclans",jaargang:2024,druiven:['Grenache','Cinsault'],land:'Frankrijk',regio:'Provence',kleur:'rose',aantal:4,rek:'D',vak:'1',aankoopjaar:j,aankoopprijs:22,huidigeWaarde:22,drinkenVanaf:2025,drinkenTot:2026,proefnotities:[pn(150,3,'Fris en licht, voor op het terras.','Zomeravond')]}),
     W({naam:'Dom Pérignon',wijnhuis:'Moët & Chandon',jaargang:2013,druiven:['Chardonnay','Pinot Noir'],land:'Frankrijk',regio:'Champagne',kleur:'mousserend',aantal:2,rek:'D',vak:'2',aankoopjaar:j-3,aankoopprijs:180,huidigeWaarde:220,drinkenVanaf:2023,drinkenTot:2035,notitie:'Cadeau van Steven en Fabiënne',proefnotities:[pn(5,5,'Brioche, citroen en een fijne mousse.','Kerstavond')]}),
@@ -3094,20 +3099,57 @@ async function vulDemo(){
     W({naam:'Taylor’s Vintage Port',wijnhuis:"Taylor's",jaargang:2011,druiven:['Touriga Nacional'],land:'Portugal',regio:'Douro',kleur:'dessert',aantal:2,rek:'D',vak:'4',aankoopjaar:j-8,aankoopprijs:90,huidigeWaarde:130,drinkenVanaf:2030,drinkenTot:2060}),
     W({naam:'Château d’Yquem',wijnhuis:'Yquem',jaargang:2009,druiven:['Sémillon','Sauvignon Blanc'],land:'Frankrijk',regio:'Sauternes',kleur:'dessert',aantal:1,rek:'D',vak:'5',aankoopjaar:j-10,aankoopprijs:280,huidigeWaarde:420,drinkenVanaf:2020,drinkenTot:2060}),
   ];
+  // Etiketfoto's, getekend op het toestel
+  try{ await document.fonts.ready; }catch(e){}
+  const etiket=(w,i)=>{
+    const c=document.createElement('canvas'); c.width=600; c.height=800; const g=c.getContext('2d');
+    const papier=['#F1E8D8','#EFE2C4','#E9E4D6','#F3EBCF','#1A1413','#6A1020'][i%6], donker=i%6>=4;
+    g.fillStyle='#2A201D'; g.fillRect(0,0,600,800);
+    g.fillStyle=papier; g.fillRect(60,90,480,620);
+    const inkt=donker?'#C8A564':'#3A2A22';
+    g.strokeStyle=inkt; g.lineWidth=3; g.strokeRect(84,114,432,572); g.lineWidth=1; g.strokeRect(96,126,408,548);
+    g.fillStyle=inkt; g.textAlign='center';
+    g.font="italic 30px 'Cormorant Garamond', serif"; g.fillText(w.wijnhuis||'',300,220);
+    g.font="600 46px 'Cormorant Garamond', serif";
+    const woorden=w.naam.split(' '); let r='',y=330; const regels=[];
+    woorden.forEach(x=>{ const t=r?r+' '+x:x; if(g.measureText(t).width>380){ regels.push(r); r=x; } else r=t; }); regels.push(r);
+    regels.forEach(t=>{ g.fillText(t,300,y); y+=56; });
+    g.font="italic 40px 'Cormorant Garamond', serif"; g.fillText(w.jaargang||'NV',300,y+50);
+    g.font="22px 'EB Garamond', serif"; g.fillText([w.regio,w.land].filter(Boolean).join(' · ').toUpperCase(),300,620);
+    return c.toDataURL('image/jpeg',0.72);
+  };
+  lijst.forEach((w,i)=>{ if(i%3!==2) w.foto=etiket(w,i); });
+
   const ent=[];
-  for(const w of lijst){
+  for(const [i,w] of lijst.entries()){
     w.druif=w.druiven.join(', '); w.locatie=locLabel(w);
     await dbSlaWijnOp(w);
-    ent.push(logEntry(w,'in',w.aantal+w.proefnotities.length,w.aankoopjaar,new Date(w.aankoopjaar,2,15).toISOString()));
+    // Eerder gedronken flessen (alleen in het logboek), voor een gevulde jaarbalans
+    let eerder=0;
+    for(let k=0;k<(i%4);k++){ const jr=Math.max(w.aankoopjaar,j-1-((i+k)%4)); if(jr>=j) continue; eerder++; ent.push(logEntry(w,'uit',1,jr,new Date(jr,(i*3+k*5)%12,10+k).toISOString())); }
+    ent.push(logEntry(w,'in',w.aantal+w.proefnotities.length+eerder,w.aankoopjaar,new Date(w.aankoopjaar,2,15).toISOString()));
     w.proefnotities.forEach(p=>ent.push(logEntry(w,'uit',1,new Date(p.datum).getFullYear(),p.datum)));
   }
   await dbLog(ent);
   await dbInstelling('historieGevuld',true);
+  await dbInstelling('lastBackup',dag(6));
+  await dbInstelling('demoVersie',DEMO_VERSIE);
   const wens=o=>dbWens('put',{...basis,id:uid(),aangemaaktOp:dag(3),...o});
   await wens({naam:'Sassicaia',wijnhuis:'Tenuta San Guido',jaargang:2020,druiven:['Cabernet Sauvignon','Cabernet Franc'],land:'Italië',regio:'Toscane',kleur:'rood',aankoopprijs:280,notitie:'Ooit eens proeven'});
   await wens({naam:'Cornas Reynard',wijnhuis:'Thierry Allemand',jaargang:2019,druiven:['Syrah'],land:'Frankrijk',regio:'Rhône',kleur:'rood',aankoopprijs:160});
 }
+let demoTikken=[];
+function demoTik(){
+  const nu=Date.now(); demoTikken=demoTikken.filter(t=>nu-t<3000); demoTikken.push(nu);
+  if(demoTikken.length<5) return;
+  demoTikken=[];
+  if(DEMO){ toonKeuze('Voorbeeldkelder','Terug naar je eigen kelder?',[{label:'Voorbeeld wissen',cls:'goud',fn:demoWissen}]); return; }
+  toonKeuze('Voorbeeldkelder','Voorbeeldwijnen bekijken?',[
+    {label:'Voorbeeld bekijken',cls:'goud',fn:()=>{ try{ localStorage.setItem('bcDemo','1'); }catch(e){} location.reload(); }},
+  ]);
+}
 async function demoWissen(){
+  try{ localStorage.removeItem('bcDemo'); }catch(e){}
   try{ db.close(); }catch(e){}
   await new Promise(r=>{ const q=indexedDB.deleteDatabase('bartscellar-demo'); q.onsuccess=q.onerror=q.onblocked=r; });
   location.replace(location.pathname);

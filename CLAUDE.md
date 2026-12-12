@@ -29,7 +29,7 @@ Meekijken (blok Meekijken in index.html, `/api/m/...` in de Worker): Bart maakt 
 Online kopie (index.html, blok ONLINE KOPIE): elke schrijfactie roept `cloudGewijzigd()` aan; 20 s later (en bij app verlaten/openen) stuurt `cloudSync()` de stand. Ook zonder wijzigingen eens per week (hartslag), zodat een storing opvalt. Herstel: `vraagKeldercode()` → `haalKelderTerug()`.
 Bij een nieuwe store: DB-versie ophogen, store aanmaken in `onupgradeneeded`, en meenemen in `maakBackup`, `importBackup` en `bevestigAllesVerwijderen`.
 
-Voorbeeldkelder: met `?demo` achter het adres (bijv. https://bartscellar.bartscellar.workers.dev/?demo) vult de app een aparte opslag `bartscellar-demo` met een voorbeeldcollectie (`vulDemo`). Die gaat nooit online (cloud-functies stoppen bij `DEMO`) en raakt de echte kelder niet; de knop Wissen in de balk bovenaan verwijdert hem.
+Voorbeeldkelder: met `?demo` achter het adres (bijv. https://bartscellar.bartscellar.workers.dev/?demo), of in de geïnstalleerde app door binnen 3 seconden vijf keer op het monogram linksboven te tikken (zet `bcDemo` in localStorage), vult de app een aparte opslag `bartscellar-demo` met een voorbeeldcollectie (`vulDemo`). Die gaat nooit online (cloud-functies stoppen bij `DEMO`) en raakt de echte kelder niet; de knop Wissen in de balk bovenaan (of weer vijf keer tikken) verwijdert hem. Verhoog `DEMO_VERSIE` als de voorbeelddata verandert; dan wordt de voorbeeldkelder opnieuw gevuld.
 
 ## Huisstijl
 Ontwerp (logo, icoon, iconen, stijlgids, schermen): https://claude.ai/artifact/PssM13awZfq2FacZKrYFZL. Volg het bij elke UI-wijziging.
