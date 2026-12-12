@@ -3,6 +3,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "bartscellar",
+  "account_id": "bdd98223755c084b3346b1e8a1f57966", // alleen het eigen account van Bart's Cellar
   "main": "worker/index.js",
   "compatibility_date": "2026-12-11",
   "workers_dev": true,
