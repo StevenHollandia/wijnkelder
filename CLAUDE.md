@@ -2,7 +2,7 @@
 
 Wijnkelder-app (PWA) als kerstcadeau voor Bart. Hij is niet technisch en heeft geen ondersteuning: alles moet zonder uitleg werken en mag geen onderhoud vragen. Communiceer met Steven in het Nederlands, kort en zonder jargon; hij is geen developer.
 
-Live: wordt verhuisd van GitHub Pages (https://stevenhollandia.github.io/wijnkelder/, branch `main`) naar een eigen, gratis Cloudflare-account voor Bart (Worker `bartscellar` op workers.dev; adres invullen zodra live). Live zetten op Cloudflare: `npx wrangler deploy` in deze map. Zolang GitHub Pages aan staat, is een push naar `main` daar meteen live. Alleen live zetten als Steven daarom vraagt of het werk af en getest is. Verander het webadres nooit meer na de verhuizing: een ander adres betekent een lege opslag op de telefoon.
+Live: https://bartscellar.bartscellar.workers.dev (Worker `bartscellar` op Barts eigen, gratis Cloudflare-account). Live zetten: `npx wrangler deploy` in deze map. Voorheen GitHub Pages (https://stevenhollandia.github.io/wijnkelder/, branch `main`); zolang dat aan staat, is een push naar `main` daar ook live. Alleen live zetten als Steven daarom vraagt of het werk af en getest is. Verander het webadres nooit meer: een ander adres betekent een lege opslag op de telefoon.
 
 ## Uitgangspunten
 - Geen accounts voor Bart, geen betaalde diensten, geen API-sleutels in de code. De enige server is de gratis Cloudflare Worker op hetzelfde adres als de app.
@@ -31,12 +31,19 @@ Bij een nieuwe store: DB-versie ophogen, store aanmaken in `onupgradeneeded`, en
 
 Voorbeeldkelder: met `?demo` achter het adres (bijv. https://bartscellar.bartscellar.workers.dev/?demo), of in de geïnstalleerde app door binnen 3 seconden vijf keer op het monogram linksboven te tikken (zet `bcDemo` in localStorage), vult de app een aparte opslag `bartscellar-demo` met een voorbeeldcollectie (`vulDemo`). Die gaat nooit online (cloud-functies stoppen bij `DEMO`) en raakt de echte kelder niet; de knop Wissen in de balk bovenaan (of weer vijf keer tikken) verwijdert hem. Verhoog `DEMO_VERSIE` als de voorbeelddata verandert; dan wordt de voorbeeldkelder opnieuw gevuld.
 
-## Huisstijl
-Ontwerp (logo, icoon, iconen, stijlgids, schermen): https://claude.ai/artifact/PssM13awZfq2FacZKrYFZL. Volg het bij elke UI-wijziging.
-- Kleuren (CSS-variabelen): kelderzwart `#110D0C`, kelder `#1A1413`, vat `#241B19`, écrin `#6A1020`, bladgoud `#C8A564`, licht goud `#E2CB93`, perkament `#F1E8D8`, rook `#A39584`. Wijnsoorten: rood `#B4344A`, wit `#E4D49A`, rosé `#E0A397`, mousserend `#F3EBCF`, dessert `#C2842F`.
-- Letters: Pinyon Script alleen voor de naam en het monogram; Cormorant Garamond voor titels, wijnnamen, jaargangen (cursief, goud) en bedragen; EB Garamond voor tekst en labels in kleinkapitalen.
-- Vormen: rechthoeken 2px, écrinvlakken met dubbele omlijsting, briljanten (ruitjes) in plaats van sterren, één gouden hoofdknop per scherm, tikvlakken minimaal 44px, geen emoji.
-- Vier tabs (Kelder, Toevoegen, Drinkvenster, Proefnotities). Geen barcodescanner: Safari op de iPhone ondersteunt dat niet. CSV-import staat onderaan Back-up, niet op Toevoegen. Statistieken via het waardeblok, verlanglijst via de regel op de kelderpagina.
+## Ontwerp-onderdelen (versie 11)
+- Drie tabs: Kelder (plusknop in de kop opent Toevoegen), Sommelier (id `dw`, advies via `somScore`/`somWaarom`, het oude drinkvenster achter een knop), Tijdlijn (id `pn`, gebeurtenissen uit geschiedenis + proefnotities, kalender als tweede weergave).
+- Proefnotitie heeft optioneel `personen` (array, "Met wie"). Meekijkers sturen die mee; de Worker laat het veld door.
+- Wijn heeft optioneel `verzamel` (verzamelfles: sommelier slaat hem over, openen vraagt eerst bevestiging, meekijkers kunnen hem niet openen), `formaat` (half|standaard|magnum|groter, ontbreekt = 75 cl) en `dwHandmatig` (Bart heeft het drinkvenster zelf gewijzigd: nooit overschrijven).
+- Drinkvenster-model: `berekenDrinkvenster(wijn)` → {van, piek, tot, profiel, niveau, jaar}. Tabellen DW_STREEK, DW_DRUIF, DW_KLEUR, DW_NAAM. **De jaargangtabel DW_JAREN loopt t/m oogst 2026 (DW_JAREN_TOT); latere jaren tellen als normaal. Wie later verder gaat: DW_JAREN aanvullen en DW_JAREN_TOT verschuiven.**
+- Keldercode: nieuwe codes zijn zes getallen (12-47-03-88-26-59), in te voeren met de kluis (draaiknop) of door te typen. Oudere codes met letters (ABCD-EFGH-JKLM) blijven werken via "Mijn code heeft letters". Meekijkcodes houden letters. App (`CODE_RE`) en Worker (`CODE`) accepteren beide vormen.
+
+## Huisstijl (ivoor & cognac, vanaf versie 11)
+Basis-CSS staat bovenaan index.html; `style#ivoor-cognac` en `style#kluis-stijl` leggen het nieuwe ontwerp eroverheen. Ontwerptest: https://claude.ai/artifact/S9uZLUWiws1FpCLV33Gg4r
+- Kleuren: achtergrond #F3EDE3, kaart #FBF8F2, vlak #E9E0D2, vlak2 #DDD2C1, tekst #2B1F18, subtekst #7C6C5E, accent cognac #9C5524 (tekst erop #FBF8F2). Waardekaart/advies: verloop 155deg #A85E2A → #6E3514, subtekst #F0D9C2. Licht (color-scheme light).
+- Letters: Tenor Sans voor titels, Inter voor tekst (lokaal in `fonts/`, ook in de sw-cache). Pinyon Script alleen voor het logo.
+- Vormen: kaarten 22-24px, knoppen 16-18px, chips als pil, sheets 24px. Schaduw zacht 0 6px 20px rgba(80,45,20,.07). Zwevende menubalk 64px, pil, actieve tab cognac.
+- Beoordeling als cijfer met één decimaal plus ronde puntjes; geen ruiten of sterren. Geen emoji.
 - Toon: kort, warm, een tikje plechtig; "je", nooit "u"; geen uitroeptekens.
 
 ## Werkwijze

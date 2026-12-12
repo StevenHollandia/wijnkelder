@@ -1,9 +1,10 @@
 /* Service Worker — Bart's Cellar */
-const CACHE = 'bartscellar-v10';
+const CACHE = 'bartscellar-v11';
 const FILES = ['./index.html', './wijndata.js', './manifest.json',
   './apple-touch-icon-v2.png', './icon-192.png', './icon-512.png',
   './fonts/pinyon-script.woff2', './fonts/cormorant.woff2', './fonts/cormorant-italic.woff2',
-  './fonts/eb-garamond.woff2', './fonts/eb-garamond-italic.woff'];
+  './fonts/eb-garamond.woff2', './fonts/eb-garamond-italic.woff',
+  './fonts/tenor-sans.woff2', './fonts/inter.woff2'];
 
 self.addEventListener('install', e => {
   // Altijd vers van de server, niet uit de browsercache

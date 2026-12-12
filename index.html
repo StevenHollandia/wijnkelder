@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Bart's Cellar">
-<meta name="theme-color" content="#110D0C">
+<meta name="theme-color" content="#F3EDE3">
 <title>Bart's Cellar</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-v2.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="preload" href="fonts/pinyon-script.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/tenor-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* ================================================================
    LETTERTYPES (lokaal, werken offline)
@@ -524,6 +524,369 @@ body.meekijk #tabbar{grid-template-columns:repeat(3,minmax(0,1fr))}
 .mini{font-size:14px;color:var(--rook);font-weight:400}
 
 </style>
+<style id="ivoor-cognac">
+/* ================================================================
+   ONTWERP B1: IVOOR & COGNAC (bovenop de basisstijl hierboven)
+   ================================================================ */
+@font-face{font-family:'Tenor Sans';src:url(fonts/tenor-sans.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Inter';src:url(fonts/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:light;
+  --zwart:#F3EDE3;--kelder:#FBF8F2;--vat:#E9E0D2;--vat2:#DDD2C1;--ecrin:#8A4A20;
+  --goud:#9C5524;--lgoud:#9C5524;--perk:#2B1F18;--rook:#7C6C5E;--rook2:#8A7B6D;--rook3:#A3958A;
+  --lijn:rgba(156,85,36,.18);--lijn2:rgba(43,31,24,.08);--lijn3:rgba(156,85,36,.35);
+  --r-xl:24px;--tab-h:92px;--kaart:#FBF8F2;--zacht:0 6px 20px rgba(80,45,20,.07);--hoog:0 14px 34px rgba(80,45,20,.16);
+  --f-disp:'Tenor Sans','Gill Sans',sans-serif;--f-tekst:'Inter',system-ui,sans-serif}
+html{background:#F3EDE3}
+body *{font-variant-caps:normal!important;letter-spacing:0!important;font-size-adjust:.43}
+.script,.kop-merk span,.w-title,#kluis .merk,svg text{font-size-adjust:none!important}
+.wname,.det-name,h1,h2,.sum-big,.pn-name,.dwr-naam,.optie .t,.wensregel .t,.shtitle,.fsec-l{font-weight:400}
+.jr,.ptitel .boven,.ptitel p,.shdr{font-style:normal}
+svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fill="#110D0C"]{fill:#F3EDE3}
+
+/* welkom */
+#welcome::before{border-color:rgba(156,85,36,.3);border-radius:30px}
+#welcome::after{display:none}
+.w-btn{border-radius:18px;height:56px;color:#FBF8F2;box-shadow:0 10px 26px rgba(156,85,36,.25)}
+.w-star{border-radius:50%;transform:none;box-shadow:0 0 6px rgba(156,85,36,.35)}
+.w-orn{gap:10px}
+.w-orn .parels{height:1px;width:70px;background:linear-gradient(90deg,transparent,rgba(156,85,36,.7))}
+.w-orn .parels:last-child{background:linear-gradient(90deg,rgba(156,85,36,.7),transparent)}
+.w-orn .ruit{width:5px;height:5px}
+
+/* kop */
+.kop{justify-content:flex-start;gap:8px}.kop-merk{margin-right:auto}
+.ic-knop{width:44px;height:44px;border-radius:22px;background:var(--vat);margin-right:0}
+.ic-knop.plus{background:var(--goud);color:#FBF8F2;box-shadow:0 6px 16px rgba(156,85,36,.25)}
+.ptitel h1{font-size:38px;line-height:42px}
+.srchbox{background:var(--kaart);border:0;border-radius:22px;padding:0 14px;box-shadow:var(--zacht)}
+.terug-kelder{height:44px;margin-top:calc(var(--safe-t) - 4px);font-size:17px;color:var(--goud)}
+
+/* waardekaart */
+.ecrin{background:linear-gradient(155deg,#A85E2A 0%,#6E3514 100%);color:#FBF3E8;border-radius:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 12px 30px rgba(110,53,20,.22)}
+.ecrin::before,.ecrin::after{display:none}
+.summary{padding:20px 20px 16px;gap:12px}
+.sum-lbl{color:#F6E2CB;font-size:15px}.sum-big{font-size:48px;line-height:52px}
+.sum-link{color:#F0D9C2;font-family:var(--f-tekst);font-style:normal;font-size:14px}
+.sum-row{border-top:0;padding-top:0;gap:8px}
+.sum-s,.sum-s+.sum-s{background:rgba(251,243,232,.16);border-radius:14px;padding:8px 12px;border-left:0}
+.sum-v{font-size:24px;line-height:28px}.sum-l{color:#F0D9C2;font-size:13px}
+
+/* meldingen */
+.bb{background:var(--kaart);border:0;border-radius:18px;box-shadow:var(--zacht)}
+
+/* filters */
+.chip,.copt,.yr-quick button,.dchip{border:0;background:var(--vat)}
+.chip.on,.copt.on{background:var(--goud);color:#FBF8F2}
+.cdot,.csw,.leg-dot{box-shadow:0 0 0 1px rgba(43,31,24,.12)}
+
+/* kelderlijst */
+.shdr{padding:8px 4px 6px}
+.ilist{background:var(--kaart);border-radius:22px;padding:4px 0;box-shadow:var(--zacht);overflow:hidden}
+.wrow{border-bottom:0}
+.wrow-c{background:var(--kaart);grid-template-columns:42px minmax(0,1fr) auto;gap:12px;padding:10px 14px;min-height:64px}
+.wrow-c:active,.wens-rij:active,.dwr:active,.pn-row:active{background:#F6F0E6}
+.wdot{width:42px;height:42px;border-radius:13px;position:relative;background:rgba(163,149,132,.15);color:#A3958A}
+.wdot::after{content:'';position:absolute;left:14px;top:7px;width:14px;height:28px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 30'%3E%3Cpath d='M5.2 0h3.6v8.5c0 1.6 4.2 3.2 4.2 7.6V30H1V16.1c0-4.4 4.2-6 4.2-7.6z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 30'%3E%3Cpath d='M5.2 0h3.6v8.5c0 1.6 4.2 3.2 4.2 7.6V30H1V16.1c0-4.4 4.2-6 4.2-7.6z'/%3E%3C/svg%3E") center/contain no-repeat}
+.wdot.rood{background:rgba(180,52,74,.13);color:#B4344A}.wdot.wit{background:rgba(200,175,90,.18);color:#C9B262}
+.wdot.rose{background:rgba(224,163,151,.22);color:#D98C7C}.wdot.mousserend{background:rgba(200,180,120,.18);color:#D4C08C}
+.wdot.dessert{background:rgba(194,132,47,.15);color:#C2842F}
+.wname{font-size:20px;line-height:24px}.wmeta{font-size:14px}
+.wright{flex-direction:row;align-items:center}
+.wcnt{min-width:38px;height:30px;padding:0 10px;border-radius:15px;background:var(--vat);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600}
+.wpr{display:none}
+.sact.open-a{background:var(--goud);color:#FBF8F2}.sact.del-a{background:#A33448;color:#FBF3E8}
+
+/* zwevende menubalk met drie tabs */
+#tabbar{left:16px;right:16px;bottom:calc(20px + var(--safe-b));height:64px;padding:0 6px;border:0;border-radius:32px;background:rgba(251,248,242,.97);box-shadow:var(--hoog);align-items:center;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#tab-btn-scan{display:none}
+.tbtn{min-height:52px;height:52px;border-radius:26px;justify-content:center;gap:0;color:var(--rook);transition:background .25s,color .25s}
+.tbtn svg,.tbtn .ruit{display:none}
+.tbtn-lbl{font-size:13px}
+.tbtn.on{background:var(--goud);color:#FBF8F2}
+
+/* bladen */
+.backdrop{background:rgba(43,31,24,.32)}
+.sheet{background:var(--zwart);border-top:0;box-shadow:0 -10px 40px rgba(80,45,20,.15)}
+.shhdr::after{display:none}
+.shhdr{padding:6px 20px 6px}
+.shtitle{font-family:var(--f-disp);font-weight:600;font-size:20px}
+.shbtn{font-family:var(--f-tekst);font-style:normal;font-size:17px}
+.shbtn.r{font-size:17px;font-weight:500}
+
+/* formulier */
+.fsec-l{font-family:var(--f-disp);font-style:normal;font-size:18px;color:var(--perk);padding:0 4px 6px}
+.fgrp{border-top:0;background:var(--kaart);border-radius:18px;padding:0 14px;box-shadow:var(--zacht)}
+.frow{border-bottom:1px solid var(--lijn2)}.frow:last-child{border-bottom:0}
+.rekvak .frow{border-bottom:0}
+.flbl{color:var(--rook);font-size:15px}
+.photo-area{border:0;border-radius:20px;background:var(--kaart);box-shadow:var(--zacht)}
+.ac-drop{background:var(--kaart);border:0;border-radius:14px;box-shadow:var(--hoog)}
+.cpicker{padding:12px 0}
+.fles-rij{flex-direction:column;align-items:stretch!important;padding-top:10px}
+.fles-seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:6px 0 12px}
+#vz-vraag:not(.open){visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.fles-seg button{height:34px;padding:0 12px;border-radius:17px;background:var(--vat);font-size:15px;color:var(--perk)}
+.fles-seg button.on{background:var(--goud);color:#FBF8F2}
+
+/* wijndetail */
+.det-kop{border-radius:24px;height:210px}
+.loc-pil{background:rgba(43,31,24,.25)!important;border:0;color:#FBF3E8}
+.det-boven{color:var(--goud);font-size:15px}
+.det-name{font-size:38px;line-height:42px}
+.det-dl{border-top:0;background:var(--kaart);border-radius:18px;padding:0 14px;box-shadow:var(--zacht)}
+.det-dl > div{border-bottom:1px solid var(--lijn2)}
+.det-dl > div:nth-child(2n+3){border-left:1px solid var(--lijn2)}
+.det-dl > div:last-child,.det-dl > div:nth-last-child(2):not(.vol){border-bottom:0}
+.det-dl dt{font-size:13px}
+.cnt-btn{width:40px;height:40px;border-radius:20px;background:var(--vat);margin-left:6px}
+.det-note{border:0;border-radius:16px;background:var(--kaart);box-shadow:var(--zacht)}
+.det-note b{color:var(--rook)}
+.dw-blok{background:var(--kaart);border-radius:18px;padding:14px;box-shadow:var(--zacht)}
+.dwbalk .spoor{height:6px;top:7px;border-radius:3px;background:var(--vat2)}
+.dwbalk .venster{height:6px;top:7px;border-radius:3px;background:linear-gradient(90deg,#D49A62,#9C5524)}
+.dwbalk .nu{width:14px;height:14px;top:3px;margin-left:-7px;transform:none;border-radius:50%;background:#FBF8F2;box-shadow:0 0 0 2.5px var(--goud)}
+.dwbalk.klein .spoor,.dwbalk.klein .venster{height:4px;top:4px}
+.dwbalk.klein .nu{width:10px;height:10px;top:1px;margin-left:-5px;box-shadow:0 0 0 2px var(--goud)}
+
+/* knoppen */
+.btn-prim{border-radius:18px;height:56px;color:#FBF8F2;font-size:18px;box-shadow:0 10px 26px rgba(156,85,36,.25)}
+.btn-sec{border:0;border-radius:18px;background:var(--vat);color:var(--goud)}
+.btn-danger{border:0;border-radius:18px;background:rgba(180,52,74,.1);color:#9A2A3C}
+.as-box{background:var(--zwart);border-top:0}
+.as-btn{border-radius:18px;font-size:18px}
+.as-btn.red{background:#A33448;color:#FBF8F2}
+.as-btn.goud{color:#FBF8F2}
+.as-btn.lijn{border:0;background:var(--vat)}
+.as-btn.rood{border:0;background:rgba(180,52,74,.1);color:#9A2A3C}
+#toast{background:#2B1F18;color:#FBF3E8;border:0;border-radius:16px;box-shadow:var(--hoog);bottom:calc(var(--tab-h) + var(--safe-b) + 8px)}
+
+/* fles openen */
+.veld textarea{border:0;border-radius:16px;background:var(--kaart);box-shadow:var(--zacht)}
+.veld input{border-bottom:1px solid var(--lijn3)}
+.veld label,.beoord .lbl{color:var(--rook)}
+
+/* statistieken & back-up */
+.stat-card,.bc-row{background:var(--kaart);border:0;border-radius:20px;box-shadow:var(--zacht)}
+.bc-row.warn{box-shadow:inset 0 0 0 1.5px var(--goud)}
+.bc-inf .bc-code{font-style:normal}
+.seg{border:0;border-radius:22px;background:var(--vat);padding:4px;gap:4px}
+.seg button{height:38px;border-radius:19px}
+.seg button+button{border-left:0}
+.seg button.on{background:var(--goud);color:#FBF8F2}
+.bal-uit{color:#A33448}
+
+/* drinkvenster */
+.dw-hdr{border-bottom:0;padding:6px 4px 8px}
+.dw-hdr h3{font-style:normal;font-weight:600}
+.dwr{background:var(--kaart);border-bottom:0;border-radius:18px;padding:12px 16px 14px;margin-bottom:8px;box-shadow:var(--zacht)}
+
+/* proefnotities & kalender */
+.pn-row{background:var(--kaart);border-bottom:0;border-radius:18px;padding:14px 16px;margin-bottom:10px;box-shadow:var(--zacht)}
+.kal-grid{border-top:0;background:var(--kaart);border-radius:18px;padding:4px;box-shadow:var(--zacht)}
+.kal-dag{border-radius:12px}
+.kal-dag.gekozen{background:var(--vat);box-shadow:none}
+.kal-dagtitel{border-bottom:0;font-style:normal;font-weight:600}
+.tnote{border-bottom:1px solid var(--lijn2)}
+
+/* toevoegen */
+.foto-kaart{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;width:100%;height:170px;margin-top:6px;padding:20px;border-radius:24px;background:linear-gradient(155deg,#A85E2A 0%,#6E3514 100%);color:#FBF3E8;text-align:left;position:relative;box-shadow:0 12px 30px rgba(110,53,20,.22)}
+.foto-kaart .ic{position:absolute;top:18px;right:18px;width:56px;height:56px;border-radius:28px;background:rgba(251,243,232,.16);display:flex;align-items:center;justify-content:center}
+.foto-kaart .ic svg{width:26px;height:26px}
+.foto-kaart b{font-family:var(--f-disp);font-weight:400;font-size:30px;line-height:1.05}
+.foto-kaart span{font-size:15px;color:#F0D9C2;margin-top:4px}
+.optie{background:var(--kaart);border-bottom:0;border-radius:18px;padding:10px 14px;margin-bottom:8px;box-shadow:var(--zacht);grid-template-columns:44px minmax(0,1fr) auto}
+.optie svg{width:44px;height:44px;padding:11px;border-radius:14px;background:var(--vat)}
+.wensregel{background:var(--kaart);border:0;border-radius:18px;padding:8px 14px;box-shadow:var(--zacht);grid-template-columns:44px minmax(0,1fr) auto}
+.wensregel svg{width:44px;height:44px;padding:11px;border-radius:14px;background:var(--vat)}
+.wens-rij{background:var(--kaart);border-bottom:0;border-radius:18px;padding:10px 14px;margin-bottom:8px;grid-template-columns:42px minmax(0,1fr) auto}
+
+/* kiezers */
+.pick-grp{border-bottom:0;color:var(--goud);font-style:normal;font-weight:600}
+.pick-item{border-bottom:1px solid var(--lijn2)}
+.yr-type{border-bottom:1px solid var(--lijn3)}
+
+/* beoordeling: cijfer met ronde puntjes */
+.brill{gap:5px}
+.brill i{width:6px;height:6px;border:0;border-radius:50%;transform:none;background:var(--vat2)}
+.brill i.v{background:var(--goud)}
+.star-row{gap:6px}
+.star-inp span{width:18px;height:18px;border-radius:50%;transform:none;border:1px solid rgba(156,85,36,.45);transition:background .2s,transform .2s}
+.star-inp.on span{background:var(--goud);border-color:var(--goud);transform:scale(1.05)}
+.ruit,.kal-r i{border-radius:50%;transform:none}
+.kal-r i{width:5px;height:5px}
+.score{display:inline-flex;align-items:center;gap:7px}
+.score b{font-family:var(--f-disp);font-weight:500;font-size:15px;color:var(--perk);font-variant-numeric:lining-nums tabular-nums}
+.det-dl .score{flex-direction:column;align-items:flex-start;gap:4px}
+.det-dl .score b{font-size:26px;line-height:1}
+.top-row .score b{font-size:17px}
+
+/* tijdlijn */
+.tl-filter{display:flex;gap:8px;margin:0 -20px 16px 0;padding-right:20px;overflow-x:auto;scrollbar-width:none}
+.tl-filter::-webkit-scrollbar{display:none}
+.tl-filter button{flex:none;height:36px;padding:0 14px;border-radius:18px;background:var(--vat);font-size:15px;color:var(--perk)}
+.tl-filter button.on{background:var(--goud);color:#FBF8F2}
+.tl-maand{font-family:var(--f-disp);font-size:19px;color:var(--goud);margin:18px 0 10px 2px}
+.tl-maand:first-of-type{margin-top:4px}
+.tl{position:relative;padding-left:40px}
+.tl::before{content:'';position:absolute;left:15px;top:6px;bottom:6px;width:1.5px;background:linear-gradient(var(--lijn3),var(--lijn))}
+.tl-item{position:relative;margin-bottom:10px;cursor:pointer}
+.tl-ic{position:absolute;left:-40px;top:12px;width:32px;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:var(--zwart)}
+.tl-ic svg{width:16px;height:16px}
+.tl-ic.proef{background:var(--goud);color:#FBF8F2}
+.tl-ic.open{background:var(--kaart);color:var(--goud);box-shadow:inset 0 0 0 1.5px var(--goud)}
+.tl-ic.in{background:var(--vat);color:var(--goud)}
+.tl-kaart{background:var(--kaart);border-radius:18px;padding:12px 14px;box-shadow:var(--zacht)}
+.tl-item:active .tl-kaart{background:#F6F0E6}
+.tl-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;color:var(--rook)}
+.tl-soort{color:var(--goud);font-weight:500}
+.tl-naam{font-family:var(--f-disp);font-size:19px;line-height:1.25;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:14px;color:var(--rook)}
+.tl-noot{margin-top:6px;font-size:15px;line-height:1.4;color:var(--perk)}
+.tl-leeg{padding:40px 10px;text-align:center;color:var(--rook)}
+
+/* met wie */
+.mw{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}
+.mw button{height:38px;padding:0 15px;border-radius:19px;background:var(--vat);font-size:15px;color:var(--perk);transition:background .15s,color .15s}
+.mw button.on{background:var(--goud);color:#FBF8F2}
+.mw button.nieuw{background:transparent;box-shadow:inset 0 0 0 1px var(--lijn3);color:var(--goud)}
+.mw input{height:38px;width:150px;padding:0 15px;border-radius:19px;background:var(--kaart);box-shadow:inset 0 0 0 1.5px var(--goud);font-size:16px;border:0}
+.tl-met{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:14px;color:var(--rook)}
+.tl-met i{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:11px;background:var(--vat);color:var(--goud);font-style:normal;font-size:11px;font-weight:600;margin-right:-10px;box-shadow:0 0 0 2px var(--kaart)}
+.tl-met i:last-of-type{margin-right:4px}
+.tl-mensen{display:flex;gap:8px;margin:-6px -20px 16px 0;padding-right:20px;overflow-x:auto;scrollbar-width:none;align-items:center}
+.tl-mensen::-webkit-scrollbar{display:none}
+.tl-mensen span{flex:none;font-size:14px;color:var(--rook)}
+.tl-mensen button{flex:none;height:34px;padding:0 13px;border-radius:17px;box-shadow:inset 0 0 0 1px var(--lijn3);font-size:14px;color:var(--perk)}
+.tl-mensen button.on{background:var(--perk);color:#FBF8F2;box-shadow:none}
+
+/* sommelier */
+.som-rij{display:flex;gap:8px;margin:0 -20px 10px 0;padding-right:20px;overflow-x:auto;scrollbar-width:none;align-items:center}
+.som-rij::-webkit-scrollbar{display:none}
+.som-rij span{flex:none;width:66px;font-size:13px;color:var(--rook)}
+.som-rij button{flex:none;height:36px;padding:0 14px;border-radius:18px;background:var(--vat);font-size:15px;color:var(--perk)}
+.som-rij button.on{background:var(--goud);color:#FBF8F2}
+.som-rij button.druif{background:transparent;box-shadow:inset 0 0 0 1px var(--lijn3)}
+.som-rij button.druif.on{background:var(--goud);box-shadow:none}
+.som-advies{margin:18px 0 10px;padding:22px 20px 20px;border-radius:24px;color:#FBF8F2;background:linear-gradient(150deg,#A85E2A,#6E3514);box-shadow:0 14px 34px rgba(110,53,20,.28)}
+.som-lbl{font-size:12px;text-transform:uppercase;color:#F0D9C2}
+.som-naam{font-family:var(--f-disp);font-size:27px;line-height:1.15;margin:8px 0 4px}
+.som-naam .jr{color:#F0D9C2!important;opacity:1;font-size:.8em}
+.som-sub{font-size:14px;color:#F0D9C2}
+.som-uitleg{font-size:16px;line-height:1.5;margin:14px 0 18px}
+.som-knoppen{display:flex;gap:10px}
+.som-knoppen button{height:48px;border-radius:16px;font-size:16px}
+.som-open{flex:1;background:#FBF8F2;color:#6E3514}
+.som-meer{padding:0 18px;color:#FBF8F2;box-shadow:inset 0 0 0 1px rgba(251,248,242,.45)}
+.som-alt-kop{font-size:13px;text-transform:uppercase;color:var(--rook);margin:22px 4px 8px}
+.som-alt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;margin-bottom:8px;border-radius:18px;background:var(--kelder);box-shadow:0 1px 0 var(--lijn2),0 6px 18px rgba(80,45,20,.06)}
+.som-alt b{display:block;font-weight:500;font-size:16px;color:var(--perk)}
+.som-alt small{display:block;font-size:14px;color:var(--rook);margin-top:2px}
+.som-alt .pijl{margin-left:auto;color:var(--goud);font-size:20px}
+.som-leeg{padding:22px 20px;border-radius:24px;background:var(--kelder);color:var(--rook);margin:18px 0}
+.som-dwknop{display:block;margin:20px auto 8px;height:40px;padding:0 18px;border-radius:20px;color:var(--goud);box-shadow:inset 0 0 0 1px var(--lijn3);font-size:15px}
+#dw-content{margin-top:12px}
+.dw-voorstel{margin:4px 0 16px}
+
+/* prijsniveau en verzamelfles */
+.prijsn{display:inline-flex;align-items:center;gap:3px;margin-left:8px;font-size:11px;vertical-align:1px}
+.prijsn i{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.28}
+.prijsn i.on{opacity:1}
+.prijsn em{font-style:normal;margin-right:2px;opacity:.8}
+.som-advies .prijsn{color:#F0D9C2}
+.som-alt .prijsn{flex:none;margin-left:auto;color:var(--goud)}
+.som-alt .prijsn + .pijl{margin-left:6px}
+.som-vz{display:flex;align-items:center;gap:8px;margin:14px 4px 0;font-size:14px;color:var(--rook)}
+.vz-slot{display:inline-block;width:11px;height:13px;margin-left:7px;vertical-align:0;color:var(--goud)}
+.som-vz .vz-slot{margin:0}
+.vz-rij{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin:14px 0 4px;padding:14px 16px;border-radius:18px;background:var(--kelder);box-shadow:0 1px 0 var(--lijn2)}
+.vz-rij b{display:block;font-weight:500;font-size:16px;color:var(--perk)}
+.vz-rij small{display:block;font-size:13px;line-height:1.35;color:var(--rook);margin-top:2px}
+.vz-sw{flex:none;margin-left:auto;width:50px;height:30px;border-radius:15px;background:var(--vat2);position:relative;transition:background .25s}
+.vz-sw::after{content:'';position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#FBF8F2;box-shadow:0 2px 6px rgba(43,31,24,.2);transition:transform .25s cubic-bezier(.3,1.3,.5,1)}
+.vz-sw.on{background:var(--goud)}
+.vz-sw.on::after{transform:translateX(20px)}
+.vz-uitleg{margin:10px 4px 0;font-size:14px;color:var(--rook)}
+#vz-vraag{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:28px;background:rgba(43,31,24,.38);opacity:0;pointer-events:none;transition:opacity .25s}
+#vz-vraag.open{opacity:1;pointer-events:auto}
+#vz-vraag .vz-kaart{width:100%;max-width:340px;padding:26px 22px 18px;border-radius:24px;background:var(--zwart);text-align:center;box-shadow:0 20px 50px rgba(43,31,24,.3);transform:scale(.94);transition:transform .3s cubic-bezier(.3,1.3,.5,1)}
+#vz-vraag.open .vz-kaart{transform:none}
+#vz-vraag .vz-groot{width:26px;height:30px;color:var(--goud);margin-bottom:10px}
+#vz-vraag h3{font-family:var(--f-disp);font-weight:400;font-size:23px;color:var(--perk);margin:0 0 8px}
+#vz-vraag p{font-size:15px;line-height:1.45;color:var(--rook);margin:0 0 20px}
+#vz-vraag button{display:block;width:100%;height:50px;border-radius:16px;font-size:16px}
+#vz-vraag .ja{background:var(--goud);color:#FBF8F2;margin-bottom:8px}
+#vz-vraag .nee{color:var(--perk)}
+</style>
+<style id="kluis-stijl">
+/* ================================================================
+   KLUIS: keldercode terughalen met een draaiknop
+   ================================================================ */
+#kluis{position:fixed;inset:0;z-index:950;display:none;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;font-variant-numeric:lining-nums;font:17px/1.45 var(--tekst);
+  --binnen:#6E3514;--zwart:#F3EDE3;--kelder:#FBF8F2;--perk:#2B1F18;--rook:#7C6C5E;--goud:#9C5524;--lgoud:#9C5524;--onacc:#FBF8F2;
+  --ring:conic-gradient(from 210deg,#8C4E25,#E0A872,#8C4E25,#E0A872,#8C4E25,#E0A872,#8C4E25);--vlak:radial-gradient(circle at 50% 35%,#FBF8F2,#E3D7C4 78%);
+  --tick:#6E3514;--kernbg:#FBF8F2;--kerntxt:#6E3514;--slotbg:#FBF8F2;--rondbg:#E9E0D2;
+  --disp:'Tenor Sans',sans-serif;--tekst:'Inter',sans-serif;--script:'Pinyon Script',cursive;background:var(--zwart);color:var(--perk)}
+#kluis.on{display:flex}
+#kluis *{box-sizing:border-box;min-width:0}
+#kluis button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#kluis button:focus-visible,#kluis input:focus-visible{outline:2px solid var(--goud);outline-offset:3px}
+#kluis .tel{position:relative;width:100%;height:100%;background:var(--zwart);overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:calc(var(--safe-t) + 44px) 24px calc(var(--safe-b) + 20px)}
+#kluis .tel *{font-variant-numeric:lining-nums!important}
+#kluis .merk{font-family:var(--script);font-size:26px;color:var(--goud);height:36px}
+#kluis h1{margin:10px 0 0;font:400 34px/1.05 var(--disp);text-align:center}
+#kluis .uitleg{margin:8px 0 0;font-size:16px;color:var(--rook);text-align:center;max-width:300px}
+#kluis .slots{display:flex;gap:8px;margin-top:18px}
+#kluis .slot{width:44px;height:48px;border-radius:12px;background:var(--slotbg);border:1px solid transparent;display:flex;align-items:center;justify-content:center;font:500 22px var(--disp);color:var(--rook);transition:border-color .3s,background .3s,color .3s;box-shadow:0 2px 8px rgba(80,45,20,.06)}
+#kluis .slot.nu{border-color:var(--goud);color:var(--perk)}
+#kluis .slot.vast{background:rgba(156,85,36,.1);border-color:rgba(156,85,36,.45);color:var(--goud)}
+#kluis .slot.goed{background:var(--goud);color:var(--onacc);border-color:var(--goud)}
+#kluis .stap{margin-top:10px;min-height:22px;font-size:16px;color:var(--goud);text-align:center}
+#kluis .stage{position:relative;width:min(300px,78vw);aspect-ratio:1;margin-top:12px;perspective:1100px}
+#kluis .deur{position:absolute;inset:0;border-radius:50%;transform-origin:0% 50%;transition:transform 1.8s cubic-bezier(.6,.02,.2,1);transform-style:preserve-3d;z-index:2}
+#kluis .stage.open .deur{transform:rotateY(-108deg)}
+#kluis .binnen{position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle at 50% 45%,#FFF3D6 0%,#E0A872 20%,var(--binnen) 58%,#2B1408 100%);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 1.2s .6s;box-shadow:inset 0 0 40px rgba(0,0,0,.5)}
+#kluis .stage.open .binnen{opacity:1}
+#kluis .binnen span{font:110px var(--script);color:var(--binnen);opacity:0;transform:scale(.8);transition:opacity 1s 1.4s,transform 1.4s 1.4s}
+#kluis .stage.open .binnen span{opacity:.9;transform:scale(1)}
+#kluis .rand{position:absolute;inset:0;border-radius:50%;background:var(--ring);box-shadow:0 18px 40px rgba(80,45,20,.35),inset 0 0 0 1px rgba(255,240,200,.4)}
+#kluis .wijzer{position:absolute;left:50%;top:-6px;width:14px;height:14px;margin-left:-7px;background:var(--perk);transform:rotate(45deg);box-shadow:0 0 0 3px var(--zwart);z-index:4}
+#kluis .knop{position:absolute;inset:4.7%;border-radius:50%;background:var(--vlak);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -6px 18px rgba(80,45,20,.25);touch-action:none;cursor:grab}
+#kluis .knop svg{position:absolute;inset:0;width:100%;height:100%}
+#kluis .kern{position:absolute;inset:26%;border-radius:50%;background:var(--ring);box-shadow:0 6px 14px rgba(80,45,20,.35),inset 0 0 0 1px rgba(255,240,200,.5);display:flex;align-items:center;justify-content:center;pointer-events:none}
+#kluis .kern div{width:76%;height:76%;border-radius:50%;background:var(--kernbg);display:flex;align-items:center;justify-content:center;font:400 40px var(--disp);color:var(--kerntxt);box-shadow:inset 0 2px 6px rgba(80,45,20,.35)}
+#kluis .knop .t1{stroke:var(--tick)}
+#kluis .knop .t2{stroke:var(--tick);opacity:.55}
+#kluis .knop .tn{fill:var(--tick)}
+#kluis .knop .gr{fill:var(--tick);opacity:.15}
+#kluis .schud{animation:kschud .5s}
+@keyframes kschud{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+#kluis .fijn{display:flex;align-items:center;gap:18px;margin-top:14px}
+#kluis .rond{width:50px;height:50px;border-radius:25px;background:var(--rondbg);color:var(--goud);font:28px/1 var(--disp)}
+#kluis .hoofd{height:56px;padding:0 36px;border-radius:18px;box-shadow:0 10px 26px rgba(156,85,36,.25);background:var(--goud);color:var(--onacc);font-size:18px}
+#kluis .hoofd:active{opacity:.85}
+#kluis .typ{margin-top:auto;min-height:44px;font-size:16px;color:var(--rook);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(124,108,94,.4)}
+#kluis .licht{position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 42%,rgba(224,168,114,.35),transparent 70%);opacity:0;transition:opacity 2s 1s;pointer-events:none}
+#kluis .klaar .licht{opacity:1}
+#kluis .welkom{position:absolute;left:24px;right:24px;bottom:calc(var(--safe-b) + 36px);text-align:center;opacity:0;transform:translateY(16px);transition:opacity 1s 2.2s,transform 1s 2.2s;pointer-events:none}
+#kluis .klaar .welkom{opacity:1;transform:none;pointer-events:auto}
+#kluis .welkom h2{margin:0;font:400 36px/1.05 var(--disp)}
+#kluis .welkom p{margin:8px 0 22px;color:var(--rook)}
+#kluis .welkom .hoofd{width:100%}
+#kluis .klaar .verberg{opacity:0;pointer-events:none;transition:opacity .6s}
+#kluis .blad{position:absolute;left:0;right:0;bottom:0;background:var(--kelder);border-radius:24px 24px 0 0;padding:22px 24px calc(var(--safe-b) + 30px);transform:translateY(105%);transition:transform .4s cubic-bezier(.32,.72,0,1);z-index:10;box-shadow:0 -20px 50px rgba(80,45,20,.2)}
+#kluis .blad.on{transform:none}
+#kluis .blad h3{margin:0;font:400 24px var(--disp);text-align:center}
+#kluis .blad p{margin:4px 0 16px;font-size:15px;color:var(--rook);text-align:center}
+#kluis .velden{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+#kluis .velden input,#kluis .oud input{width:100%;height:56px;border-radius:12px;border:1px solid rgba(156,85,36,.35);background:var(--zwart);color:var(--perk);font:400 22px var(--disp);text-align:center}
+#kluis .oud input{font-size:20px;text-transform:uppercase}
+#kluis .wissel{display:block;margin:12px auto 0;min-height:40px;font-size:15px;color:var(--goud)}
+#kluis .bladknoppen{display:flex;gap:12px;margin-top:14px}
+#kluis .bladknoppen button{flex:1}
+#kluis .lijn{height:54px;border-radius:14px;border:1px solid rgba(156,85,36,.35);color:var(--rook);font-size:17px}
+#kluis .terug{position:absolute;left:16px;top:calc(var(--safe-t) + 4px);height:44px;z-index:20;font-size:17px;color:var(--goud)}
+@media(prefers-reduced-motion:reduce){#kluis *{transition-duration:.01ms!important;animation-duration:.01ms!important;transition-delay:0s!important}}
+</style>
 </head>
 <body>
 
@@ -564,6 +927,7 @@ body.meekijk #tabbar{grid-template-columns:repeat(3,minmax(0,1fr))}
           </svg>
           <span>Bart’s Cellar</span>
         </div>
+        <button class="ic-knop plus alleen-eigenaar" onclick="switchTab('scan')" aria-label="Wijn toevoegen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button>
         <button class="ic-knop" onclick="toggleZoek()" aria-label="Zoeken in de kelder">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 a6.5 6.5 0 1 0 13 0 a6.5 6.5 0 1 0 -13 0 M15.3 15.3 L20.5 20.5" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"></path></svg>
         </button>
@@ -624,13 +988,23 @@ body.meekijk #tabbar{grid-template-columns:repeat(3,minmax(0,1fr))}
 
     <!-- TAB: TOEVOEGEN -->
     <div class="tab-panel" id="tab-scan">
-      <div class="ptitel" style="margin-top:44px">
+      <button class="terug-kelder" onclick="switchTab('kelder')">‹ Kelder</button>
+      <div class="ptitel" style="margin-top:4px">
         <span class="boven">Toevoegen</span>
-        <h1>Een fles erbij</h1>
-        <p class="tekst">Typ de naam van de wijn. Land, regio, druif en jaartal kies je uit een lijst.</p>
+        <h1>Een nieuwe fles</h1>
+        <p class="tekst">Begin met een foto van het etiket, of vul alles zelf in.</p>
       </div>
-      <button class="btn-prim" onclick="openAddSheet(null)" style="margin-top:8px">Nieuwe wijn</button>
-      <div style="margin-top:20px">
+      <button class="foto-kaart" onclick="startMetFoto()">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 H7.5 L9 5 H15 L16.5 7.5 H20.5 V19 H3.5 Z M8.5 13 a3.5 3.5 0 1 0 7 0 a3.5 3.5 0 1 0 -7 0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"></path></svg></span>
+        <b>Foto van het etiket</b>
+        <span>Daarna vul je de rest in.</span>
+      </button>
+      <div style="margin-top:12px">
+        <button class="optie" onclick="openAddSheet(null)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 H8 L19 9 L15 5 L4 16 Z M13 7 L17 11" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <span><span class="t">Zonder foto invoeren</span><span class="s">Kies land, regio en druif uit de lijst</span></span>
+          <span class="pijl" aria-hidden="true">›</span>
+        </button>
         <button class="optie" onclick="flesBijBestaande()">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5 V19 M5 12 H19" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"></path></svg>
           <span><span class="t">Meer van een wijn die je al hebt</span><span class="s">Tik in je kelder op de wijn en dan op +</span></span>
@@ -642,7 +1016,7 @@ body.meekijk #tabbar{grid-template-columns:repeat(3,minmax(0,1fr))}
           <span class="pijl" aria-hidden="true">›</span>
         </button>
         <button class="optie" onclick="vraagKeldercode()">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5 H17.5 A4 4 0 0 0 18 10.5 A6 6 0 0 0 6.5 9 A4.75 4.75 0 0 0 7 18.5 Z M12 16 V11 M9.75 13.25 L12 11 L14.25 13.25" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4 H20 V20 H4 Z M8 12 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 M12 8 V9.5 M12 14.5 V16 M8 12 H9.5 M14.5 12 H16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"></path></svg>
           <span><span class="t">Kelder terughalen</span><span class="s">Met je keldercode, op een nieuwe telefoon</span></span>
           <span class="pijl" aria-hidden="true">›</span>
         </button>
@@ -653,20 +1027,22 @@ body.meekijk #tabbar{grid-template-columns:repeat(3,minmax(0,1fr))}
     <!-- TAB: DRINKVENSTER -->
     <div class="tab-panel" id="tab-dw">
       <div class="ptitel" style="margin-top:44px">
-        <h1>Drinkvenster</h1>
-        <p>Wat schenken we vanavond?</p>
+        <h1>Sommelier</h1>
+        <p>Wat openen we vanavond?</p>
       </div>
-      <div id="dw-content"></div>
+      <div id="som"></div>
+      <button class="som-dwknop" id="som-dwknop" onclick="somDW()">Het hele drinkvenster</button>
+      <div id="dw-content" hidden></div>
     </div>
 
     <!-- TAB: PROEFNOTITIES -->
     <div class="tab-panel" id="tab-pn">
       <div class="ptitel" style="margin-top:44px">
-        <h1>Proefnotities</h1>
-        <p>Herinneringen per fles.</p>
+        <h1>Tijdlijn</h1>
+        <p>Alles wat er in je kelder gebeurde.</p>
       </div>
       <div class="seg seg2" role="tablist" aria-label="Weergave">
-        <button id="pn-seg-lijst" class="on" onclick="pnWeergave('lijst')" role="tab">Notities</button>
+        <button id="pn-seg-lijst" class="on" onclick="pnWeergave('lijst')" role="tab">Tijdlijn</button>
         <button id="pn-seg-kal" onclick="pnWeergave('kal')" role="tab">Kalender</button>
       </div>
       <div id="pn-content"></div>
@@ -687,11 +1063,11 @@ body.meekijk #tabbar{grid-template-columns:repeat(3,minmax(0,1fr))}
     </button>
     <button class="tbtn" id="tab-btn-dw" onclick="switchTab('dw')">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 14.5 A8.86 8.86 0 1 1 20.5 14.5 M9.2 7.5 H14.8 C14.8 10.9 13.7 12.4 12 12.4 C10.3 12.4 9.2 10.9 9.2 7.5 Z M12 12.4 V17.5 M9.6 17.5 H14.4" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"></path><path d="M18.27 4.5 L19.5 5.73 L18.27 6.96 L17.04 5.73 Z" fill="currentColor"></path></svg>
-      <span class="tbtn-lbl">Drinkvenster</span><span class="ruit"></span>
+      <span class="tbtn-lbl">Sommelier</span><span class="ruit"></span>
     </button>
     <button class="tbtn" id="tab-btn-pn" onclick="switchTab('pn')">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5 H18 A1 1 0 0 1 19 3.5 V20.5 A1 1 0 0 1 18 21.5 H6 A1 1 0 0 1 5 20.5 V3.5 A1 1 0 0 1 6 2.5 Z M8.5 2.5 V21.5 M14.5 2.5 V8.5 L15.75 7.3 L17 8.5 V2.5 M12 12 H16.5 M12 15 H16.5 M12 18 H15" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10.4 11.1 L11.3 12 L10.4 12.9 L9.5 12 Z" fill="currentColor"></path></svg>
-      <span class="tbtn-lbl">Proefnotities</span><span class="ruit"></span>
+      <span class="tbtn-lbl">Tijdlijn</span><span class="ruit"></span>
     </button>
   </nav>
 </div>
@@ -737,7 +1113,7 @@ body.meekijk #tabbar{grid-template-columns:repeat(3,minmax(0,1fr))}
       <div class="fgrp">
         <div class="frow">
           <span class="flbl">Naam *</span>
-          <input class="finput naam" id="f-name" type="text" placeholder="Bijv. Barolo" autocomplete="off" autocapitalize="words">
+          <input class="finput naam" id="f-name" type="text" placeholder="Bijv. Barolo" autocomplete="off" autocapitalize="words" oninput="updateDWHint()">
         </div>
         <div class="frow">
           <span class="flbl">Wijnhuis</span>
@@ -809,7 +1185,7 @@ body.meekijk #tabbar{grid-template-columns:repeat(3,minmax(0,1fr))}
         </div>
         <div class="frow">
           <span class="flbl" id="prijs-lbl">Aankoopprijs</span>
-          <input class="finput" id="f-buy" type="number" placeholder="€ per fles" min="0" step="0.01">
+          <input class="finput" id="f-buy" type="number" placeholder="€ per fles" min="0" step="0.01" oninput="updateDWHint()">
         </div>
         <div class="frow alleen-kelder">
           <span class="flbl">Huidige waarde</span>
@@ -817,19 +1193,28 @@ body.meekijk #tabbar{grid-template-columns:repeat(3,minmax(0,1fr))}
         </div>
       </div>
     </div>
-    <div class="fsec alleen-kelder">
+    <div class="fsec">
       <div class="fsec-l">Drinkvenster</div>
       <div class="fgrp">
-        <div class="frow">
-          <span class="flbl">Drinken vanaf</span>
-          <input class="finput" id="f-from" type="number" placeholder="Jaar" min="2000" max="2099">
+        <div class="frow fles-rij">
+          <span class="flbl">Fles</span>
+          <div class="fles-seg" id="f-formaat" role="group" aria-label="Flesformaat">
+            <button type="button" data-v="half" onclick="kiesFormaat('half')">Half</button>
+            <button type="button" data-v="standaard" onclick="kiesFormaat('standaard')">75 cl</button>
+            <button type="button" data-v="magnum" onclick="kiesFormaat('magnum')">Magnum</button>
+            <button type="button" data-v="groter" onclick="kiesFormaat('groter')">Groter</button>
+          </div>
         </div>
-        <div class="frow">
+        <div class="frow alleen-kelder">
+          <span class="flbl">Drinken vanaf</span>
+          <input class="finput" id="f-from" type="number" inputmode="numeric" placeholder="Jaar" min="1900" max="2199" oninput="dwZelf()">
+        </div>
+        <div class="frow alleen-kelder">
           <span class="flbl">Drinken tot</span>
-          <input class="finput" id="f-until" type="number" placeholder="Jaar" min="2000" max="2099">
+          <input class="finput" id="f-until" type="number" inputmode="numeric" placeholder="Jaar" min="1900" max="2199" oninput="dwZelf()">
         </div>
       </div>
-      <div class="finfo" id="dw-hint"></div>
+      <div class="finfo alleen-kelder" id="dw-hint"></div>
     </div>
     <div class="fsec">
       <div class="fsec-l">Notitie</div>
@@ -880,6 +1265,10 @@ body.meekijk #tabbar{grid-template-columns:repeat(3,minmax(0,1fr))}
         <label for="tasting-gel">Gelegenheid</label>
         <input id="tasting-gel" type="text" placeholder="Bijv. kerstdiner" autocapitalize="sentences">
       </div>
+    </div>
+    <div class="veld">
+      <label>Met wie</label>
+      <div class="mw" id="metwie"></div>
     </div>
     <div style="height:22px"></div>
     <button class="btn-prim" onclick="saveTasting()">Bewaar proefnotitie</button>
@@ -987,6 +1376,61 @@ body.meekijk #tabbar{grid-template-columns:repeat(3,minmax(0,1fr))}
     <button class="as-btn red" onclick="confirmDelete()">Verwijder wijn</button>
     <button class="as-btn cancel" onclick="closeActionSheet()">Annuleer</button>
   </div>
+</div>
+
+<!-- VERZAMELFLES OPENEN? -->
+<div id="vz-vraag" onclick="if(event.target===this)vzSluit()"><div class="vz-kaart">
+  <svg class="vz-groot" viewBox="0 0 22 26" aria-hidden="true"><path d="M5 11V7a6 6 0 0 1 12 0v4" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="2" y="11" width="18" height="14" rx="4" fill="currentColor"/></svg>
+  <h3>Verzamelfles</h3>
+  <p id="vz-tekst">Dit is een verzamelfles. Wil je hem openen?</p>
+  <button class="ja" onclick="vzToch()">Ja, openen</button>
+  <button class="nee" onclick="vzSluit()">Laat hem liggen</button>
+</div></div>
+
+<!-- KLUIS: KELDER TERUGHALEN -->
+<div id="kluis" role="dialog" aria-label="Kelder terughalen">
+<div class="tel" id="tel">
+  <button class="terug verberg" onclick="sluitKluis()">Annuleer</button>
+  <div class="licht"></div>
+  <div class="merk verberg">Bart’s Cellar</div>
+  <h1 class="verberg">Kelder terughalen</h1>
+  <p class="uitleg verberg">Draai de knop naar elk getal van je keldercode en zet het vast.</p>
+  <div class="slots verberg" id="k-slots" aria-live="polite"></div>
+  <div class="stap verberg" id="k-stap">Eerste getal</div>
+  <div class="stage" id="k-stage">
+    <div class="binnen"><span>B</span></div>
+    <div class="deur">
+      <div class="rand"></div>
+      <div class="wijzer"></div>
+      <div class="knop" id="k-knop" role="slider" tabindex="0" aria-label="Draaiknop" aria-valuemin="0" aria-valuemax="99" aria-valuenow="0">
+        <svg id="k-schaal" viewBox="0 0 272 272" aria-hidden="true"></svg>
+      </div>
+      <div class="kern"><div id="k-getal">00</div></div>
+    </div>
+  </div>
+  <div class="fijn verberg">
+    <button class="rond" id="k-min" aria-label="Eén terug">‹</button>
+    <button class="hoofd" id="k-vast">Zet vast</button>
+    <button class="rond" id="k-plus" aria-label="Eén verder">›</button>
+  </div>
+  <button class="typ verberg" id="k-typknop">Liever de code intypen</button>
+  <div class="welkom">
+    <h2>De kelder is open</h2>
+    <p id="k-welkomtekst"></p>
+    <button class="hoofd" id="k-klaar">Naar mijn kelder</button>
+  </div>
+  <div class="blad" id="k-blad" role="dialog" aria-label="Code intypen">
+    <h3>Code intypen</h3>
+    <p id="k-bladtekst">De zes getallen van je keldercode.</p>
+    <div class="velden" id="k-velden"></div>
+    <div class="oud" id="k-oud" hidden><input id="k-oudcode" placeholder="ABCD-EFGH-JKLM" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Keldercode met letters"></div>
+    <button class="wissel" id="k-wissel">Mijn code heeft letters</button>
+    <div class="bladknoppen">
+      <button class="lijn" id="k-annuleer">Annuleer</button>
+      <button class="hoofd" id="k-typok">Open</button>
+    </div>
+  </div>
+</div>
 </div>
 
 <!-- Hidden import input -->
@@ -1155,7 +1599,6 @@ function fmtDecimaal(n){ if(n==null||n==='') return ''; const x=Number(n); retur
 function fmtDatum(iso){ if(!iso)return ''; const d=new Date(iso); return d.toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'}); }
 function fmtKort(iso){ if(!iso)return ''; const d=new Date(iso); return d.toLocaleDateString('nl-NL',{day:'numeric',month:'short',year:'numeric'}); }
 const WOORDEN=['Matig','Aardig','Goed','Uitstekend','Onvergetelijk'];
-function brilHTML(n){ n=Math.round(n||0); return `<span class="brill" role="img" aria-label="${n} van 5">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'v':''}"></i>`).join('')}</span>`; }
 // "Rek A vak 1" / "A-1" / "A1" → {rek, vak}
 function splitLocatie(t){
   t=(t||'').trim(); if(!t) return {rek:'',vak:''};
@@ -1199,12 +1642,149 @@ function drinkStatus(w){
   return 'perfect';
 }
 
-function suggestDW(kleur,jaargang){
-  if(!jaargang) return {van:null,tot:null};
-  const j=parseInt(jaargang);
-  const map={rood:[3,10],wit:[1,4],rose:[1,3],mousserend:[0,5],dessert:[2,20]};
-  const [v,t]=map[kleur]||[1,5];
-  return {van:j+v,tot:j+t};
+/* DRINKVENSTER-MODEL — Bart's Cellar. Formule: basis = profiel [v,t] (jaren na oogst, niveau "goed"); van = jaargang + round(v*Q.van*J.van*F.van); tot = jaargang + round(t*Q.tot*J.tot*F.tot) (minstens van+1); piek = van + round((tot-van)*0.4). Zonder jaargang: aankoopjaar telt als jaargang, venster begint bij aankoop. */
+const DW_STREEK = [
+  {r:['Barolo'],k:'rood',v:[8,25]},
+  {r:['Barbaresco'],k:'rood',v:[6,20]},
+  {r:['Montalcino','Brunello'],k:'rood',v:[7,20]},
+  {r:['Taurasi'],k:'rood',v:[6,20]},
+  {r:['Pauillac','Margaux','Saint-Julien','Saint-Estèphe','Médoc','Pessac-Léognan','Graves'],k:'rood',v:[6,20]},
+  {r:['Saint-Émilion','Pomerol'],k:'rood',v:[5,16]},
+  {r:['Bordeaux'],k:'rood',v:[5,14]},
+  {r:['Côte de Nuits','Côte de Beaune','Bourgogne'],k:'rood',v:[4,12]},
+  {r:['Hermitage','Côte-Rôtie','Cornas'],k:'rood',v:[6,20]},
+  {r:['Châteauneuf-du-Pape','Gigondas','Vacqueyras'],k:'rood',v:[4,15]},
+  {r:['Côtes du Rhône','Crozes-Hermitage','Saint-Joseph','Lirac'],k:'rood',v:[1,6]},
+  {r:['Bandol','Madiran','Cahors'],k:'rood',v:[5,18]},
+  {r:['Rioja','Ribera del Duero','Toro'],k:'rood',v:[4,15]},
+  {r:['Priorat'],k:'rood',v:[5,15]},
+  {r:['Chianti Classico','Montepulciano','Bolgheri'],k:'rood',v:[3,12]},
+  {r:['Chianti'],k:'rood',v:[2,7]},
+  {r:['Valpolicella'],k:'rood',v:[1,5]},
+  {r:['Douro'],k:'rood',v:[4,12]},
+  {r:['Beaujolais'],k:'rood',v:[1,4]},
+  {r:['Valais','Wallis','Vaud'],k:'rood',v:[1,5]},
+  {r:['Côte de Beaune','Bourgogne'],k:'wit',v:[3,10]},
+  {r:['Chablis'],k:'wit',v:[2,10]},
+  {r:['Sancerre','Pouilly-Fumé'],k:'wit',v:[1,6]},
+  {r:['Vouvray','Savennières','Anjou','Saumur'],k:'wit',v:[3,15]},
+  {r:['Moezel','Saar','Ruwer','Rheingau','Nahe','Pfalz','Wachau','Kamptal','Kremstal','Alsace'],k:'wit',v:[3,15]},
+  {r:['Pessac-Léognan','Graves'],k:'wit',v:[3,12]},
+  {r:['Hermitage'],k:'wit',v:[4,15]},
+  {r:['Condrieu'],k:'wit',v:[1,4]},
+  {r:['Muscadet','Rías Baixas','Rueda'],k:'wit',v:[1,3]},
+  {r:['Tavel','Bandol'],k:'rose',v:[1,4]},
+  {r:['Champagne'],k:'mousserend',v:[4,15]},
+  {r:['Franciacorta'],k:'mousserend',v:[2,8]},
+  {r:['Prosecco'],k:'mousserend',v:[0,2]},
+  {r:['Cava','Limoux'],k:'mousserend',v:[0,4]},
+  {r:['Sauternes'],k:'dessert',v:[5,30]},
+  {r:['Porto'],k:'dessert',v:[15,40]},
+  {r:['Madeira'],k:'dessert',v:[10,50]},
+  {r:['Banyuls'],k:'dessert',v:[5,20]},
+];
+const DW_DRUIF = {
+  'Nebbiolo':[5,15],'Cabernet Sauvignon':[4,15],'Merlot':[2,8],'Cabernet Franc':[3,12],
+  'Pinot Noir':[2,8],'Spätburgunder':[2,8],'Syrah / Shiraz':[3,10],'Tempranillo':[3,10],
+  'Tinta Roriz':[3,10],'Sangiovese':[3,8],'Grenache / Garnacha':[2,8],'Malbec':[3,10],
+  'Mourvèdre / Monastrell':[4,12],'Aglianico':[6,18],'Tannat':[5,15],'Sagrantino':[6,18],
+  'Xinomavro':[5,15],'Touriga Nacional':[4,12],'Blaufränkisch':[3,10],'Kékfrankos':[3,10],
+  'Petite Sirah':[4,12],'Petit Verdot':[4,12],'Barbera':[2,7],'Zinfandel / Primitivo':[1,6],
+  'Zinfandel':[1,6],'Carmenère':[2,7],'Pinotage':[2,8],'Mencía':[2,7],'Nerello Mascalese':[3,10],
+  'Montepulciano':[2,6],"Nero d'Avola":[2,6],'Zweigelt':[1,5],'Gamay':[1,4],'Dolcetto':[1,3],
+  'Lambrusco':[0,2],'Corvina':[1,5],
+  'Riesling':[2,10],'Chenin Blanc':[2,8],'Chardonnay':[1,5],'Sémillon':[2,10],'Furmint':[2,8],
+  'Marsanne':[2,8],'Roussanne':[2,8],'Petite Arvine':[2,7],'Grüner Veltliner':[1,6],
+  'Savagnin':[3,12],'Assyrtiko':[2,8],'Pinot Blanc / Weissburgunder':[1,4],
+  'Gewürztraminer':[1,6],'Pinot Grigio / Pinot Gris':[1,4],'Viognier':[1,3],
+  'Chasselas':[1,4],'Sauvignon Blanc':[1,3],'Albariño / Alvarinho':[1,3],'Verdejo':[0,2],
+  'Melon de Bourgogne':[1,3],'Garganega':[1,4],'Vermentino / Rolle':[0,2],
+  'Muscat / Moscato':[0,2],'Glera':[0,2],
+};
+const DW_KLEUR = {rood:[2,8], wit:[1,4], rose:[0,2], mousserend:[1,4], dessert:[3,15]};
+// Kwaliteitsniveau automatisch uit naam/etiket en aankoopprijs (CHF); geen invoerveld.
+const DW_Q = {eenvoudig:{van:0.5,tot:0.5}, goed:{van:1,tot:1}, top:{van:1.3,tot:1.4}};
+const DW_NAAM = [
+  {w:/grand cru|gran reserva|grande riserva|monfortino|trockenbeerenauslese|tba\b/i, q:'top'},
+  {w:/premier cru|1er cru|riserva|reserva|smaragd|grosses gewächs|\bgg\b|auslese|spätlese|crianza/i, q:'goed'},
+  {w:/amarone/i, profiel:[5,20]},
+  {w:/vintage port|\bvintage\b.*port/i, profiel:[15,40]},
+  {w:/tokaj|aszú/i, profiel:[5,30]},
+];
+function dwNiveauVoorstel(w){
+  for(const n of DW_NAAM) if(n.q && n.w.test(w.naam||'')) return n.q;
+  const p = w.aankoopprijs;
+  if(!p) return 'goed';
+  if(p < 25) return 'eenvoudig';
+  if(p > 80) return 'top';
+  return 'goed';
+}
+const DW_J = {zwak:{van:0.8,tot:0.75}, normaal:{van:1,tot:1}, groot:{van:1.1,tot:1.15}};
+const DW_F = {half:{van:0.8,tot:0.8}, standaard:{van:1,tot:1}, magnum:{van:1.1,tot:1.15}, groter:{van:1.15,tot:1.25}};
+/* JAARGANGTABEL t/m oogst 2026. !!! ONDERHOUD: na 2026 telt elk jaar als "normaal"; wie later verder gaat: DW_JAREN aanvullen en DW_JAREN_TOT verschuiven. groot = WS 95+ of erkend topjaar; zwak = 88 of lager of erkend moeilijk jaar. 2025/2026 zijn vroege oordelen. */
+const DW_JAREN_TOT = 2026;
+const DW_JAREN = [
+  {naam:'Bordeaux', k:['rood','dessert'], r:['Bordeaux','Médoc','Pauillac','Margaux','Saint-Julien','Saint-Estèphe','Pessac-Léognan','Graves','Saint-Émilion','Pomerol','Sauternes','Entre-Deux-Mers','Côtes de Bourg','Blaye'],
+    groot:[2000,2005,2009,2010,2015,2016,2018,2019,2020,2022], zwak:[2002,2007,2011,2013,2021,2024]},
+  {naam:'Bourgogne rood', k:['rood'], r:['Bourgogne','Côte de Nuits','Côte de Beaune','Côte Chalonnaise'],
+    groot:[2002,2005,2009,2010,2015,2016,2019,2020,2022], zwak:[2004,2007,2011,2013,2024]},
+  {naam:'Bourgogne wit', k:['wit'], r:['Bourgogne','Côte de Beaune','Côte de Nuits','Côte Chalonnaise','Chablis','Mâconnais'],
+    groot:[2014,2017,2020,2022], zwak:[2003,2011,2013]},
+  {naam:'Champagne', k:['mousserend'], r:['Champagne'],
+    groot:[2002,2008,2012,2013], zwak:[2011,2017,2021,2024]},
+  {naam:'Rhône noord', k:['rood','wit'], r:['Côte-Rôtie','Hermitage','Crozes-Hermitage','Saint-Joseph','Cornas','Condrieu'],
+    groot:[2009,2010,2015,2016,2017,2019,2020], zwak:[2002,2008,2021,2024]},
+  {naam:'Rhône zuid', k:['rood','rose'], r:['Rhône','Châteauneuf-du-Pape','Gigondas','Vacqueyras','Côtes du Rhône','Tavel','Lirac'],
+    groot:[2005,2007,2010,2015,2016], zwak:[2002,2008,2021,2024]},
+  {naam:'Piemonte', k:['rood'], r:['Piemonte','Barolo','Barbaresco','Langhe','Roero'],
+    groot:[2004,2006,2007,2010,2013,2016,2019,2020,2021], zwak:[2002]},
+  {naam:'Toscane', k:['rood'], r:['Toscane','Chianti','Chianti Classico','Montalcino','Brunello','Montepulciano','Bolgheri','Maremma'],
+    groot:[2004,2006,2010,2015,2016,2019,2021], zwak:[2002]},
+  {naam:'Rioja en Ribera', k:['rood'], r:['Rioja','Ribera del Duero'],
+    groot:[2001,2004,2005,2010,2021,2025], zwak:[2013]},
+  {naam:'Duitsland', k:['wit','dessert'], land:'Duitsland', groot:[2001,2005,2015], zwak:[]},
+  {naam:'Oostenrijk', k:['wit'], land:'Oostenrijk', groot:[2019,2021], zwak:[2014]},
+];
+function dwJaarKwaliteit(w){
+  const j=parseInt(w.jaargang);
+  if(!j || j>DW_JAREN_TOT) return 'normaal';
+  const regio=(w.regio||'').toLowerCase(), naam=(w.naam||'').toLowerCase();
+  for(const g of DW_JAREN){
+    if(!g.k.includes(w.kleur)) continue;
+    const past = g.land ? w.land===g.land
+      : g.r.some(r=>r.toLowerCase()===regio || naam.includes(r.toLowerCase()));
+    if(!past) continue;
+    if(g.groot.includes(j)) return 'groot';
+    if(g.zwak.includes(j)) return 'zwak';
+    return 'normaal';
+  }
+  return 'normaal';
+}
+function dwProfiel(w){
+  for(const n of DW_NAAM) if(n.profiel && n.w.test(w.naam||'')) return {v:n.profiel, bron:'naam'};
+  const regio=(w.regio||'').toLowerCase(), naam=(w.naam||'').toLowerCase();
+  for(const s of DW_STREEK){
+    if(s.k!==w.kleur) continue;
+    const hit=s.r.find(r=>r.toLowerCase()===regio) || s.r.find(r=>naam.includes(r.toLowerCase()));
+    if(hit) return {v:s.v, bron:hit};
+  }
+  for(const d of (w.druiven||[]))
+    if(DW_DRUIF[d]) return {v:DW_DRUIF[d], bron:d};
+  return {v:DW_KLEUR[w.kleur]||[1,5], bron:'soort'};
+}
+function berekenDrinkvenster(w){
+  const zonderJaar = !w.jaargang;
+  const basisJaar = parseInt(w.jaargang) || parseInt(w.aankoopjaar) || new Date().getFullYear();
+  const prof = dwProfiel(w);
+  let [v,t] = prof.v;
+  if(zonderJaar){ t = Math.max(2, Math.round(t * 0.3)); v = 0; }
+  const niveau = w.niveau || dwNiveauVoorstel(w);
+  const jaar = dwJaarKwaliteit(w);
+  const q = DW_Q[niveau], j = DW_J[jaar], f = DW_F[w.formaat||'standaard'];
+  const van = basisJaar + Math.round(v * q.van * j.van * f.van);
+  const tot = Math.max(van + 1, basisJaar + Math.round(t * q.tot * j.tot * f.tot));
+  const piek = van + Math.round((tot - van) * 0.4);
+  return {van, piek, tot, profiel:prof.bron, niveau, jaar};
 }
 
 function acWaarden(veld){
@@ -1383,7 +1963,7 @@ function wijnRijHTML(w){
     <div class="wrow-c">
       <span class="wdot ${w.kleur||''}" aria-hidden="true"></span>
       <span class="winfo">
-        <span class="wname">${esc(w.naam)}${w.jaargang?` <span class="jr">${w.jaargang}</span>`:''}</span>
+        <span class="wname">${esc(w.naam)}${w.jaargang?` <span class="jr">${w.jaargang}</span>`:''}${w.verzamel?VZ_SLOT:''}</span>
         <span class="wmeta">${esc(sub)||'&nbsp;'}</span>
       </span>
       <span class="wright">
@@ -1485,7 +2065,7 @@ function renderWijnDetail(w){
 
   const noten=(w.proefnotities||[]).slice().reverse().map(x=>`
     <div class="tnote">
-      <div class="tnote-top"><span class="tnote-date">${fmtDatum(x.datum)}${x.gelegenheid?' · '+esc(x.gelegenheid):''}${x.door?' · '+esc(x.door):''}</span>${x.score?brilHTML(x.score):''}</div>
+      <div class="tnote-top"><span class="tnote-date">${fmtDatum(x.datum)}${x.gelegenheid?' · '+esc(x.gelegenheid):''}${(x.personen||[]).length?' · met '+esc(metZin(x.personen)):''}${x.door?' · geopend door '+esc(x.door):''}</span>${x.score?brilHTML(x.score):''}</div>
       ${x.notitie?`<div class="tnote-text">${esc(x.notitie)}</div>`:''}
     </div>`).join('');
 
@@ -1506,10 +2086,11 @@ function renderWijnDetail(w){
       </div>
       ${cellen.join('')}
     </dl>
+    ${vzRijHTML(w)}
     ${dw}
     ${w.notitie?`<div class="det-note"><b>Notitie</b>${esc(w.notitie)}</div>`:''}
     <div style="height:18px"></div>
-    <button class="btn-prim" onclick="openFlesSheet(null,'${w.id}')" ${n<=0?'disabled':''}>Fles openen</button>
+    <button class="btn-prim" onclick="openFlesSheet(null,'${w.id}')" ${n<=0||(isMeekijk&&w.verzamel)?'disabled':''}>Fles openen</button>
     ${noten?`<div class="shdr" style="margin-top:22px"><span>Proefnotities</span><span class="mini">${w.proefnotities.length}</span></div><div>${noten}</div>`:''}
     <div style="height:28px"></div>
     <button class="btn-danger alleen-eigenaar" onclick="vraagVerwijder(event,'${w.id}')">Wijn verwijderen</button>
@@ -1550,7 +2131,11 @@ function openAddSheet(prefill,opt={}){
     jaargang:w.jaargang||null,
     aankoopjaar:w.aankoopjaar||(w.aangemaaktOp?new Date(w.aangemaaktOp).getFullYear():new Date().getFullYear()),
     land:w.land||'', regio:w.regio||'', druiven:[...druivenVan(w)],
+    formaat:w.formaat||'standaard',
   };
+  // Een eigen of bestaand venster blijft staan; alleen nieuwe wijnen krijgen vanzelf een voorstel
+  dwForm={handmatig:!!(w.dwHandmatig||(w.id&&(w.drinkenVanaf||w.drinkenTot))), gewijzigd:false};
+  zetFormaatKnoppen();
   renderPicks();
   document.getElementById('f-notitie').value=w.notitie||'';
   document.getElementById('f-count').value=w.aantal!=null?w.aantal:1;
@@ -1711,12 +2296,14 @@ function kiesItem(v){
   }
   renderPicks();
   closeSheet('kiezer');
+  updateDWHint();
   // Na land direct door naar regio
   if(kz.veld==='land'&&v&&regiosVoor(v).length) setTimeout(()=>openKiezer('regio'),350);
 }
 function kiezerKlaar(){
   if(kz.multi){ fs.druiven=[...kz.sel]; renderPicks(); }
   closeSheet('kiezer');
+  updateDWHint();
 }
 
 /* ---------- Jaar-kiezer (iOS-wiel) ---------- */
@@ -1770,19 +2357,19 @@ function jaarKlaar(){
 }
 
 function updateDWHint(){
-  const kleur=getSelectedColor();
-  const jaargang=fs.jaargang;
-  const van=document.getElementById('f-from').value;
-  const tot=document.getElementById('f-until').value;
   const hint=document.getElementById('dw-hint');
-  if(!jaargang){ toon(hint,false); return; }
-  const s=suggestDW(kleur,jaargang);
-  if(!s.van){ toon(hint,false); return; }
-  if(!van&&!tot){
-    document.getElementById('f-from').value=s.van;
-    document.getElementById('f-until').value=s.tot;
+  const w=formWijn();
+  if(!w.kleur||!w.jaargang){ toon(hint,false); return; }
+  const v=berekenDrinkvenster(w);
+  const bron=v.profiel==='soort'?kleurLabel(w.kleur).toLowerCase()+'e wijn':v.profiel==='naam'?w.naam:v.profiel;
+  const jaar={groot:', een groot jaar',zwak:', een zwak jaar',normaal:''}[v.jaar];
+  if(dwForm.handmatig){
+    hint.textContent=`Je eigen drinkvenster. Het voorstel van de app zou ${v.van}–${v.tot} zijn.`;
+  } else {
+    document.getElementById('f-from').value=v.van;
+    document.getElementById('f-until').value=v.tot;
+    hint.textContent=`Voorstel op basis van ${bron}${jaar}, op zijn best rond ${v.piek}.`;
   }
-  hint.textContent=`Schatting op basis van kleur & jaargang: ${s.van}–${s.tot}. Pas aan naar wens.`;
   toon(hint,true);
 }
 
@@ -1826,6 +2413,20 @@ async function comprimeerFoto(file){
   });
 }
 
+let dwForm={handmatig:false,gewijzigd:false};
+function zetFormaatKnoppen(){ document.querySelectorAll('#f-formaat button').forEach(b=>b.classList.toggle('on',b.dataset.v===(fs.formaat||'standaard'))); }
+function kiesFormaat(v){ fs.formaat=v; zetFormaatKnoppen(); updateDWHint(); }
+function dwZelf(){ dwForm.handmatig=true; dwForm.gewijzigd=true; updateDWHint(); }
+function formWijn(){
+  return {naam:document.getElementById('f-name').value.trim(), kleur:getSelectedColor(), regio:fs.regio||'', land:fs.land||'',
+    druiven:[...fs.druiven], jaargang:fs.jaargang||null, aankoopjaar:fs.aankoopjaar||new Date().getFullYear(),
+    aankoopprijs:parseFloat(document.getElementById('f-buy').value)||null, formaat:fs.formaat||'standaard'};
+}
+function startMetFoto(){
+  openAddSheet(null);
+  const inp=document.getElementById('photo-input');
+  if(inp) inp.click();
+}
 async function saveWine(){
   const naam=document.getElementById('f-name').value.trim();
   if(!naam){ toast('Geef de wijn eerst een naam.'); document.getElementById('f-name').focus(); return; }
@@ -1855,6 +2456,9 @@ async function saveWine(){
     huidigeWaarde: parseFloat(document.getElementById('f-val').value)||null,
     drinkenVanaf: parseInt(document.getElementById('f-from').value)||null,
     drinkenTot: parseInt(document.getElementById('f-until').value)||null,
+    dwHandmatig: !!(dwForm.gewijzigd||oudeWijn?.dwHandmatig),
+    formaat: fs.formaat||'standaard',
+    verzamel: !!oudeWijn?.verzamel,
     foto: huidigFoto,
     barcode,
     proefnotities: oudeWijn?.proefnotities||[],
@@ -1881,10 +2485,18 @@ async function saveWine(){
 /* ================================================================
    FLES OPENEN / PROEFNOTITIE
    ================================================================ */
-function openFlesSheet(evt,id){
+function openFlesSheet(evt,id,bevestigd){
   if(evt) evt.stopPropagation();
   const w=wijnen.find(x=>x.id===id); if(!w) return;
+  if(w.verzamel&&isMeekijk){ toast('Dit is een verzamelfles van Bart. Die open je niet via de app.',3500); return; }
+  if(w.verzamel&&!bevestigd){
+    vzWacht=()=>openFlesSheet(null,id,true);
+    document.getElementById('vz-tekst').textContent='Dit is een verzamelfles. Wil je hem openen?';
+    document.getElementById('vz-vraag').classList.add('open');
+    return;
+  }
   tastingWijnId=id; tastingScore=0;
+  tastingMensen=[]; renderMetWie();
   setStar(0);
   const rest=Math.max(0,(w.aantal||0)-1);
   const sub=[w.wijnhuis,locLabel(w)].filter(Boolean).join(' · ');
@@ -1917,6 +2529,7 @@ async function saveTasting(){
     id:uid(), datum, score:tastingScore,
     notitie:document.getElementById('tasting-note').value.trim(),
     gelegenheid:document.getElementById('tasting-gel').value.trim(),
+    personen:[...tastingMensen],
   };
   if(isMeekijk){
     // Meekijker: de opening gaat via internet naar Bart's telefoon; hier alvast tonen
@@ -1934,6 +2547,7 @@ async function saveTasting(){
   renderKelderTab();
   if(huidigTab==='pn'){ renderProefnotities(); if(pnModus==='kal') renderKalender(); }
   if(huidigTab==='dw') renderDrinkvenster();
+  tastingMensen=[];
   toast(w.aantal?`Proost. Nog ${w.aantal} ${w.aantal===1?'fles':'flessen'} in de kelder.`:'Proost. Dat was de laatste.');
 }
 
@@ -1943,6 +2557,7 @@ async function pasOpeningToe(w,n){
   if((w.proefnotities||[]).some(x=>x.id===n.id)) return false;
   const notitie={id:n.id,datum:n.datum,score:n.score||0,notitie:n.notitie||'',gelegenheid:n.gelegenheid||''};
   if(n.door) notitie.door=n.door;
+  if(Array.isArray(n.personen)&&n.personen.length) notitie.personen=n.personen.slice(0,12).map(x=>String(x).slice(0,40));
   w.proefnotities=[...(w.proefnotities||[]),notitie];
   const wasEr=(w.aantal||0)>0;
   w.aantal=Math.max(0,(w.aantal||0)-1);
@@ -1985,6 +2600,7 @@ function flesBijBestaande(){
    DRINKVENSTER TAB
    ================================================================ */
 function renderDrinkvenster(){
+  renderSommelier();
   const metVoorraad=wijnen.filter(w=>(w.aantal||0)>0);
   const el=document.getElementById('dw-content');
   if(!metVoorraad.length){
@@ -2013,6 +2629,8 @@ function renderDrinkvenster(){
       <span style="left:${pct(nu)}%;transform:translateX(-50%);color:var(--perk)">nu</span>
       <span style="right:0">${eind}</span>
     </div>`:'';
+  const nZonder=isMeekijk?0:zonderVenster().length;
+  if(nZonder) html=`<div class="dw-voorstel"><button class="btn-sec" onclick="stelDrinkvenstersVoor()">Stel drinkvensters voor</button><div class="finfo">${nZonder===1?'Eén wijn heeft':nZonder+' wijnen hebben'} nog geen drinkvenster. De app rekent een voorstel uit op basis van streek, druif, jaargang en prijs.</div></div>`+html;
   groepen.forEach(g=>{
     const ws=per[g.st]; if(!ws||!ws.length) return;
     ws.sort((a,b)=>(a.drinkenTot||9999)-(b.drinkenTot||9999));
@@ -2035,24 +2653,6 @@ function renderDrinkvenster(){
 /* ================================================================
    PROEFNOTITIES TAB
    ================================================================ */
-function renderProefnotities(){
-  const alle=[];
-  wijnen.forEach(w=>(w.proefnotities||[]).forEach(n=>alle.push({...n,wijn:w})));
-  alle.sort((a,b)=>new Date(b.datum)-new Date(a.datum));
-  const el=document.getElementById('pn-content');
-  if(!alle.length){
-    el.innerHTML=`<div class="empty">${ICON_BOEK}<h2>Het kelderboek is nog leeg</h2><p>Open een fles en schrijf op hoe hij smaakte. Je notities verschijnen hier.</p></div>`;
-    return;
-  }
-  el.innerHTML=alle.map(n=>{
-    const w=n.wijn;
-    return `<div class="pn-row" onclick="openWijnDetail('${w.id}')">
-      <span class="pn-top"><span class="pn-name">${esc(w.naam)}${w.jaargang?` <span class="jr">${w.jaargang}</span>`:''}</span><span class="pn-date">${fmtKort(n.datum)}</span></span>
-      ${n.score||n.gelegenheid?`<span class="pn-meta">${n.score?brilHTML(n.score)+`<span class="brill-woord">${WOORDEN[n.score-1]}</span>`:''}${n.gelegenheid?`<span>${n.score?'· ':''}${esc(n.gelegenheid)}</span>`:''}</span>`:''}
-      ${n.notitie?`<span class="pn-note">${esc(n.notitie)}</span>`:''}
-    </div>`;
-  }).join('');
-}
 
 /* ================================================================
    STATISTIEKEN SHEET
@@ -2259,7 +2859,7 @@ async function renderBackupSectie(laatste,dagSinds,warn,cs){
     <div class="bc-row">
       <div class="bc-inf">
         <strong>Je keldercode</strong>
-        <span class="bc-code">${esc(cs.code)}</span>
+        <span class="bc-code">${esc(toonCode(cs.code))}</span>
         <span>Hiermee haal je de kelder terug op een nieuwe telefoon. Bewaar hem goed.</span>
       </div>
     </div>
@@ -2378,6 +2978,8 @@ async function importCSV(evt){
         huidigeWaarde:parseFloat(String(r.waarde||r.huidigeWaarde||'').replace(',','.'))||null,
         drinkenVanaf:parseInt(r.drinken_vanaf)||null,
         drinkenTot:parseInt(r.drinken_tot)||null,
+        formaat:csvFormaat(r.fles||r.formaat)||bestaand?.formaat||'standaard',
+        verzamel:!!bestaand?.verzamel,
         foto:bestaand?.foto||null,
         barcode:'',
         proefnotities:bestaand?.proefnotities||[],
@@ -2399,6 +3001,14 @@ async function importCSV(evt){
   }
 }
 
+// Optionele CSV-kolom fles/formaat: half, 75, magnum, groter
+function csvFormaat(v){
+  v=String(v||'').toLowerCase().trim(); if(!v) return '';
+  if(/half|37|35/.test(v)) return 'half';
+  if(/magnum|150|1,5|1\.5/.test(v)) return 'magnum';
+  if(/groter|jero|double|300|3l|3 l|rehob|methu|groot/.test(v)) return 'groter';
+  return 'standaard';
+}
 // "france", "Italy", "italie" → naam uit de lijst
 function normaliseerLand(v){
   if(!v) return '';
@@ -2534,6 +3144,7 @@ async function saveWens(naam){
     jaargang:fs.jaargang||null, druiven:[...fs.druiven],
     land:fs.land||'', regio:fs.regio||'', kleur:getSelectedColor(),
     aankoopprijs:parseFloat(document.getElementById('f-buy').value)||null,
+    formaat:fs.formaat||'standaard',
     notitie:document.getElementById('f-notitie').value.trim(),
     foto:huidigFoto, aangemaaktOp:oud?.aangemaaktOp||new Date().toISOString(),
   };
@@ -2661,11 +3272,17 @@ async function renderKalender(){
    Zie worker/index.js en CLAUDE.md.
    ================================================================ */
 const CLOUD_API='api/';
-const CODE_RE=/^[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}$/;
+// Keldercode: zes getallen (12-47-03-88-26-59). Oudere codes met letters (ABCD-EFGH-JKLM) blijven geldig.
+const CODE_RE=/^(?:[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}|\d\d(?:-\d\d){5})$/;
 let cloudTimer=null, cloudBezig=false, cloudTeller=0, _keldercode=null;
 const _fotoHashes=new Map();
 
 function nieuweKeldercode(){
+  const r=crypto.getRandomValues(new Uint32Array(6));
+  return [...r].map(x=>String(x%100).padStart(2,'0')).join('-');
+}
+// Meekijkcodes houden letters en cijfers
+function nieuweMeekijkcode(){
   const tekens='23456789ABCDEFGHJKLMNPQRSTUVWXYZ'; // geen 0/O en 1/I: niet te verwarren
   const r=crypto.getRandomValues(new Uint8Array(12));
   let s=''; r.forEach((b,i)=>{ s+=tekens[b%32]; if(i===3||i===7) s+='-'; });
@@ -2680,8 +3297,11 @@ async function keldercode(){
 async function neemKeldercodeOver(c){ _keldercode=c; await dbInstelling('keldercode',c); }
 function normaliseerCode(s){
   const t=String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
-  return t.length===12?`${t.slice(0,4)}-${t.slice(4,8)}-${t.slice(8)}`:t;
+  if(t.length!==12) return t;
+  if(/^\d{12}$/.test(t)) return t.match(/\d\d/g).join('-'); // nieuwe code: zes getallen
+  return `${t.slice(0,4)}-${t.slice(4,8)}-${t.slice(8)}`;
 }
+function toonCode(c){ return /^\d\d(-\d\d){5}$/.test(c||'')?c.split('-').join(' · '):(c||''); }
 
 function cloudGewijzigd(){
   if(DEMO) return;
@@ -2769,13 +3389,7 @@ async function cloudSync(){
   if(openSheets.includes('stats')&&statsTab==='backup') renderStatsBody();
 }
 
-async function vraagKeldercode(){
-  const invoer=prompt('Typ je keldercode, bijvoorbeeld ABCD-EFGH-JKLM.\nJe vindt hem op je oude telefoon onder Back-up, of op het kaartje bij de app.');
-  if(invoer===null) return;
-  const code=normaliseerCode(invoer);
-  if(!CODE_RE.test(code)){ toast('Die code klopt niet helemaal. Hij heeft twaalf letters en cijfers.',3500); return; }
-  await haalKelderTerug(code);
-}
+function vraagKeldercode(){ openKluis(); }
 
 async function haalKelderTerug(code){
   if(!navigator.onLine){ toast('Daarvoor is internet nodig.'); return; }
@@ -2790,6 +3404,12 @@ async function haalKelderTerug(code){
   toast('',1);
   if(!confirm(`Kelder terughalen?\nDit vervangt ${wijnen.length} wijn(en) op deze telefoon door ${data.wijnen.length} wijn(en) uit je online kopie.`)) return;
   toast('Foto’s worden opgehaald…',60000);
+  const mis=await zetKelderTerug(code,data);
+  closeSheet('hulp');
+  toast(`${wijnen.length} wijnen teruggezet.${mis?` ${mis} foto’s konden niet worden opgehaald.`:''}`,3500);
+}
+// Zet een online kopie terug op deze telefoon; geeft het aantal foto's terug dat niet mee kon
+async function zetKelderTerug(code,data){
   let mis=0;
   const metFoto=async x=>{
     if(typeof x.foto==='string'&&x.foto.startsWith('foto:')){
@@ -2809,9 +3429,8 @@ async function haalKelderTerug(code){
   await dbInstelling('cloudOk',new Date().toISOString());
   await dbInstelling('cloudFout',null);
   await dbInstelling('cloudDirty',mis>0); // ontbrekende foto's: volgende keer opnieuw vergelijken
-  closeSheet('hulp');
-  toast(`${wijnen.length} wijnen teruggezet.${mis?` ${mis} foto’s konden niet worden opgehaald.`:''}`,3500);
   checkBackupBanner();
+  return mis;
 }
 
 /* ---------- Meekijken ----------
@@ -2850,7 +3469,7 @@ async function meekijkRegel(){
 }
 async function maakMeekijkcode(){
   if(!navigator.onLine){ toast('Daarvoor is internet nodig.'); return; }
-  const code=await keldercode(), mk=nieuweKeldercode();
+  const code=await keldercode(), mk=nieuweMeekijkcode();
   try{ await cloudFetch(`k/${code}/meekijk/${mk}`,{method:'PUT'}); }
   catch(e){ toast('Dat lukte niet: '+e.message,3500); return; }
   await dbInstelling('meekijkcode',mk);
@@ -3012,7 +3631,7 @@ OVER DE APP
 - Broncode en uitleg voor ontwikkelaars: https://github.com/StevenHollandia/wijnkelder (lees CLAUDE.md en worker/index.js). Opnieuw live zetten vanuit die map: npx wrangler deploy
 
 MIJN GEGEVENS
-- Keldercode: ${cs.code} (hiermee haal je de kelder terug op een andere telefoon)
+- Keldercode: ${toonCode(cs.code)} (hiermee haal je de kelder terug op een andere telefoon)
 - Aantal wijnen: ${wijnen.length}
 - Laatste geslaagde online kopie: ${cs.ok?fmtDatum(cs.ok):'nog nooit'}
 - Laatste foutmelding: ${fout}
@@ -3065,10 +3684,382 @@ async function deelHulp(){
    INITIALISATIE
    ================================================================ */
 
+
+/* ================================================================
+   BEOORDELING, PRIJSNIVEAU EN VERZAMELFLES
+   ================================================================ */
+function brilHTML(n){
+  const x=Number(n||0), r=Math.round(x), c=x.toFixed(1).replace('.',',');
+  return `<span class="score" role="img" aria-label="${c} van 5"><b>${c}</b><span class="brill" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i class="${i<=r?'v':''}"></i>`).join('')}</span></span>`;
+}
+const VZ_SLOT='<svg class="vz-slot" viewBox="0 0 22 26" aria-label="Verzamelfles"><path d="M5 11V7a6 6 0 0 1 12 0v4" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="2" y="11" width="18" height="14" rx="4" fill="currentColor"/></svg>';
+function prijsNiveau(w){ const p=w.huidigeWaarde||w.aankoopprijs||0; if(!p) return 0; return p<25?1:p<60?2:p<120?3:4; }
+function prijsHTML(w){ const n=prijsNiveau(w); if(!n) return ''; return `<span class="prijsn" aria-label="Prijsniveau ${n} van 4"><em>${CFG.valuta}</em>${[1,2,3,4].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`; }
+function vzRijHTML(w){
+  if(isMeekijk) return w.verzamel?`<p class="vz-uitleg">${VZ_SLOT} Dit is een verzamelfles van Bart. Die open je niet via de app.</p>`:'';
+  return `<button class="vz-rij" onclick="zetVerzamel('${w.id}')"><span><b>Verzamelfles</b><small>${w.verzamel?'De sommelier raadt hem niet aan, en voor het openen vraagt de app het eerst.':'Bewaren voor later: de sommelier slaat hem over.'}</small></span><span class="vz-sw ${w.verzamel?'on':''}" role="switch" aria-checked="${!!w.verzamel}"></span></button>`;
+}
+async function zetVerzamel(id){
+  if(isMeekijk) return;
+  const w=wijnen.find(x=>x.id===id); if(!w) return;
+  w.verzamel=!w.verzamel;
+  await dbSlaWijnOp(w);
+  renderWijnDetail(w); renderKelderTab();
+  if(huidigTab==='dw') renderSommelier();
+}
+let vzWacht=null;
+function vzSluit(){ document.getElementById('vz-vraag').classList.remove('open'); vzWacht=null; }
+function vzToch(){ const f=vzWacht; vzSluit(); if(f) f(); }
+
+/* ================================================================
+   MET WIE (personen bij een geopende fles)
+   ================================================================ */
+let tastingMensen=[];
+function metZin(p){ p=p||[]; return p.length<2?(p[0]||''):p.slice(0,-1).join(', ')+' en '+p[p.length-1]; }
+function alleMensen(){
+  const t={};
+  wijnen.forEach(w=>(w.proefnotities||[]).forEach(n=>(n.personen||[]).forEach(x=>t[x]=(t[x]||0)+1)));
+  return Object.keys(t).sort((a,b)=>t[b]-t[a]||a.localeCompare(b,'nl'));
+}
+function renderMetWie(typen){
+  const el=document.getElementById('metwie'); if(!el) return;
+  const namen=[...new Set([...alleMensen(),...tastingMensen])];
+  el.innerHTML=namen.map((n,i)=>`<button type="button" class="${tastingMensen.includes(n)?'on':''}" data-i="${i}">${esc(n)}</button>`).join('')
+    +(typen?'<input id="mw-nieuw" placeholder="Naam" autocapitalize="words" enterkeyhint="done">':'<button type="button" class="nieuw" id="mw-plus">+ Iemand</button>');
+  el.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>{ const n=namen[+b.dataset.i]; tastingMensen=tastingMensen.includes(n)?tastingMensen.filter(x=>x!==n):[...tastingMensen,n]; renderMetWie(); });
+  const plus=document.getElementById('mw-plus'); if(plus) plus.onclick=()=>{ renderMetWie(true); document.getElementById('mw-nieuw').focus(); };
+  const inp=document.getElementById('mw-nieuw');
+  if(inp){
+    let klaar=false;
+    const neem=()=>{ if(klaar) return; klaar=true; const v=inp.value.trim().slice(0,40); if(v){ const naam=v.charAt(0).toUpperCase()+v.slice(1); if(!tastingMensen.includes(naam)) tastingMensen=[...tastingMensen,naam]; } renderMetWie(); };
+    inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); neem(); } };
+    inp.onblur=neem;
+  }
+}
+
+/* ================================================================
+   TIJDLIJN (was: proefnotities)
+   ================================================================ */
+let tlFilter='alles', tlPersoon='';
+const TL_IC={
+  in:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  open:'<svg viewBox="0 0 24 24"><path d="M8 3h8c0 6-1.5 8.5-4 8.5S8 9 8 3zM12 11.5V20M8.5 20.5h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  proef:'<svg viewBox="0 0 24 24"><path d="M5 19.5l3.5-1 10-10-2.5-2.5-10 10zM14.5 7.5l2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+function zetTlFilter(f){ tlFilter=f; renderProefnotities(); }
+function zetTlPersoon(i){ const m=alleMensen()[i]; tlPersoon=(!m||tlPersoon===m)?'':m; renderProefnotities(); }
+async function renderProefnotities(){
+  const el=document.getElementById('pn-content');
+  let log=[]; try{ log=await dbAlleGeschiedenis(); }catch(e){}
+  const dag=d=>{ const x=new Date(d); return x.getFullYear()+'-'+x.getMonth()+'-'+x.getDate(); };
+  const pn=[]; wijnen.forEach(w=>(w.proefnotities||[]).forEach(n=>pn.push({...n,w})));
+  const gebruikt=new Set(), ev=[];
+  log.forEach(e=>{
+    const w=wijnen.find(x=>x.id===e.wijnId);
+    if(e.type==='in'){
+      let d=e.datum; if(new Date(d).getFullYear()!==e.jaar) d=new Date(e.jaar,0,1,12).toISOString();
+      ev.push({soort:'in',datum:d,w,naam:e.naam,aantal:e.aantal});
+    } else {
+      const n=pn.find(p=>p.w.id===e.wijnId&&!gebruikt.has(p.id)&&dag(p.datum)===dag(e.datum));
+      if(n){ gebruikt.add(n.id); ev.push({soort:'proef',datum:n.datum,w,naam:e.naam,n}); }
+      else ev.push({soort:'open',datum:e.datum,w,naam:e.naam,aantal:e.aantal});
+    }
+  });
+  pn.filter(p=>!gebruikt.has(p.id)).forEach(n=>ev.push({soort:'proef',datum:n.datum,w:n.w,naam:n.w.naam,n}));
+  ev.sort((a,b)=>new Date(b.datum)-new Date(a.datum));
+  if(!ev.length){
+    el.innerHTML=`<div class="empty">${ICON_BOEK}<h2>Hier is nog niets gebeurd</h2><p>Voeg een fles toe of open er een. Alles verschijnt hier, per maand.</p></div>`;
+    return;
+  }
+  const tel={alles:ev.length,proef:ev.filter(e=>e.soort==='proef').length,open:ev.filter(e=>e.soort!=='in').length,in:ev.filter(e=>e.soort==='in').length};
+  const lijst=ev.filter(e=>(tlFilter==='alles'||(tlFilter==='open'?e.soort!=='in':e.soort===tlFilter))&&(!tlPersoon||(e.n?.personen||[]).includes(tlPersoon)));
+  const mensen=alleMensen();
+  const knop=(k,l)=>`<button class="${tlFilter===k?'on':''}" onclick="zetTlFilter('${k}')">${l} · ${tel[k]}</button>`;
+  let html=`<div class="tl-filter">${knop('alles','Alles')}${knop('proef','Geproefd')}${knop('open','Geopend')}${knop('in','Toegevoegd')}</div>`
+    +(mensen.length?`<div class="tl-mensen"><span>Met</span>${mensen.map((m,i)=>`<button class="${tlPersoon===m?'on':''}" onclick="zetTlPersoon(${i})">${esc(m)}</button>`).join('')}</div>`:'');
+  if(!lijst.length){ el.innerHTML=html+'<div class="tl-leeg">Hier is nog niets gebeurd.</div>'; return; }
+  const maandNaam=d=>{ const s=new Date(d).toLocaleDateString('nl-NL',{month:'long',year:'numeric'}); return s.charAt(0).toUpperCase()+s.slice(1); };
+  let huidig='', groep='';
+  const sluit=()=>{ if(groep){ html+=`<div class="tl">${groep}</div>`; groep=''; } };
+  lijst.slice(0,400).forEach(e=>{
+    const m=maandNaam(e.datum);
+    if(m!==huidig){ sluit(); html+=`<div class="tl-maand">${esc(m)}</div>`; huidig=m; }
+    const w=e.w, jr=w?.jaargang?` <span class="jr">${w.jaargang}</span>`:'';
+    const datum=new Date(e.datum).toLocaleDateString('nl-NL',{day:'numeric',month:'short'});
+    let soort, extra='';
+    if(e.soort==='in'){ soort='Toegevoegd'; extra=`<div class="tl-meta">${e.aantal} ${e.aantal===1?'fles':'flessen'} erbij${w&&locLabel(w)?' · '+esc(locLabel(w)):''}</div>`; }
+    else if(e.soort==='open'){ soort='Geopend'; extra=`<div class="tl-meta">${e.aantal>1?e.aantal+' flessen':'Eén fles'} uit de kelder</div>`; }
+    else {
+      const n=e.n; soort=n.score?'Geopend en beoordeeld':'Geopend en geproefd';
+      const meta=[n.score?brilHTML(n.score)+`<span>${WOORDEN[n.score-1]}</span>`:'',n.gelegenheid?`<span>${n.score?'· ':''}${esc(n.gelegenheid)}</span>`:'',n.door?`<span>· geopend door ${esc(n.door)}</span>`:''].join('');
+      extra=`${meta?`<div class="tl-meta">${meta}</div>`:''}${n.notitie?`<div class="tl-noot">${esc(n.notitie)}</div>`:''}${(n.personen||[]).length?`<div class="tl-met">${n.personen.map(p=>`<i>${esc(p.charAt(0))}</i>`).join('')}Met ${esc(metZin(n.personen))}</div>`:''}`;
+    }
+    groep+=`<div class="tl-item" ${w?`onclick="openWijnDetail('${w.id}')"`:''}>
+      <span class="tl-ic ${e.soort}" aria-hidden="true">${TL_IC[e.soort]}</span>
+      <div class="tl-kaart"><div class="tl-top"><span class="tl-soort">${soort}</span><span>${datum}</span></div>
+      <div class="tl-naam">${esc(w?.naam||e.naam)}${jr}</div>${extra}</div></div>`;
+  });
+  sluit();
+  el.innerHTML=html;
+}
+
+/* ================================================================
+   SOMMELIER (was: drinkvenster)
+   ================================================================ */
+let somKeuze={gel:'gewoon',eten:'niets',mensen:'2',zin:'verras'};
+const SOM={
+  gel:[['gewoon','Gewone avond'],['gasten','Gasten'],['vieren','Iets te vieren']],
+  eten:[['niets','Niets'],['borrel','Borrel'],['lunch','Lunch'],['vlees','Rood vlees'],['wild','Wild'],['gevogelte','Gevogelte'],['vis','Vis'],['vega','Vegetarisch'],['kaas','Kaas'],['dessert','Dessert']],
+  mensen:[['1','Alleen'],['2','Met z’n twee'],['4','3 of 4'],['5','5 of meer']],
+  zin:[['verras','Verras me'],['friswit','Fris wit'],['rijkwit','Rijk wit'],['rose','Rosé'],['bubbels','Bubbels'],['lichtrood','Licht rood'],['zwaarrood','Zwaar rood'],['zoet','Zoet']]
+};
+const SOM_ETEN={borrel:'de borrel',lunch:'de lunch',vlees:'rood vlees',wild:'wild',gevogelte:'gevogelte',vis:'vis',vega:'een vegetarisch gerecht',kaas:'kaas',dessert:'het dessert'};
+function somDruiven(w){ return (w.druiven||[]).join(' ').toLowerCase(); }
+// Drinkstatus voor de sommelier: eigen venster, anders het berekende voorstel
+function somStatus(w){
+  if(w.drinkenVanaf||w.drinkenTot) return drinkStatus(w);
+  if(!w.kleur) return 'onbekend';
+  const b=berekenDrinkvenster(w);
+  return drinkStatus({drinkenVanaf:b.van,drinkenTot:b.tot});
+}
+function somStijl(w){
+  const d=somDruiven(w);
+  if(w.kleur==='mousserend') return 'bubbels';
+  if(w.kleur==='dessert') return 'zoet';
+  if(w.kleur==='rose') return 'rose';
+  if(w.kleur==='wit') return /chardonnay|viognier|marsanne|roussanne|sémillon|semillon/.test(d)?'rijkwit':'friswit';
+  if(w.kleur==='rood') return /pinot|gamay|dolcetto|zweigelt|cinsault|frappato|schiava/.test(d)?'lichtrood':'zwaarrood';
+  return '';
+}
+function somPas(w,e){
+  const M={
+    zwaarrood:{niets:1,borrel:1,lunch:.5,vlees:3,wild:3,gevogelte:1,vis:0,vega:1.5,kaas:2,dessert:0},
+    lichtrood:{niets:2,borrel:2,lunch:2.5,vlees:2,wild:2,gevogelte:3,vis:1,vega:2.5,kaas:2,dessert:0},
+    friswit:{niets:2.5,borrel:2.5,lunch:3,vlees:.5,wild:0,gevogelte:2,vis:3,vega:2.5,kaas:2.5,dessert:0},
+    rijkwit:{niets:2,borrel:2,lunch:3,vlees:.5,wild:0,gevogelte:3,vis:3,vega:2.5,kaas:2,dessert:0},
+    rose:{niets:3,borrel:3,lunch:3,vlees:1,wild:0,gevogelte:2,vis:2,vega:2.5,kaas:1,dessert:0},
+    bubbels:{niets:3,borrel:3,lunch:2,vlees:.5,wild:0,gevogelte:2,vis:3,vega:2,kaas:1.5,dessert:1},
+    zoet:{niets:.5,borrel:.5,lunch:0,vlees:0,wild:0,gevogelte:0,vis:0,vega:0,kaas:3,dessert:3}
+  };
+  return (M[somStijl(w)]||{})[e]??1;
+}
+function somRecent(w){ const g=30*864e5; return (w.proefnotities||[]).some(n=>Date.now()-new Date(n.datum)<g); }
+function somScore(w){
+  const k=somKeuze, st=somStatus(w), prijs=w.huidigeWaarde||w.aankoopprijs||0, n=+k.mensen;
+  let p={bijna:4,perfect:3,voorbij:3.5,onbekend:1,wacht:-6}[st]||0;
+  p+=somPas(w,k.eten)*2;
+  if(k.zin!=='verras'){ if(k.zin.startsWith('druif:')) p+=somDruiven(w).includes(k.zin.slice(6).toLowerCase())?6:-4; else p+=somStijl(w)===k.zin?6:-4; }
+  if(k.gel==='gewoon'){ if(prijs<=40) p+=2; else if(prijs>120) p-=4; else if(prijs>80) p-=2; if(w.aantal===1) p-=.5; }
+  if(k.gel==='gasten'&&prijs>=30&&prijs<=120) p+=2;
+  if(k.gel==='vieren'){ if(prijs>80) p+=4; else if(prijs<30) p-=2; if(w.kleur==='mousserend') p+=2; }
+  if(n===1&&prijs>60) p-=1.5;
+  if(n>=5) p+=(w.aantal>=2?1.5:-2);
+  if(w.aantal>=4) p+=1;
+  if(somRecent(w)) p-=2;
+  return p;
+}
+function somWaarom(w,kort){
+  const k=somKeuze, st=somStatus(w), z=[];
+  const druif=(w.druiven||[])[0];
+  const zinLbl=k.zin.startsWith('druif:')?k.zin.slice(6):(SOM.zin.find(x=>x[0]===k.zin)||[])[1];
+  const zinMis=k.zin!=='verras'&&!(k.zin.startsWith('druif:')?somDruiven(w).includes(k.zin.slice(6).toLowerCase()):somStijl(w)===k.zin);
+  if(kort){
+    const s={bijna:'Laatste goede jaar',perfect:'Nu op zijn best',voorbij:'Over zijn hoogtepunt',onbekend:'',wacht:'Eigenlijk nog te jong'}[st];
+    const e=k.eten!=='niets'&&somPas(w,k.eten)>=2.5?'mooi bij '+SOM_ETEN[k.eten]:'';
+    return [s,e].filter(Boolean).join(', ')||locLabel(w);
+  }
+  if(zinMis) z.push(`${zinLbl} ligt er nu niet, dit komt het dichtst in de buurt.`);
+  z.push({bijna:'Hij is nu op zijn mooist, en dit is zijn laatste goede jaar.',perfect:'Hij zit precies in zijn drinkvenster.',voorbij:'Hij is over zijn hoogtepunt, dus liever vanavond dan later.',onbekend:'',wacht:'Eerlijk gezegd is hij nog jong, maar hij past het best bij wat je zoekt.'}[st]);
+  if(k.eten!=='niets'&&somPas(w,k.eten)>=2.5) z.push(`${druif?'De '+druif:'Deze wijn'} past heel mooi bij ${SOM_ETEN[k.eten]}.`);
+  else if(k.eten==='niets'&&somPas(w,'niets')>=2.5) z.push('Heerlijk op zichzelf, zonder dat er iets bij hoeft.');
+  const prijs=w.huidigeWaarde||w.aankoopprijs||0;
+  if(k.gel==='vieren'&&(prijs>80||w.kleur==='mousserend')) z.push('Een fles die past bij iets te vieren.');
+  else if(k.gel==='gewoon'&&prijs&&prijs<=40) z.push('Een fles om gewoon van te genieten.');
+  else if(k.gel==='gasten'&&w.aantal>=3) z.push(`Je hebt er ${w.aantal}, dus je kunt gerust schenken.`);
+  if(+k.mensen>=5&&w.aantal>=2) z.push('Zet er twee klaar.');
+  const vorige=(w.proefnotities||[]).filter(n=>n.score).sort((a,b)=>new Date(b.datum)-new Date(a.datum))[0];
+  if(vorige&&z.length<3) z.push(`De vorige keer gaf je hem een ${String(vorige.score).replace('.',',')}.`);
+  return z.filter(Boolean).slice(0,3).join(' ');
+}
+function renderSommelier(){
+  const el=document.getElementById('som'); if(!el) return;
+  const rij=(sleutel,label,extra)=>`<div class="som-rij"><span>${label}</span>${SOM[sleutel].map(([v,t])=>`<button class="${somKeuze[sleutel]===v?'on':''}" onclick="zetSom('${sleutel}','${v}')">${t}</button>`).join('')}${extra||''}</div>`;
+  const voorraad=wijnen.filter(w=>(w.aantal||0)>0&&!w.verzamel);
+  const nVz=wijnen.filter(w=>(w.aantal||0)>0&&w.verzamel).length;
+  somDruivenLijst=[...new Set(voorraad.flatMap(w=>w.druiven||[]))].sort((a,b)=>a.localeCompare(b,'nl'));
+  const druifKnoppen=somDruivenLijst.map((d,i)=>`<button class="druif ${somKeuze.zin==='druif:'+d?'on':''}" onclick="zetSomDruif(${i})">${esc(d)}</button>`).join('');
+  let html=rij('gel','Avond')+rij('eten','Op tafel')+rij('mensen','Met')+rij('zin','Zin in',druifKnoppen);
+  if(!voorraad.length){ el.innerHTML=html+'<div class="som-leeg">Zodra er flessen in de kelder liggen, raad ik je hier aan welke je opent.</div>'; return; }
+  const lijst=voorraad.map(w=>({w,p:somScore(w)})).sort((a,b)=>b.p-a.p);
+  const [top,...rest]=lijst, w=top.w;
+  const sub=[w.regio||w.land,locLabel(w),`${w.aantal} ${w.aantal===1?'fles':'flessen'}`].filter(Boolean).join(' · ');
+  html+=`<div class="som-advies">
+    <div class="som-lbl">Mijn advies voor vanavond</div>
+    <div class="som-naam">${esc(w.naam)}${w.jaargang?` <span class="jr">${w.jaargang}</span>`:''}</div>
+    <div class="som-sub">${esc(sub)}${prijsHTML(w)}</div>
+    <div class="som-uitleg">${esc(somWaarom(w))}</div>
+    <div class="som-knoppen"><button class="som-open" onclick="openFlesSheet(event,'${w.id}')">Open deze fles</button><button class="som-meer" onclick="openWijnDetail('${w.id}')">Bekijk</button></div>
+  </div>`;
+  const alt=rest.slice(0,2);
+  if(alt.length) html+=`<div class="som-alt-kop">Of anders</div>`+alt.map(({w})=>`<button class="som-alt" onclick="openWijnDetail('${w.id}')"><span><b>${esc(w.naam)}${w.jaargang?' '+w.jaargang:''}</b><small>${esc(somWaarom(w,true))}</small></span>${prijsHTML(w)}<span class="pijl">›</span></button>`).join('');
+  if(nVz) html+=`<p class="som-vz">${VZ_SLOT}${nVz===1?'Eén verzamelfles slaat':nVz+' verzamelflessen slaat'} de sommelier over.</p>`;
+  el.innerHTML=html;
+}
+let somDruivenLijst=[];
+function zetSom(k,v){ somKeuze[k]=(k==='zin'&&somKeuze.zin===v)?'verras':v; renderSommelier(); }
+function zetSomDruif(i){ const d=somDruivenLijst[i]; if(d) zetSom('zin','druif:'+d); }
+function somDW(){
+  const d=document.getElementById('dw-content'), b=document.getElementById('som-dwknop');
+  d.hidden=!d.hidden; b.textContent=d.hidden?'Het hele drinkvenster':'Verberg het drinkvenster';
+}
+
+/* ================================================================
+   DRINKVENSTERS VOORSTELLEN (voor wijnen zonder eigen venster)
+   ================================================================ */
+function zonderVenster(){ return wijnen.filter(w=>(w.aantal||0)>0&&!w.drinkenVanaf&&!w.drinkenTot&&w.kleur); }
+async function stelDrinkvenstersVoor(){
+  const lijst=zonderVenster(); if(!lijst.length) return;
+  for(const w of lijst){ const b=berekenDrinkvenster(w); w.drinkenVanaf=b.van; w.drinkenTot=b.tot; w.dwHandmatig=false; await dbSlaWijnOp(w); }
+  wijnen=await dbAlleWijnen();
+  renderDrinkvenster(); renderKelderTab();
+  toast(`${lijst.length} ${lijst.length===1?'drinkvenster':'drinkvensters'} voorgesteld. Je kunt ze per wijn aanpassen.`,3500);
+}
+
+/* ================================================================
+   KLUIS: kelder terughalen met de keldercode
+   ================================================================ */
+const kluis={N:6,hoek:0,gekozen:[],bezig:false,laatste:0,start:null,klaar:false};
+let kluisCtx;
+function kluisKlik(hard){
+  try{
+    kluisCtx=kluisCtx||new (window.AudioContext||window.webkitAudioContext)();
+    const o=kluisCtx.createOscillator(), g=kluisCtx.createGain();
+    o.type='triangle'; o.frequency.value=hard?520:1800;
+    g.gain.setValueAtTime(hard?.22:.05,kluisCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.0001,kluisCtx.currentTime+(hard?.12:.03));
+    o.connect(g); g.connect(kluisCtx.destination); o.start(); o.stop(kluisCtx.currentTime+.13);
+  }catch(e){}
+}
+function kluisWaarde(){ return ((Math.round(-kluis.hoek/3.6)%100)+100)%100; }
+function kluisTeken(){
+  const knop=document.getElementById('k-knop');
+  knop.style.transform=`rotate(${kluis.hoek}deg)`;
+  const v=kluisWaarde();
+  document.getElementById('k-getal').textContent=String(v).padStart(2,'0');
+  knop.setAttribute('aria-valuenow',v);
+  if(v!==kluis.laatste){ kluisKlik(false); kluis.laatste=v; }
+}
+function kluisSlots(tekst){
+  document.getElementById('k-slots').innerHTML=Array.from({length:kluis.N},(_,i)=>{
+    const c=i<kluis.gekozen.length?'vast':i===kluis.gekozen.length?'nu':'';
+    return `<div class="slot ${c}">${i<kluis.gekozen.length?String(kluis.gekozen[i]).padStart(2,'0'):'·'}</div>`;
+  }).join('');
+  const woorden=['Eerste','Tweede','Derde','Vierde','Vijfde','Laatste'];
+  document.getElementById('k-stap').textContent=tekst||(kluis.gekozen.length<kluis.N?`${woorden[kluis.gekozen.length]} getal`:'');
+}
+function kluisInit(){
+  if(kluisInit.gedaan) return; kluisInit.gedaan=true;
+  let s='';
+  for(let i=0;i<100;i++){
+    const a=i*3.6*Math.PI/180, r1=128, r2=i%10===0?112:i%5===0?118:122;
+    s+=`<line x1="${(136+r1*Math.sin(a)).toFixed(1)}" y1="${(136-r1*Math.cos(a)).toFixed(1)}" x2="${(136+r2*Math.sin(a)).toFixed(1)}" y2="${(136-r2*Math.cos(a)).toFixed(1)}" class="${i%10===0?'t1':'t2'}" stroke-width="${i%10===0?1.6:1}"/>`;
+    if(i%10===0) s+=`<text x="${(136+98*Math.sin(a)).toFixed(1)}" y="${(136-98*Math.cos(a)+6).toFixed(1)}" text-anchor="middle" font-family="Tenor Sans, sans-serif" font-size="16" class="tn">${i}</text>`;
+  }
+  for(let i=0;i<24;i++) s+=`<rect x="134" y="62" width="4" height="10" rx="2" class="gr" transform="rotate(${i*15} 136 136)"/>`;
+  document.getElementById('k-schaal').innerHTML=s;
+  const knop=document.getElementById('k-knop');
+  const hoekVan=e=>{ const r=knop.getBoundingClientRect(); return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI; };
+  knop.addEventListener('pointerdown',e=>{ if(kluis.bezig) return; knop.setPointerCapture(e.pointerId); kluis.start={a:hoekVan(e)}; });
+  knop.addEventListener('pointermove',e=>{
+    if(!kluis.start) return;
+    let d=hoekVan(e)-kluis.start.a; if(d>180) d-=360; if(d<-180) d+=360;
+    kluis.hoek+=d; kluis.start.a=hoekVan(e); kluisTeken();
+  });
+  const los=()=>{ if(!kluis.start) return; kluis.start=null; kluis.hoek=-Math.round(-kluis.hoek/3.6)*3.6; knop.style.transition='transform .15s'; kluisTeken(); setTimeout(()=>knop.style.transition='',160); };
+  knop.addEventListener('pointerup',los); knop.addEventListener('pointercancel',los);
+  knop.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key==='ArrowUp'){ kluis.hoek-=3.6; kluisTeken(); e.preventDefault(); }
+    if(e.key==='ArrowLeft'||e.key==='ArrowDown'){ kluis.hoek+=3.6; kluisTeken(); e.preventDefault(); }
+    if(e.key==='Enter') kluisZetVast();
+  });
+  document.getElementById('k-plus').onclick=()=>{ kluis.hoek-=3.6; kluisTeken(); };
+  document.getElementById('k-min').onclick=()=>{ kluis.hoek+=3.6; kluisTeken(); };
+  document.getElementById('k-vast').onclick=kluisZetVast;
+  document.getElementById('k-velden').innerHTML=Array.from({length:kluis.N},(_,i)=>`<input inputmode="numeric" maxlength="2" aria-label="Getal ${i+1}">`).join('');
+  const velden=[...document.querySelectorAll('#k-velden input')];
+  velden.forEach((inp,i)=>inp.addEventListener('input',()=>{ inp.value=inp.value.replace(/\D/g,'').slice(0,2); if(inp.value.length===2&&velden[i+1]) velden[i+1].focus(); }));
+  const oud=document.getElementById('k-oud'), wissel=document.getElementById('k-wissel');
+  wissel.onclick=()=>{
+    const naarOud=oud.hidden; oud.hidden=!naarOud; document.getElementById('k-velden').hidden=naarOud;
+    wissel.textContent=naarOud?'Mijn code heeft zes getallen':'Mijn code heeft letters';
+    document.getElementById('k-bladtekst').textContent=naarOud?'Een oudere code met letters, zoals ABCD-EFGH-JKLM.':'De zes getallen van je keldercode.';
+    setTimeout(()=>(naarOud?document.getElementById('k-oudcode'):velden[0]).focus(),50);
+  };
+  document.getElementById('k-typknop').onclick=()=>{ document.getElementById('k-blad').classList.add('on'); setTimeout(()=>velden[0].focus(),350); };
+  document.getElementById('k-annuleer').onclick=()=>document.getElementById('k-blad').classList.remove('on');
+  document.getElementById('k-typok').onclick=()=>{
+    let code;
+    if(!oud.hidden){ code=normaliseerCode(document.getElementById('k-oudcode').value); }
+    else {
+      const rij=velden.map(v=>v.value===''?-1:parseInt(v.value,10));
+      if(rij.some(v=>v<0||v>99)){ toast('Vul alle zes getallen in.'); return; }
+      kluis.gekozen=rij; kluisSlots(); code=rij.map(v=>String(v).padStart(2,'0')).join('-');
+    }
+    if(!CODE_RE.test(code)){ toast('Die code klopt niet helemaal. Kijk hem nog eens na.',3500); return; }
+    document.getElementById('k-blad').classList.remove('on');
+    kluisControleer(code);
+  };
+  document.getElementById('k-klaar').onclick=()=>{ sluitKluis(); switchTab('kelder'); };
+}
+function openKluis(){
+  kluisInit();
+  Object.assign(kluis,{hoek:0,gekozen:[],bezig:false,klaar:false});
+  document.getElementById('k-stage').classList.remove('open');
+  document.getElementById('tel').classList.remove('klaar');
+  document.getElementById('k-blad').classList.remove('on');
+  document.querySelectorAll('#k-velden input').forEach(v=>v.value='');
+  document.getElementById('k-oudcode').value='';
+  document.getElementById('k-knop').style.transition='';
+  kluisTeken(); kluisSlots();
+  document.getElementById('kluis').classList.add('on');
+}
+function sluitKluis(){ document.getElementById('kluis').classList.remove('on'); }
+function kluisZetVast(){
+  if(kluis.bezig||kluis.gekozen.length>=kluis.N) return;
+  kluisKlik(true);
+  kluis.gekozen.push(kluisWaarde()); kluisSlots();
+  if(kluis.gekozen.length===kluis.N) kluisControleer(kluis.gekozen.map(v=>String(v).padStart(2,'0')).join('-'));
+}
+function kluisFout(tekst){
+  const st=document.getElementById('k-stage');
+  kluisSlots(tekst); st.classList.add('schud');
+  setTimeout(()=>{ st.classList.remove('schud'); kluis.gekozen=[]; kluis.bezig=false; kluisSlots(tekst); },1400);
+}
+async function kluisControleer(code){
+  kluis.bezig=true;
+  if(!navigator.onLine){ kluisFout('Daarvoor is internet nodig.'); return; }
+  kluisSlots('Even kijken…');
+  let data;
+  try{ data=await cloudFetch(`k/${code}/kelder`); }
+  catch(e){ kluisFout(/Geen kelder/.test(e.message)?'Die code klopt nog niet. Probeer het opnieuw.':'Dat lukte niet: '+e.message); return; }
+  if(!Array.isArray(data.wijnen)){ kluisFout('Er ging iets mis met de gegevens.'); return; }
+  if(wijnen.length&&!confirm(`Kelder terughalen?\nDit vervangt ${wijnen.length} wijn(en) op deze telefoon door ${data.wijnen.length} wijn(en) uit je online kopie.`)){ kluis.gekozen=[]; kluis.bezig=false; kluisSlots(); return; }
+  document.querySelectorAll('#k-slots .slot').forEach((el,i)=>setTimeout(()=>el.classList.add('goed'),i*120));
+  kluisSlots('');
+  const knop=document.getElementById('k-knop');
+  setTimeout(()=>{ knop.style.transition='transform 1.4s cubic-bezier(.5,0,.2,1)'; kluis.hoek-=360; kluisTeken(); kluisKlik(true); },800);
+  const terug=zetKelderTerug(code,data);
+  setTimeout(()=>{ kluisKlik(true); document.getElementById('k-stage').classList.add('open'); },2300);
+  const mis=await terug;
+  const fl=wijnen.reduce((s,w)=>s+(w.aantal||0),0), pn=wijnen.reduce((s,w)=>s+(w.proefnotities||[]).length,0);
+  document.getElementById('k-welkomtekst').textContent=`${fl} ${fl===1?'fles':'flessen'}, ${wijnen.length} ${wijnen.length===1?'wijn':'wijnen'} en ${pn} ${pn===1?'proefnotitie':'proefnotities'} zijn terug op hun plek.${mis?` ${mis} foto’s konden niet mee.`:''}`;
+  setTimeout(()=>document.getElementById('tel').classList.add('klaar'),2300);
+}
+
 /* ================================================================
    VOORBEELDKELDER (alleen met ?demo in het adres)
    ================================================================ */
-const DEMO_VERSIE=3;
+const DEMO_VERSIE=4;
 async function vulDemo(){
   if((await dbInstelling('demoVersie'))===DEMO_VERSIE) return;
   // Oudere voorbeeldkelder? Eerst leegmaken (dit is alleen de aparte voorbeeldopslag)
@@ -3080,24 +4071,25 @@ async function vulDemo(){
   const basis={wijnhuis:'',druiven:[],land:'',regio:'',aantal:1,rek:'',vak:'',aankoopjaar:j-2,aankoopprijs:null,huidigeWaarde:null,drinkenVanaf:null,drinkenTot:null,notitie:'',foto:null,barcode:'',proefnotities:[]};
   const W=o=>({...basis,id:uid(),aangemaaktOp:dag(500),...o});
   const lijst=[
-    W({naam:'Barolo Riserva Monfortino',wijnhuis:'Giacomo Conterno',jaargang:2013,druiven:['Nebbiolo'],land:'Italië',regio:'Piemonte',kleur:'rood',aantal:2,rek:'A',vak:'1',aankoopjaar:j-4,aankoopprijs:420,huidigeWaarde:650,drinkenVanaf:2025,drinkenTot:2045,notitie:'Voor een heel bijzondere avond',proefnotities:[pn(400,5,'Teer, rozen en truffel. Eindeloos lang. Nog jaren te gaan.','Verjaardag Bart')]}),
+    W({naam:'Barolo Riserva Monfortino',wijnhuis:'Giacomo Conterno',jaargang:2013,druiven:['Nebbiolo'],land:'Italië',regio:'Piemonte',kleur:'rood',aantal:2,rek:'A',vak:'1',aankoopjaar:j-4,aankoopprijs:420,huidigeWaarde:650,drinkenVanaf:2025,drinkenTot:2045,notitie:'Voor een heel bijzondere avond',verzamel:true,formaat:'magnum',proefnotities:[pn(400,5,'Teer, rozen en truffel. Eindeloos lang. Nog jaren te gaan.','Verjaardag Bart',{personen:['Marieke','Steven','Fabiënne']})]}),
     W({naam:'Barbaresco',wijnhuis:'Gaja',jaargang:2018,druiven:['Nebbiolo'],land:'Italië',regio:'Piemonte',kleur:'rood',aantal:3,rek:'A',vak:'2',aankoopjaar:j-3,aankoopprijs:190,huidigeWaarde:230,drinkenVanaf:2026,drinkenTot:2040}),
-    W({naam:'Château Pichon Baron',wijnhuis:'Pichon Baron',jaargang:2015,druiven:['Cabernet Sauvignon','Merlot'],land:'Frankrijk',regio:'Bordeaux',kleur:'rood',aantal:6,rek:'A',vak:'3',aankoopjaar:j-5,aankoopprijs:110,huidigeWaarde:150,drinkenVanaf:2025,drinkenTot:2042,proefnotities:[pn(210,4,'Cassis, ceder en tabak. Strak maar al heerlijk.','Etentje met Steven')]}),
+    W({naam:'Château Pichon Baron',wijnhuis:'Pichon Baron',jaargang:2015,druiven:['Cabernet Sauvignon','Merlot'],land:'Frankrijk',regio:'Bordeaux',kleur:'rood',aantal:6,rek:'A',vak:'3',aankoopjaar:j-5,aankoopprijs:110,huidigeWaarde:150,drinkenVanaf:2025,drinkenTot:2042,proefnotities:[pn(210,4,'Cassis, ceder en tabak. Strak maar al heerlijk.','Etentje',{personen:['Steven','Fabiënne']})]}),
     W({naam:'Château Léoville Las Cases',wijnhuis:'Léoville Las Cases',jaargang:2010,druiven:['Cabernet Sauvignon','Merlot','Cabernet Franc'],land:'Frankrijk',regio:'Bordeaux',kleur:'rood',aantal:3,rek:'A',vak:'4',aankoopjaar:j-9,aankoopprijs:260,huidigeWaarde:380,drinkenVanaf:2022,drinkenTot:2045}),
-    W({naam:'Gevrey-Chambertin Vieilles Vignes',wijnhuis:'Domaine Fourrier',jaargang:2019,druiven:['Pinot Noir'],land:'Frankrijk',regio:'Bourgogne',kleur:'rood',aantal:4,rek:'B',vak:'1',aankoopjaar:j-2,aankoopprijs:95,huidigeWaarde:120,drinkenVanaf:2024,drinkenTot:2034,proefnotities:[pn(60,4,'Kersen, bosgrond, zijdezacht.','Kerstdiner')]}),
-    W({naam:'Rioja Gran Reserva 904',wijnhuis:'La Rioja Alta',jaargang:2015,druiven:['Tempranillo','Graciano'],land:'Spanje',regio:'Rioja',kleur:'rood',aantal:2,rek:'B',vak:'2',aankoopjaar:j-3,aankoopprijs:55,huidigeWaarde:70,drinkenVanaf:2022,drinkenTot:j,proefnotities:[pn(140,4,'Vanille, gedroogde kers. Nu op zijn best.','Met de buren'),pn(25,5,'Nog mooier dan de vorige fles.','Zondagavond',{door:'Steven'})]}),
+    W({naam:'Gevrey-Chambertin Vieilles Vignes',wijnhuis:'Domaine Fourrier',jaargang:2019,druiven:['Pinot Noir'],land:'Frankrijk',regio:'Bourgogne',kleur:'rood',aantal:4,rek:'B',vak:'1',aankoopjaar:j-2,aankoopprijs:95,huidigeWaarde:120,drinkenVanaf:2024,drinkenTot:2034,proefnotities:[pn(60,4,'Kersen, bosgrond, zijdezacht.','Kerstdiner',{personen:['Marieke','Jan']})]}),
+    W({naam:'Rioja Gran Reserva 904',wijnhuis:'La Rioja Alta',jaargang:2015,druiven:['Tempranillo','Graciano'],land:'Spanje',regio:'Rioja',kleur:'rood',aantal:2,rek:'B',vak:'2',aankoopjaar:j-3,aankoopprijs:55,huidigeWaarde:70,drinkenVanaf:2022,drinkenTot:j,proefnotities:[pn(140,4,'Vanille, gedroogde kers. Nu op zijn best.','Met de buren'),pn(25,5,'Nog mooier dan de vorige fles.','Zondagavond',{door:'Steven',personen:['Fabiënne']})]}),
     W({naam:'Dôle du Valais',wijnhuis:'Provins',jaargang:2022,druiven:['Pinot Noir','Gamay'],land:'Zwitserland',regio:'Wallis',kleur:'rood',aantal:9,rek:'B',vak:'3',aankoopjaar:j-1,aankoopprijs:19,huidigeWaarde:19,drinkenVanaf:2023,drinkenTot:2027,notitie:'Huiswijn voor bij de raclette',proefnotities:[pn(320,3,'Licht en sappig, precies goed bij de raclette.','Skiweekend'),pn(95,3,'','')]}),
     W({naam:'Brunello di Montalcino',wijnhuis:'Biondi-Santi',jaargang:2019,druiven:['Sangiovese'],land:'Italië',regio:'Toscane',kleur:'rood',aantal:0,rek:'B',vak:'4',aankoopjaar:j-2,aankoopprijs:140,huidigeWaarde:160,drinkenVanaf:2027,drinkenTot:2045,proefnotities:[pn(180,3,'Te jong geopend. Strak en gesloten.','')]}),
     W({naam:'Meursault Les Narvaux',wijnhuis:'Domaine Roulot',jaargang:2020,druiven:['Chardonnay'],land:'Frankrijk',regio:'Bourgogne',kleur:'wit',aantal:3,rek:'C',vak:'1',aankoopjaar:j-2,aankoopprijs:120,huidigeWaarde:150,drinkenVanaf:2024,drinkenTot:2032}),
     W({naam:'Pouilly-Fumé Silex',wijnhuis:'Didier Dagueneau',jaargang:2021,druiven:['Sauvignon Blanc'],land:'Frankrijk',regio:'Loire',kleur:'wit',aantal:2,rek:'C',vak:'2',aankoopjaar:j-2,aankoopprijs:130,huidigeWaarde:160,drinkenVanaf:2024,drinkenTot:2033}),
-    W({naam:'Petite Arvine',wijnhuis:'Marie-Thérèse Chappaz',jaargang:2023,druiven:['Petite Arvine'],land:'Zwitserland',regio:'Wallis',kleur:'wit',aantal:5,rek:'C',vak:'3',aankoopjaar:j-1,aankoopprijs:38,huidigeWaarde:40,drinkenVanaf:2025,drinkenTot:2030,proefnotities:[pn(40,4,'Grapefruit en een zoutje. Heerlijk bij de vis.','Zondagmiddag'),pn(18,4,'Bij de fondue. Iedereen wilde nog een glas.','Fondue-avond',{door:'Marieke'})]}),
+    W({naam:'Petite Arvine',wijnhuis:'Marie-Thérèse Chappaz',jaargang:2023,druiven:['Petite Arvine'],land:'Zwitserland',regio:'Wallis',kleur:'wit',aantal:5,rek:'C',vak:'3',aankoopjaar:j-1,aankoopprijs:38,huidigeWaarde:40,drinkenVanaf:2025,drinkenTot:2030,proefnotities:[pn(40,4,'Grapefruit en een zoutje. Heerlijk bij de vis.','Zondagmiddag'),pn(18,4,'Bij de fondue. Iedereen wilde nog een glas.','Fondue-avond',{door:'Marieke',personen:['Marieke','Jan','Els']})]}),
     W({naam:'Chianti Classico Riserva',wijnhuis:'Fèlsina',jaargang:2012,druiven:['Sangiovese'],land:'Italië',regio:'Toscane',kleur:'rood',aantal:2,rek:'B',vak:'5',aankoopjaar:j-9,aankoopprijs:32,huidigeWaarde:30,drinkenVanaf:2016,drinkenTot:2023,notitie:'Te lang laten liggen. Snel opdrinken.',proefnotities:[pn(260,2,'Over zijn top: bruin aan de rand, de fruit is weg.','',{door:'Marieke'})]}),
     W({naam:'Riesling Smaragd Achleiten',wijnhuis:'Prager',jaargang:2019,druiven:['Riesling'],land:'Oostenrijk',regio:'Wachau',kleur:'wit',aantal:1,rek:'C',vak:'4',aankoopjaar:j-4,aankoopprijs:48,huidigeWaarde:55,drinkenVanaf:2022,drinkenTot:j+1}),
     W({naam:'Whispering Angel',wijnhuis:"Château d'Esclans",jaargang:2024,druiven:['Grenache','Cinsault'],land:'Frankrijk',regio:'Provence',kleur:'rose',aantal:4,rek:'D',vak:'1',aankoopjaar:j,aankoopprijs:22,huidigeWaarde:22,drinkenVanaf:2025,drinkenTot:2026,proefnotities:[pn(150,3,'Fris en licht, voor op het terras.','Zomeravond')]}),
-    W({naam:'Dom Pérignon',wijnhuis:'Moët & Chandon',jaargang:2013,druiven:['Chardonnay','Pinot Noir'],land:'Frankrijk',regio:'Champagne',kleur:'mousserend',aantal:2,rek:'D',vak:'2',aankoopjaar:j-3,aankoopprijs:180,huidigeWaarde:220,drinkenVanaf:2023,drinkenTot:2035,notitie:'Cadeau van Steven en Fabiënne',proefnotities:[pn(5,5,'Brioche, citroen en een fijne mousse.','Kerstavond')]}),
+    W({naam:'Dom Pérignon',wijnhuis:'Moët & Chandon',jaargang:2013,druiven:['Chardonnay','Pinot Noir'],land:'Frankrijk',regio:'Champagne',kleur:'mousserend',aantal:2,rek:'D',vak:'2',aankoopjaar:j-3,aankoopprijs:180,huidigeWaarde:220,drinkenVanaf:2023,drinkenTot:2035,notitie:'Cadeau van Steven en Fabiënne',proefnotities:[pn(5,5,'Brioche, citroen en een fijne mousse.','Kerstavond',{personen:['Marieke','Steven','Fabiënne','Jan']})]}),
     W({naam:'Krug Grande Cuvée',wijnhuis:'Krug',jaargang:null,druiven:['Pinot Noir','Chardonnay','Pinot Meunier'],land:'Frankrijk',regio:'Champagne',kleur:'mousserend',aantal:1,rek:'D',vak:'3',aankoopjaar:j-1,aankoopprijs:220,huidigeWaarde:240}),
+    W({naam:'Château Lynch-Bages',wijnhuis:'Lynch-Bages',jaargang:2016,druiven:['Cabernet Sauvignon','Merlot'],land:'Frankrijk',regio:'Pauillac',kleur:'rood',aantal:6,rek:'E',vak:'1',aankoopjaar:j-3,aankoopprijs:120,huidigeWaarde:140}),
     W({naam:'Taylor’s Vintage Port',wijnhuis:"Taylor's",jaargang:2011,druiven:['Touriga Nacional'],land:'Portugal',regio:'Douro',kleur:'dessert',aantal:2,rek:'D',vak:'4',aankoopjaar:j-8,aankoopprijs:90,huidigeWaarde:130,drinkenVanaf:2030,drinkenTot:2060}),
-    W({naam:'Château d’Yquem',wijnhuis:'Yquem',jaargang:2009,druiven:['Sémillon','Sauvignon Blanc'],land:'Frankrijk',regio:'Sauternes',kleur:'dessert',aantal:1,rek:'D',vak:'5',aankoopjaar:j-10,aankoopprijs:280,huidigeWaarde:420,drinkenVanaf:2020,drinkenTot:2060}),
+    W({naam:'Château d’Yquem',wijnhuis:'Yquem',jaargang:2009,druiven:['Sémillon','Sauvignon Blanc'],land:'Frankrijk',regio:'Sauternes',kleur:'dessert',aantal:1,rek:'D',vak:'5',aankoopjaar:j-10,aankoopprijs:280,huidigeWaarde:420,drinkenVanaf:2020,drinkenTot:2060,verzamel:true,formaat:'half'}),
   ];
   // Etiketfoto's, getekend op het toestel
   try{ await document.fonts.ready; }catch(e){}

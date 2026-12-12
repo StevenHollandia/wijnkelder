@@ -27,7 +27,8 @@
  * Alle andere adressen zijn de app zelf (statische bestanden).
  */
 
-const CODE = /^[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}$/;
+// Keldercode: zes getallen (12-47-03-88-26-59) of de oudere vorm met letters (ABCD-EFGH-JKLM). Meekijkcodes hebben letters.
+const CODE = /^(?:[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}|\d\d(?:-\d\d){5})$/;
 const HASH = /^[0-9a-f]{64}$/;
 const VERSIE = /^(dag:\d{4}-\d{2}-\d{2}|maand:\d{4}-\d{2}|voorleeg:[0-9T:.Z-]+)$/;
 const MAX_KELDER = 20 * 1024 * 1024;   // ruim onder de KV-grens van 25 MiB
@@ -136,6 +137,7 @@ async function meekijker(request, env, delen) {
       notitie: String(e.notitie || '').slice(0, 4000),
       gelegenheid: String(e.gelegenheid || '').slice(0, 200),
       door: String(e.door || '').slice(0, 40),
+      personen: Array.isArray(e.personen) ? e.personen.slice(0, 12).map(x => String(x).slice(0, 40)) : [],
       ontvangen: new Date().toISOString(),
     };
     await env.KELDER.put(`k:${code}:inbox:${bericht.id}`, JSON.stringify(bericht));
