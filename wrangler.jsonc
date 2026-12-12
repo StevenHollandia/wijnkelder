@@ -16,5 +16,5 @@
   "kv_namespaces": [
     { "binding": "KELDER" }
   ],
-  "observability": { "enabled": true }
+  "observability": { "enabled": true, "traces": { "enabled": true } }
 }
