@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#110D0C">
+<title>Bart's Cellar is verhuisd</title>
+<meta http-equiv="refresh" content="0; url=https://bartscellar.bartscellar.workers.dev/">
+<script>
+  // Oude service worker en cache opruimen, dan door naar het nieuwe adres
+  if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {});
+  if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
+  location.replace('https://bartscellar.bartscellar.workers.dev/' + location.hash);
+</script>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#110D0C;color:#F1E8D8;font-family:Georgia,serif;text-align:center;padding:24px;box-sizing:border-box}
+  a{color:#C8A564}
+</style>
+</head>
+<body>
+  <p>Bart's Cellar is verhuisd naar<br><a href="https://bartscellar.bartscellar.workers.dev/">bartscellar.bartscellar.workers.dev</a></p>
+</body>
+</html>
