@@ -17,7 +17,7 @@ Live: https://bartscellar.bartscellar.workers.dev (Worker `bartscellar` op Barts
 - `worker/index.js`: Cloudflare Worker. Serveert de app en de API onder `/api/` (status, kelder per keldercode, foto's los per SHA-256). Bewaart ook dag- (92 dagen), maand- en "voorleeg"-versies. Een lege kelder overschrijft nooit een gevulde kopie, behalve na Alles verwijderen.
 - `wrangler.jsonc`: Cloudflare-instellingen (KV-binding `KELDER`, wordt bij eerste deploy vanzelf aangemaakt). `.assetsignore`: wat niet als website online mag (deze map, worker, node_modules).
 - `sw.js`: service worker, eerst uit de cache (snel openen zonder bereik), op de achtergrond bijwerken. Een gewijzigde `index.html` komt dus pas bij de tweede keer openen binnen, of meteen als het cachenummer omhoog gaat (de app herlaadt dan één keer). **Verhoog `CACHE` (`bartscellar-vN`) bij elke release** en zet nieuwe bestanden in `FILES`.
-- `manifest.json`, `apple-touch-icon-v2.png`, `icon-192.png`, `icon-512.png`: icoon. iOS toont geen SVG als beginschermicoon; bij een nieuw icoon een nieuwe bestandsnaam gebruiken, anders blijft Safari het oude tonen.
+- `manifest.json`, `icon-180-zegel.png` (apple-touch-icon), `icon-192-zegel.png`, `icon-512-zegel.png`, `merk-120.png` (transparant merkje): logo "Zegel B" (cirkels, rondschrift BART’S CELLAR · FLUMSERBERG · SINDS 2026, B in Tenor Sans). iOS toont geen SVG als beginschermicoon; bij een nieuw icoon een nieuwe bestandsnaam gebruiken, anders blijft Safari het oude tonen.
 - `voorbeeldinventaris.csv`: voorbeeld voor de CSV-import (puntkomma's; druiven met komma's ertussen).
 
 IndexedDB `bartscellar` (versie 3), stores:
@@ -41,7 +41,7 @@ Voorbeeldkelder: met `?demo` achter het adres (bijv. https://bartscellar.bartsce
 ## Huisstijl (ivoor & cognac, vanaf versie 11)
 Basis-CSS staat bovenaan index.html; `style#ivoor-cognac` en `style#kluis-stijl` leggen het nieuwe ontwerp eroverheen. Ontwerptest: https://claude.ai/artifact/S9uZLUWiws1FpCLV33Gg4r
 - Kleuren: achtergrond #F3EDE3, kaart #FBF8F2, vlak #E9E0D2, vlak2 #DDD2C1, tekst #2B1F18, subtekst #7C6C5E, accent cognac #9C5524 (tekst erop #FBF8F2). Waardekaart/advies: verloop 155deg #A85E2A → #6E3514, subtekst #F0D9C2. Licht (color-scheme light).
-- Letters: Tenor Sans voor titels, Inter voor tekst (lokaal in `fonts/`, ook in de sw-cache). Pinyon Script alleen voor het logo.
+- Letters: Tenor Sans voor titels, Inter voor tekst (lokaal in `fonts/`, ook in de sw-cache). Logo: de zegel met B (merkje in de kop, groot op het startscherm) plus woordmerk BART’S CELLAR in Tenor Sans met ruime letterafstand. Pinyon Script alleen nog als versiering (medaillon in het wijndetail, kluis).
 - Vormen: kaarten 22-24px, knoppen 16-18px, chips als pil, sheets 24px. Schaduw zacht 0 6px 20px rgba(80,45,20,.07). Zwevende menubalk 64px, pil, actieve tab cognac.
 - Beoordeling als cijfer met één decimaal plus ronde puntjes; geen ruiten of sterren. Geen emoji.
 - Toon: kort, warm, een tikje plechtig; "je", nooit "u"; geen uitroeptekens.
