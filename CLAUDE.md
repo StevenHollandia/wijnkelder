@@ -29,6 +29,8 @@ Meekijken (blok Meekijken in index.html, `/api/m/...` in de Worker): Bart maakt 
 Online kopie (index.html, blok ONLINE KOPIE): elke schrijfactie roept `cloudGewijzigd()` aan; 20 s later (en bij app verlaten/openen) stuurt `cloudSync()` de stand. Ook zonder wijzigingen eens per week (hartslag), zodat een storing opvalt. Herstel: `vraagKeldercode()` → `haalKelderTerug()`.
 Bij een nieuwe store: DB-versie ophogen, store aanmaken in `onupgradeneeded`, en meenemen in `maakBackup`, `importBackup` en `bevestigAllesVerwijderen`.
 
+Voorbeeldkelder: met `?demo` achter het adres (bijv. https://bartscellar.bartscellar.workers.dev/?demo) vult de app een aparte opslag `bartscellar-demo` met een voorbeeldcollectie (`vulDemo`). Die gaat nooit online (cloud-functies stoppen bij `DEMO`) en raakt de echte kelder niet; de knop Wissen in de balk bovenaan verwijdert hem.
+
 ## Huisstijl
 Ontwerp (logo, icoon, iconen, stijlgids, schermen): https://claude.ai/artifact/PssM13awZfq2FacZKrYFZL. Volg het bij elke UI-wijziging.
 - Kleuren (CSS-variabelen): kelderzwart `#110D0C`, kelder `#1A1413`, vat `#241B19`, écrin `#6A1020`, bladgoud `#C8A564`, licht goud `#E2CB93`, perkament `#F1E8D8`, rook `#A39584`. Wijnsoorten: rood `#B4344A`, wit `#E4D49A`, rosé `#E0A397`, mousserend `#F3EBCF`, dessert `#C2842F`.
