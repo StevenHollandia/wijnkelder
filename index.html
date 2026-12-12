@@ -432,6 +432,11 @@ a{color:var(--goud);text-decoration:none}
 .bc-inf{flex:1}
 .bc-inf strong{display:block;font-family:var(--f-disp);font-weight:600;font-size:20px}
 .bc-inf span{font-size:15px;color:var(--rook)}
+/* Meekijken: alleen Bart voert in; meekijkers zien de kelder en openen flessen */
+.alleen-meekijk{display:none}
+body.meekijk .alleen-meekijk{display:block}
+body.meekijk .alleen-eigenaar{display:none!important}
+body.meekijk #tabbar{grid-template-columns:repeat(3,minmax(0,1fr))}
 .bc-inf .bc-code{display:block;font-family:var(--f-disp);font-style:italic;font-weight:600;font-size:26px;letter-spacing:.08em;color:var(--goud);margin:2px 0 4px;user-select:all;-webkit-user-select:all}
 .bc-link{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;color:var(--goud);font-variant-caps:all-small-caps;letter-spacing:.12em;font-size:17px;margin-bottom:12px}
 .hulp-p{font-size:17px;line-height:1.5;margin:0 0 14px}
@@ -442,7 +447,7 @@ a{color:var(--goud);text-decoration:none}
 /* ================================================================
    MELDING & BEVESTIGING
    ================================================================ */
-#toast{position:fixed;bottom:calc(var(--tab-h) + var(--safe-b) + 16px);left:50%;transform:translateX(-50%) translateY(16px);background:var(--vat);border:1px solid var(--lijn3);color:var(--perk);padding:10px 20px;border-radius:2px;font-family:var(--f-disp);font-style:italic;font-size:19px;white-space:nowrap;z-index:600;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis}
+#toast{position:fixed;bottom:calc(var(--tab-h) + var(--safe-b) + 16px);left:50%;transform:translateX(-50%) translateY(16px);background:var(--vat);border:1px solid var(--lijn3);color:var(--perk);padding:10px 20px;border-radius:2px;font-family:var(--f-disp);font-style:italic;font-size:19px;white-space:normal;text-align:center;width:max-content;line-height:1.3;z-index:600;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;max-width:calc(100% - 32px);}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 #action-sheet{position:fixed;inset:0;z-index:400;display:none;flex-direction:column;justify-content:flex-end}
 #action-sheet.on{display:flex}
@@ -589,7 +594,7 @@ a{color:var(--goud);text-decoration:none}
       </header>
       <div class="ptitel">
         <span class="boven">Kerstmis 2026 · Flumserberg</span>
-        <h1>Mijn kelder</h1>
+        <h1 id="kelder-titel">Mijn kelder</h1>
       </div>
       <div class="srchwrap" id="zoekbalk" hidden>
         <div class="srchbox">
@@ -708,7 +713,7 @@ a{color:var(--goud);text-decoration:none}
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 21 V10.5 A7.5 7.5 0 0 1 19.5 10.5 V21 M2.5 21 H21.5 M7.5 14 a1 1 0 1 0 2 0 a1 1 0 1 0 -2 0 M11 14 a1 1 0 1 0 2 0 a1 1 0 1 0 -2 0 M14.5 14 a1 1 0 1 0 2 0 a1 1 0 1 0 -2 0 M7.5 17.6 a1 1 0 1 0 2 0 a1 1 0 1 0 -2 0 M11 17.6 a1 1 0 1 0 2 0 a1 1 0 1 0 -2 0 M14.5 17.6 a1 1 0 1 0 2 0 a1 1 0 1 0 -2 0" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"></path><path d="M12 1.5 L13.3 3 L12 4.5 L10.7 3 Z" fill="currentColor"></path></svg>
       <span class="tbtn-lbl">Kelder</span><span class="ruit"></span>
     </button>
-    <button class="tbtn" id="tab-btn-scan" onclick="switchTab('scan')">
+    <button class="tbtn alleen-eigenaar" id="tab-btn-scan" onclick="switchTab('scan')">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.9 4 H11.1 V7.2 C11.1 8.3 13 8.8 13 10.8 V20.5 H7 V10.8 C7 8.8 8.9 8.3 8.9 7.2 Z M7 12.5 H13 M7 16.5 H13 M14.6 6.5 a3.4 3.4 0 1 0 6.8 0 a3.4 3.4 0 1 0 -6.8 0 M18 5 V8 M16.5 6.5 H19.5" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 13.6 L10.9 14.5 L10 15.4 L9.1 14.5 Z" fill="currentColor"></path></svg>
       <span class="tbtn-lbl">Toevoegen</span><span class="ruit"></span>
     </button>
@@ -750,7 +755,7 @@ a{color:var(--goud);text-decoration:none}
   <div class="shhdr">
     <button class="shbtn" onclick="closeSheet('detail')">Sluiten</button>
     <span class="shtitle" id="detail-sheet-title"></span>
-    <button class="shbtn r" onclick="editCurrentWine()">Wijzig</button>
+    <button class="shbtn r alleen-eigenaar" onclick="editCurrentWine()">Wijzig</button>
   </div>
   <div class="shbody" id="detail-body"></div>
 </div>
@@ -954,7 +959,7 @@ a{color:var(--goud);text-decoration:none}
   <div class="shhdr">
     <button class="shbtn" onclick="closeSheet('wensen')">Sluiten</button>
     <span class="shtitle">Verlanglijst</span>
-    <button class="shbtn r" onclick="openAddSheet(null,{wens:true})">Nieuw</button>
+    <button class="shbtn r alleen-eigenaar" onclick="openAddSheet(null,{wens:true})">Nieuw</button>
   </div>
   <div class="shbody" id="wensen-body"></div>
 </div>
@@ -1363,6 +1368,7 @@ function renderSummary(){
 function dagenSinds(iso){ return iso?Math.floor((Date.now()-new Date(iso))/864e5):null; }
 async function checkBackupBanner(){
   const bb=document.getElementById('backup-banner');
+  if(isMeekijk){ toon(bb,false); return; }
   const zet=(titel,tekst,knop,fn)=>{
     document.getElementById('bb-titel').textContent=titel;
     document.getElementById('bb-days').textContent=tekst;
@@ -1396,7 +1402,7 @@ function renderKelderLijst(){
       ${ICON_KELDER}
       <h2>${isFiltered?'Niets gevonden':'De kelder is nog leeg'}</h2>
       <p>${isFiltered?'Probeer een ander woord of filter.':'Voeg je eerste fles toe via Toevoegen, onderin.'}</p>
-      ${isFiltered?'':'<p style="margin-top:12px">Nieuwe telefoon? Haal je kelder terug met je keldercode.</p><button class="bc-link" onclick="vraagKeldercode()">Kelder terughalen</button>'}
+      ${isFiltered||isMeekijk?'':'<p style="margin-top:12px">Nieuwe telefoon? Haal je kelder terug met je keldercode.</p><button class="bc-link" onclick="vraagKeldercode()">Kelder terughalen</button><p style="margin-top:12px">Wil je meekijken in de kelder van Bart?</p><button class="bc-link" onclick="vraagMeekijkcode()">Meekijken</button>'}
     </div>`;
     return;
   }
@@ -1417,7 +1423,7 @@ function wijnRijHTML(w){
   return `<div class="wrow" data-id="${w.id}">
     <div class="wrow-acts">
       <button class="sact open-a" onclick="openFlesSheet(event,'${w.id}')" ${n?'':'disabled'}>${ICON_GLAS}Openen</button>
-      <button class="sact del-a" onclick="vraagVerwijder(event,'${w.id}')">${ICON_WEG}Verwijder</button>
+      <button class="sact del-a alleen-eigenaar" onclick="vraagVerwijder(event,'${w.id}')">${ICON_WEG}Verwijder</button>
     </div>
     <div class="wrow-c">
       <span class="wdot ${w.kleur||''}" aria-hidden="true"></span>
@@ -1438,7 +1444,7 @@ function wijnRijHTML(w){
    ================================================================ */
 function voegSwipeToe(row){
   const content=row.querySelector('.wrow-c');
-  const actsBreedte=160;
+  const actsBreedte=isMeekijk?80:160;
   let sx,sy,open=false,dragging=false,currentX=0;
 
   row.addEventListener('touchstart',e=>{
@@ -1524,7 +1530,7 @@ function renderWijnDetail(w){
 
   const noten=(w.proefnotities||[]).slice().reverse().map(x=>`
     <div class="tnote">
-      <div class="tnote-top"><span class="tnote-date">${fmtDatum(x.datum)}${x.gelegenheid?' · '+esc(x.gelegenheid):''}</span>${x.score?brilHTML(x.score):''}</div>
+      <div class="tnote-top"><span class="tnote-date">${fmtDatum(x.datum)}${x.gelegenheid?' · '+esc(x.gelegenheid):''}${x.door?' · '+esc(x.door):''}</span>${x.score?brilHTML(x.score):''}</div>
       ${x.notitie?`<div class="tnote-text">${esc(x.notitie)}</div>`:''}
     </div>`).join('');
 
@@ -1538,7 +1544,7 @@ function renderWijnDetail(w){
     <dl class="det-dl">
       <div class="vol" style="display:flex;align-items:center;justify-content:space-between">
         <div><dt>Voorraad</dt><dd>${n} ${n===1?'fles':'flessen'}</dd></div>
-        <div class="cnt-ctrl">
+        <div class="cnt-ctrl alleen-eigenaar">
           <button class="cnt-btn" onclick="updateAantal('${w.id}',-1)" ${n<=0?'disabled':''} aria-label="Eén fles minder">−</button>
           <button class="cnt-btn" onclick="updateAantal('${w.id}',1)" aria-label="Eén fles erbij">+</button>
         </div>
@@ -1955,17 +1961,37 @@ async function saveTasting(){
     notitie:document.getElementById('tasting-note').value.trim(),
     gelegenheid:document.getElementById('tasting-gel').value.trim(),
   };
-  w.proefnotities=[...(w.proefnotities||[]),notitie];
-  const wasEr=(w.aantal||0)>0;
-  w.aantal=Math.max(0,(w.aantal||0)-1);
-  await dbSlaWijnOp(w);
-  if(wasEr) await log(w,'uit',1,new Date(datum).getFullYear(),datum);
+  if(isMeekijk){
+    // Meekijker: de opening gaat via internet naar Bart's telefoon; hier alvast tonen
+    notitie.wijnId=w.id; notitie.door=(await dbInstelling('meekijkNaam'))||'';
+    const rij=(await dbInstelling('wachtrij'))||[];
+    rij.push({...notitie,verzonden:false});
+    await dbInstelling('wachtrij',rij);
+    await pasOpeningToe(w,notitie);
+    stuurWachtrij();
+  } else {
+    await pasOpeningToe(w,notitie);
+  }
   wijnen=await dbAlleWijnen();
   closeSheet('tasting');
   renderKelderTab();
   if(huidigTab==='pn'){ renderProefnotities(); if(pnModus==='kal') renderKalender(); }
   if(huidigTab==='dw') renderDrinkvenster();
   toast(w.aantal?`Proost. Nog ${w.aantal} ${w.aantal===1?'fles':'flessen'} in de kelder.`:'Proost. Dat was de laatste.');
+}
+
+// Eén fles open: proefnotitie erbij, één fles minder (nooit onder nul), logboek bij.
+// Dubbel toepassen kan niet: een notitie met hetzelfde id telt maar één keer.
+async function pasOpeningToe(w,n){
+  if((w.proefnotities||[]).some(x=>x.id===n.id)) return false;
+  const notitie={id:n.id,datum:n.datum,score:n.score||0,notitie:n.notitie||'',gelegenheid:n.gelegenheid||''};
+  if(n.door) notitie.door=n.door;
+  w.proefnotities=[...(w.proefnotities||[]),notitie];
+  const wasEr=(w.aantal||0)>0;
+  w.aantal=Math.max(0,(w.aantal||0)-1);
+  await dbSlaWijnOp(w);
+  if(wasEr) await log(w,'uit',1,new Date(n.datum).getFullYear(),n.datum);
+  return true;
 }
 
 /* ================================================================
@@ -2172,12 +2198,13 @@ async function renderStatsBody(){
   </div>`;
   document.getElementById('stats-sheet-title').textContent={stats:'Voorraad',balans:'Balans per jaar',backup:'Back-up & Herstel'}[statsTab];
 
+  if(statsTab==='backup'&&isMeekijk){ sb.innerHTML=seg+'<div style="height:12px"></div>'+await renderMeekijkSectie()+'<div style="height:32px"></div>'; return; }
   if(statsTab==='backup'){
     const laatste=await dbInstelling('lastBackup');
     const dagSinds=dagenSinds(laatste);
     const cs=await cloudStatus();
     const grens=cs.gezond?CFG.backupDagenCloud:CFG.backupDagen;
-    sb.innerHTML=seg+`<div style="height:12px"></div>${renderBackupSectie(laatste,dagSinds,dagSinds===null||dagSinds>=grens,cs)}<div style="height:32px"></div>`;
+    sb.innerHTML=seg+`<div style="height:12px"></div>${await renderBackupSectie(laatste,dagSinds,dagSinds===null||dagSinds>=grens,cs)}<div style="height:32px"></div>`;
     return;
   }
   if(statsTab==='balans'){ sb.innerHTML=seg+await renderBalans(); return; }
@@ -2312,7 +2339,7 @@ function tekenDonut(data,totaal){
   return `<svg width="132" height="132" viewBox="0 0 132 132" style="flex-shrink:0">${paden}<text x="${cx}" y="${cy+6}" text-anchor="middle" font-size="20" font-weight="700" fill="var(--l1)">${totaal}</text></svg>`;
 }
 
-function renderBackupSectie(laatste,dagSinds,warn,cs){
+async function renderBackupSectie(laatste,dagSinds,warn,cs){
   const datumTxt=laatste?`Laatste back-up: ${fmtDatum(laatste)}`:'Je hebt nog geen back-up gemaakt.';
   let cloudTitel,cloudTxt;
   if(cs.ok){ cloudTitel='Automatisch bewaard'; cloudTxt=`Online kopie bijgewerkt op ${fmtDatum(cs.ok)} om ${new Date(cs.ok).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}.`; }
@@ -2340,6 +2367,7 @@ function renderBackupSectie(laatste,dagSinds,warn,cs){
     </div>
     <button class="btn-prim" onclick="maakBackup()">Back-up maken</button>
     <div class="finfo" style="padding:8px 0 16px">Een bestand met al je wijnen, foto’s en notities. Bewaar het in iCloud Drive of mail het naar Steven.</div>
+    ${await meekijkRegel()}
     <button class="btn-sec" onclick="vraagKeldercode()">Kelder terughalen met code</button>
     <button class="btn-sec" onclick="document.getElementById('backup-import').click()">Back-up-bestand terugzetten</button>
     <button class="bc-link" onclick="openHulp()">Hulp bij de back-up</button>
@@ -2575,7 +2603,7 @@ async function renderWensen(){
   const el=document.getElementById('wensen-body');
   if(!wensen.length){
     el.innerHTML=`<div class="empty">${ICON_CADEAU}<h2>Nog geen wensen</h2><p>Zet hier flessen op die je graag zou krijgen, en deel de lijst met de familie.</p></div>
-      <button class="btn-prim" onclick="openAddSheet(null,{wens:true})">Wens toevoegen</button>`;
+      <button class="btn-prim alleen-eigenaar" onclick="openAddSheet(null,{wens:true})">Wens toevoegen</button>`;
     return;
   }
   el.innerHTML=`<div class="shdr" style="margin-top:16px"><span>Gewenst</span><span class="mini">${wensen.length} ${wensen.length===1?'wens':'wensen'}</span></div>`+
@@ -2590,7 +2618,7 @@ async function renderWensen(){
     </button>`).join('')+
     `<div style="height:22px"></div>
     <button class="btn-prim" onclick="deelWensen()">Deel verlanglijst</button>
-    <div class="finfo">Via WhatsApp, Berichten of mail. Tik op een wens om hem te wijzigen, of als je hem gekregen hebt.</div>
+    <div class="finfo">${isMeekijk?'Via WhatsApp, Berichten of mail.':'Via WhatsApp, Berichten of mail. Tik op een wens om hem te wijzigen, of als je hem gekregen hebt.'}</div>
     <div class="mb32"></div>`;
 }
 async function saveWens(naam){
@@ -2612,6 +2640,7 @@ async function saveWens(naam){
   toast(oud?'Wens bewaard.':'Op de verlanglijst gezet.');
 }
 function wensKeuze(id){
+  if(isMeekijk) return; // alleen Bart wijzigt de verlanglijst
   const w=wensen.find(x=>x.id===id); if(!w) return;
   toonKeuze('Verlanglijst',w.naam+(w.jaargang?' '+w.jaargang:''),[
     {label:'Gekregen — in de kelder',cls:'goud',fn:()=>wensGekregen(id)},
@@ -2785,11 +2814,14 @@ async function cloudStatus(){
 }
 
 async function cloudSync(){
+  if(isMeekijk){ return meekijkVernieuw(); }
   if(cloudBezig||!navigator.onLine) return;
   cloudBezig=true;
+  let verwerkt=[];
   try{
     const code=await keldercode();
-    const vuil=await dbInstelling('cloudDirty');
+    verwerkt=await verwerkInbox(code);
+    const vuil=(await dbInstelling('cloudDirty'))||verwerkt.length>0;
     const ok=await dbInstelling('cloudOk');
     const hartslag=!ok||dagenSinds(ok)>=CFG.cloudHartslagDagen;
     const bewustLeeg=!!(await dbInstelling('cloudBewustLeeg'));
@@ -2806,7 +2838,7 @@ async function cloudSync(){
         }
         return x;
       };
-      const data={ versie:3, datum:new Date().toISOString(), keldercode:code,
+      const data={ versie:3, datum:new Date().toISOString(),
         wijnen:await Promise.all(wijnen.map(zonderFoto)),
         geschiedenis:await dbAlleGeschiedenis(),
         wensen:await Promise.all(wensenNu.map(zonderFoto)),
@@ -2815,6 +2847,8 @@ async function cloudSync(){
       for(const h of (r.ontbrekend||[])){
         if(fotos.has(h)) await cloudFetch(`k/${code}/foto/${h}`,{method:'PUT',headers:{'content-type':'text/plain'},body:fotos.get(h)});
       }
+      // Openingen van meekijkers staan nu in de kopie: uit de inbox halen
+      for(const id of verwerkt){ try{ await cloudFetch(`k/${code}/inbox/${id}`,{method:'DELETE'}); }catch(e){} }
       await dbInstelling('cloudOk',new Date().toISOString());
       await dbInstelling('cloudFout',null);
       if(bewustLeeg) await dbInstelling('cloudBewustLeeg',false);
@@ -2870,6 +2904,187 @@ async function haalKelderTerug(code){
   closeSheet('hulp');
   toast(`${wijnen.length} wijnen teruggezet.${mis?` ${mis} foto’s konden niet worden opgehaald.`:''}`,3500);
   checkBackupBanner();
+}
+
+/* ---------- Meekijken ----------
+   Bart (eigenaar) maakt een meekijkcode. Meekijkers zien met die code de online kopie
+   (alleen lezen) en kunnen een fles openen. Zo'n opening gaat als bericht naar de inbox
+   op de server; Bart's telefoon verwerkt die bij de volgende synchronisatie en blijft
+   zo de enige die de kelder echt wijzigt. Elke opening heeft een vast id, dus opnieuw
+   versturen of opnieuw verwerken telt nooit dubbel. De keldercode zelf zien meekijkers nooit. */
+let isMeekijk=false, laatsteInbox=0, laatsteMeekijk=0, meekijkBezig=false;
+
+// --- Bart's kant ---
+async function verwerkInbox(code){
+  const mk=await dbInstelling('meekijkcode');
+  if(!mk||Date.now()-laatsteInbox<45000) return [];
+  laatsteInbox=Date.now();
+  let r; try{ r=await cloudFetch(`k/${code}/inbox`); }catch(e){ return []; }
+  const ids=[], namen=[];
+  for(const e of (r.berichten||[])){
+    const w=wijnen.find(x=>x.id===e.wijnId);
+    if(w&&await pasOpeningToe(w,e)) namen.push((e.door||'Iemand')+': '+w.naam);
+    ids.push(e.id); // ook als de wijn intussen weg is: bericht opruimen
+  }
+  if(namen.length){
+    wijnen=await dbAlleWijnen(); renderKelderTab();
+    if(huidigTab==='pn') renderProefnotities();
+    toast(namen.length===1?`Geopend door ${namen[0]}.`:`${namen.length} flessen geopend door meekijkers.`,3500);
+  }
+  return ids;
+}
+async function meekijkRegel(){
+  const mk=await dbInstelling('meekijkcode');
+  if(!mk) return `<button class="btn-sec" onclick="maakMeekijkcode()">Iemand laten meekijken</button>`;
+  return `<div class="bc-row"><div class="bc-inf"><strong>Meekijkcode</strong><span class="bc-code">${esc(mk)}</span><span>Wie deze code heeft, ziet je kelder en kan een fles openen. Alleen jij voegt wijnen toe.</span></div></div>
+    <button class="btn-sec" onclick="deelMeekijkcode()">Meekijkcode delen</button>
+    <button class="bc-link" onclick="stopMeekijkcode()">Meekijken stoppen</button>`;
+}
+async function maakMeekijkcode(){
+  if(!navigator.onLine){ toast('Daarvoor is internet nodig.'); return; }
+  const code=await keldercode(), mk=nieuweKeldercode();
+  try{ await cloudFetch(`k/${code}/meekijk/${mk}`,{method:'PUT'}); }
+  catch(e){ toast('Dat lukte niet: '+e.message,3500); return; }
+  await dbInstelling('meekijkcode',mk);
+  laatsteInbox=0;
+  await dbInstelling('cloudDirty',true); cloudSync(); // zorg dat er een kopie klaarstaat
+  renderStatsBody();
+  deelMeekijkcode();
+}
+async function deelMeekijkcode(){
+  const mk=await dbInstelling('meekijkcode'); if(!mk) return;
+  const adres=new URL('.',location.href).href;
+  const tekst=`Kijk mee in Bart's Cellar.\n1. Open ${adres} in Safari en zet de app op je beginscherm (deelknop, "Zet op beginscherm").\n2. Open de app, tik op Meekijken en typ deze code: ${mk}\nJe ziet dan de kelder van Bart en kunt een fles openen.`;
+  if(navigator.share){ try{ await navigator.share({title:'Meekijken in Bart’s Cellar',text:tekst}); return; }catch(e){ if(e&&e.name==='AbortError') return; } }
+  try{ await navigator.clipboard.writeText(tekst); toast('Gekopieerd. Plak hem in een bericht.'); }
+  catch(e){ prompt('Kopieer de uitleg:',tekst); }
+}
+async function stopMeekijkcode(){
+  const mk=await dbInstelling('meekijkcode'); if(!mk) return;
+  if(!confirm('Meekijken stoppen?\nWie de huidige meekijkcode heeft, ziet je kelder dan niet meer. Je kunt later een nieuwe code maken.')) return;
+  try{ await cloudFetch(`k/${await keldercode()}/meekijk/${mk}`,{method:'DELETE'}); }
+  catch(e){ toast('Dat lukte niet: '+e.message,3500); return; }
+  await dbInstelling('meekijkcode',null);
+  renderStatsBody();
+  toast('Niemand kijkt meer mee.');
+}
+
+// --- Kant van de meekijker ---
+function zetMeekijkModus(aan){
+  isMeekijk=aan;
+  document.body.classList.toggle('meekijk',aan);
+  document.getElementById('kelder-titel').textContent=aan?'Bart’s kelder':'Mijn kelder';
+  if(aan&&huidigTab==='scan') switchTab('kelder');
+}
+async function vraagMeekijkcode(vooringevuld){
+  if(wijnen.length&&!isMeekijk){ toast('Op deze telefoon staat al een eigen kelder. Meekijken kan op een telefoon zonder eigen kelder.',4500); return; }
+  const invoer=vooringevuld||prompt('Typ de meekijkcode die je van Bart kreeg, bijvoorbeeld ABCD-EFGH-JKLM.');
+  if(!invoer) return;
+  const mk=normaliseerCode(invoer);
+  if(!CODE_RE.test(mk)){ toast('Die code klopt niet helemaal. Hij heeft twaalf letters en cijfers.',3500); return; }
+  const naam=(prompt('Wat is je naam? Bart ziet dan wie er een fles opende.')||'').trim().slice(0,40);
+  if(!navigator.onLine){ toast('Daarvoor is internet nodig.'); return; }
+  toast('De kelder wordt opgehaald…',15000);
+  try{ await cloudFetch(`m/${mk}/kelder`); }
+  catch(e){ toast(/onbekend|Geen kelder/i.test(e.message)?'Bij deze code staat geen kelder. Kijk de code nog eens na.':'Ophalen lukte niet: '+e.message,4000); return; }
+  await dbInstelling('modus','meekijk');
+  await dbInstelling('meekijkcode',mk);
+  await dbInstelling('meekijkNaam',naam);
+  await dbInstelling('wachtrij',[]);
+  zetMeekijkModus(true);
+  laatsteMeekijk=0;
+  await meekijkVernieuw(true);
+  toast(`Je kijkt mee in de kelder van Bart.`,3000);
+}
+async function meekijkVernieuw(forceer){
+  if(!isMeekijk||meekijkBezig||!navigator.onLine) return;
+  if(!forceer&&Date.now()-laatsteMeekijk<45000){ stuurWachtrij(); return; }
+  meekijkBezig=true; laatsteMeekijk=Date.now();
+  try{
+    await stuurWachtrij();
+    const mk=await dbInstelling('meekijkcode');
+    const data=await cloudFetch(`m/${mk}/kelder`);
+    // Foto's: hergebruik wat al op deze telefoon staat, haal alleen nieuwe op
+    const bekend=new Map();
+    for(const x of [...wijnen,...(await dbWensen())]) if(x.fotoRef&&x.foto) bekend.set(x.fotoRef,x.foto);
+    const metFoto=async x=>{
+      if(typeof x.foto==='string'&&x.foto.startsWith('foto:')){
+        const ref=x.foto;
+        if(bekend.has(ref)) return {...x,foto:bekend.get(ref),fotoRef:ref};
+        try{ const r=await fetch(CLOUD_API+`m/${mk}/foto/${ref.slice(5)}`,{cache:'no-store'}); if(!r.ok) throw 0; return {...x,foto:await r.text(),fotoRef:ref}; }
+        catch(e){ return {...x,foto:null}; }
+      }
+      return x;
+    };
+    const groep=async l=>{ const u=[]; for(let i=0;i<l.length;i+=6) u.push(...await Promise.all(l.slice(i,i+6).map(metFoto))); return u; };
+    const nieuweWijnen=await groep(data.wijnen||[]);
+    const nieuweWensen=await groep(data.wensen||[]);
+    // Alles vervangen door Bart's stand (in één keer)
+    await new Promise((res,rej)=>{
+      const tx=db.transaction(['wijnen','geschiedenis','wensen'],'readwrite');
+      ['wijnen','geschiedenis','wensen'].forEach(n=>tx.objectStore(n).clear());
+      nieuweWijnen.forEach(w=>tx.objectStore('wijnen').put(w));
+      (data.geschiedenis||[]).forEach(g=>tx.objectStore('geschiedenis').put(g));
+      nieuweWensen.forEach(w=>tx.objectStore('wensen').put(w));
+      tx.oncomplete=res; tx.onerror=rej;
+    });
+    wijnen=await dbAlleWijnen();
+    // Eigen openingen die Bart's telefoon nog niet verwerkt heeft: hier alvast tonen
+    let rij=(await dbInstelling('wachtrij'))||[];
+    const verwerkt=new Set(wijnen.flatMap(w=>(w.proefnotities||[]).map(n=>n.id)));
+    rij=rij.filter(e=>!verwerkt.has(e.id));
+    for(const e of rij){ const w=wijnen.find(x=>x.id===e.wijnId); if(w) await pasOpeningToe(w,e); }
+    await dbInstelling('wachtrij',rij);
+    await dbInstelling('meekijkOk',new Date().toISOString());
+    wijnen=await dbAlleWijnen();
+    renderKelderTab(); await renderWensRegel();
+    if(huidigTab==='pn'){ renderProefnotities(); if(pnModus==='kal') renderKalender(); }
+    if(huidigTab==='dw') renderDrinkvenster();
+    if(openSheets.includes('stats')&&statsTab==='backup') renderStatsBody();
+  }catch(e){
+    if(/onbekend/i.test(e.message)) toast('Bart heeft het meekijken gestopt of een nieuwe code gemaakt.',4000);
+  }finally{ meekijkBezig=false; }
+}
+async function stuurWachtrij(){
+  if(!isMeekijk||!navigator.onLine) return;
+  const mk=await dbInstelling('meekijkcode');
+  const rij=(await dbInstelling('wachtrij'))||[];
+  let veranderd=false;
+  for(const e of rij){
+    if(e.verzonden) continue;
+    const {verzonden,...bericht}=e;
+    try{ await cloudFetch(`m/${mk}/geopend/${e.id}`,{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify(bericht)}); e.verzonden=true; veranderd=true; }
+    catch(err){ break; } // later opnieuw; hetzelfde id telt nooit dubbel
+  }
+  if(veranderd){
+    const nu=(await dbInstelling('wachtrij'))||[];
+    const klaar=new Set(rij.filter(e=>e.verzonden).map(e=>e.id));
+    await dbInstelling('wachtrij',nu.map(e=>klaar.has(e.id)?{...e,verzonden:true}:e));
+  }
+}
+async function renderMeekijkSectie(){
+  const ok=await dbInstelling('meekijkOk');
+  const rij=(await dbInstelling('wachtrij'))||[];
+  const naam=await dbInstelling('meekijkNaam');
+  return `<div class="bc-row"><div class="bc-inf"><strong>Je kijkt mee</strong><span>Dit is de kelder van Bart${ok?`, bijgewerkt op ${fmtDatum(ok)} om ${new Date(ok).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}`:''}. Alleen Bart voegt wijnen toe; jij kunt een fles openen${naam?` als ${esc(naam)}`:''}.</span></div></div>
+    ${rij.length?`<div class="bc-row warn"><div class="bc-inf"><strong>${rij.length===1?'Eén geopende fles':rij.length+' geopende flessen'} onderweg</strong><span>${rij.some(e=>!e.verzonden)?'Wordt verstuurd zodra er internet is.':'Komt binnen zodra Bart de app opent.'}</span></div></div>`:''}
+    <button class="btn-prim" onclick="meekijkVernieuw(true).then(()=>toast('Bijgewerkt.'))">Nu bijwerken</button>
+    <div style="height:24px"></div>
+    <button class="btn-danger" onclick="stopMeekijken()">Stoppen met meekijken</button>`;
+}
+async function stopMeekijken(){
+  const rij=(await dbInstelling('wachtrij'))||[];
+  if(!confirm(`Stoppen met meekijken?\nDe kelder van Bart verdwijnt van deze telefoon. Bij Bart verandert niets.${rij.some(e=>!e.verzonden)?'\n\nLet op: een geopende fles is nog niet verstuurd.':''}`)) return;
+  await new Promise((res,rej)=>{
+    const tx=db.transaction(['wijnen','geschiedenis','wensen'],'readwrite');
+    ['wijnen','geschiedenis','wensen'].forEach(n=>tx.objectStore(n).clear());
+    tx.oncomplete=res; tx.onerror=rej;
+  });
+  for(const k of ['modus','meekijkcode','meekijkNaam','wachtrij','meekijkOk']) await dbInstelling(k,null);
+  zetMeekijkModus(false);
+  wijnen=[]; renderKelderTab(); await renderWensRegel();
+  closeSheet('stats');
+  toast('Je kijkt niet meer mee.');
 }
 
 /* ---------- Hulp bij de back-up (ook voor Barts AI-assistent) ---------- */
@@ -2960,8 +3175,13 @@ async function init(){
   // Vraag iOS de gegevens niet op te ruimen bij weinig opslagruimte
   try{ if(navigator.storage&&navigator.storage.persist&&!(await navigator.storage.persisted())) await navigator.storage.persist(); }catch(e){}
 
+  // Meekijken? (ingesteld op deze telefoon, of via een link met #meekijk=CODE)
+  if((await dbInstelling('modus'))==='meekijk') zetMeekijkModus(true);
+  const hashCode=(location.hash.match(/meekijk=([A-Za-z0-9-]+)/)||[])[1];
+  if(hashCode&&!isMeekijk){ history.replaceState(null,'',location.pathname); setTimeout(()=>vraagMeekijkcode(hashCode),600); }
+
   // Online kopie: bij opstarten, bij terugkeren naar de app en bij weer internet
-  await keldercode();
+  if(!isMeekijk) await keldercode();
   setTimeout(()=>cloudSync(),3000);
   document.addEventListener('visibilitychange',()=>{ cloudSync(); });
   window.addEventListener('online',()=>cloudSync());
