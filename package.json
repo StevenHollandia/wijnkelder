@@ -1,0 +1,13 @@
+{
+  "name": "bartscellar",
+  "private": true,
+  "description": "Bart's Cellar: app en automatische back-up op Cloudflare",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  },
+  "type": "module"
+}

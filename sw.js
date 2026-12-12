@@ -1,5 +1,5 @@
 /* Service Worker — Bart's Cellar */
-const CACHE = 'bartscellar-v6';
+const CACHE = 'bartscellar-v7';
 const FILES = ['./index.html', './wijndata.js', './manifest.json',
   './apple-touch-icon-v2.png', './icon-192.png', './icon-512.png',
   './fonts/pinyon-script.woff2', './fonts/cormorant.woff2', './fonts/cormorant-italic.woff2',
@@ -20,6 +20,7 @@ self.addEventListener('activate', e => {
 // Netwerk eerst (zodat updates direct binnenkomen), cache als offline
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  if (new URL(e.request.url).pathname.includes('/api/')) return; // online kopie: nooit uit de cache
   e.respondWith(
     fetch(e.request)
       .then(r => {

@@ -1,0 +1,15 @@
+# Alleen de app zelf is openbaar; deze bestanden worden niet geüpload als website
+.git
+.github
+.claude
+.wrangler
+node_modules
+worker
+wrangler.jsonc
+package.json
+package-lock.json
+CLAUDE.md
+.gitignore
+.assetsignore
+.DS_Store
+*.md

@@ -432,6 +432,12 @@ a{color:var(--goud);text-decoration:none}
 .bc-inf{flex:1}
 .bc-inf strong{display:block;font-family:var(--f-disp);font-weight:600;font-size:20px}
 .bc-inf span{font-size:15px;color:var(--rook)}
+.bc-inf .bc-code{display:block;font-family:var(--f-disp);font-style:italic;font-weight:600;font-size:26px;letter-spacing:.08em;color:var(--goud);margin:2px 0 4px;user-select:all;-webkit-user-select:all}
+.bc-link{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;color:var(--goud);font-variant-caps:all-small-caps;letter-spacing:.12em;font-size:17px;margin-bottom:12px}
+.hulp-p{font-size:17px;line-height:1.5;margin:0 0 14px}
+.hulp-stap{font-family:var(--f-disp);font-weight:600;font-size:20px;color:var(--lgoud);margin:18px 0 8px}
+.hulp-tekst{white-space:pre-wrap;font-size:14px;line-height:1.45;color:var(--rook);background:var(--kelder);border:1px solid var(--lijn);padding:12px;max-height:240px;overflow:auto;margin:0 0 12px;-webkit-user-select:text;user-select:text}
+.hulp-veld{width:100%;min-height:88px;background:var(--kelder);border:1px solid var(--lijn);border-radius:2px;color:inherit;font:inherit;font-size:16px;padding:10px 12px;margin:0 0 6px}
 
 /* ================================================================
    MELDING & BEVESTIGING
@@ -593,10 +599,10 @@ a{color:var(--goud);text-decoration:none}
       </div>
       <div id="backup-banner" style="display:none" class="bb">
         <div class="bb-txt">
-          <strong>Tijd voor een back-up</strong>
+          <strong id="bb-titel">Tijd voor een back-up</strong>
           <span id="bb-days"></span>
         </div>
-        <button class="bb-btn" onclick="openStatsSheet('backup')">Back-up</button>
+        <button class="bb-btn" id="bb-knop" onclick="openStatsSheet('backup')">Back-up</button>
       </div>
       <section id="summary-card" class="ecrin summary" style="display:none" aria-label="Totale waarde">
         <div class="sum-top">
@@ -659,7 +665,12 @@ a{color:var(--goud);text-decoration:none}
         </button>
         <button class="optie" onclick="document.getElementById('backup-import').click()">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15 V3.5 M8 7.5 L12 3.5 L16 7.5 M4.5 13 V20.5 H19.5 V13" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-          <span><span class="t">Back-up terugzetten</span><span class="s">Bijvoorbeeld op een nieuwe telefoon</span></span>
+          <span><span class="t">Back-up-bestand terugzetten</span><span class="s">Een bestand uit iCloud Drive of je mail</span></span>
+          <span class="pijl" aria-hidden="true">›</span>
+        </button>
+        <button class="optie" onclick="vraagKeldercode()">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5 H17.5 A4 4 0 0 0 18 10.5 A6 6 0 0 0 6.5 9 A4.75 4.75 0 0 0 7 18.5 Z M12 16 V11 M9.75 13.25 L12 11 L14.25 13.25" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <span><span class="t">Kelder terughalen</span><span class="s">Met je keldercode, op een nieuwe telefoon</span></span>
           <span class="pijl" aria-hidden="true">›</span>
         </button>
         <input type="file" id="csv-import" accept=".csv,text/csv" onchange="importCSV(event)">
@@ -926,6 +937,17 @@ a{color:var(--goud);text-decoration:none}
   </div>
 </div>
 
+<!-- HULP BIJ DE BACK-UP -->
+<div class="sheet" id="sheet-hulp" style="height:90svh">
+  <div class="shdl"></div>
+  <div class="shhdr">
+    <button class="shbtn" onclick="closeSheet('hulp')">Sluiten</button>
+    <span class="shtitle">Hulp bij de back-up</span>
+    <div style="min-width:44px"></div>
+  </div>
+  <div class="shbody" id="hulp-body"></div>
+</div>
+
 <!-- VERLANGLIJST -->
 <div class="sheet" id="sheet-wensen" style="height:90svh">
   <div class="shdl"></div>
@@ -1017,7 +1039,12 @@ const CFG = {
   welkomXmas:  'Fijne Kerst!',
   welkomSubt:  "Bart's Cellar",
   welkomTag:   'The Treasure Room of the Flumserberg',
-  backupDagen: 30,
+  backupDagen: 30,          // herinnering eigen back-up-bestand als de online kopie niet werkt
+  backupDagenCloud: 90,     // ... en als de online kopie wel werkt
+  backupNaWijnen: 5,        // eerste herinnering zodra er zoveel wijnen in staan
+  cloudWachtMs: 20000,      // wacht na een wijziging zo lang voordat de online kopie wordt bijgewerkt
+  cloudHartslagDagen: 7,    // ook zonder wijzigingen eens per week een kopie (zo merken we storingen)
+  cloudAlarmDagen: 14,      // melding als de online kopie zo lang niet is gelukt
   valuta:      '€',
   fotoMax:     900,
   fotoKwaliteit: 0.75,
@@ -1077,14 +1104,14 @@ function dbSlaWijnOp(w){
   return new Promise((res,rej)=>{
     const tx=db.transaction('wijnen','readwrite');
     tx.objectStore('wijnen').put(w);
-    tx.oncomplete=res; tx.onerror=rej;
+    tx.oncomplete=()=>{res();cloudGewijzigd();}; tx.onerror=rej;
   });
 }
 function dbVerwijderWijn(id){
   return new Promise((res,rej)=>{
     const tx=db.transaction('wijnen','readwrite');
     tx.objectStore('wijnen').delete(id);
-    tx.oncomplete=res; tx.onerror=rej;
+    tx.oncomplete=()=>{res();cloudGewijzigd();}; tx.onerror=rej;
   });
 }
 function dbAlleGeschiedenis(){
@@ -1098,7 +1125,7 @@ function dbLog(entries){
   return new Promise((res,rej)=>{
     const tx=db.transaction('geschiedenis','readwrite');
     entries.forEach(x=>tx.objectStore('geschiedenis').put(x));
-    tx.oncomplete=res; tx.onerror=rej;
+    tx.oncomplete=()=>{res();cloudGewijzigd();}; tx.onerror=rej;
   });
 }
 function dbWensen(){
@@ -1113,14 +1140,14 @@ function dbWens(actie,x){
     const tx=db.transaction('wensen','readwrite');
     const st=tx.objectStore('wensen');
     if(actie==='put') st.put(x); else if(actie==='del') st.delete(x); else st.clear();
-    tx.oncomplete=res; tx.onerror=rej;
+    tx.oncomplete=()=>{res();cloudGewijzigd();}; tx.onerror=rej;
   });
 }
 function dbLeegGeschiedenis(){
   return new Promise((res,rej)=>{
     const tx=db.transaction('geschiedenis','readwrite');
     tx.objectStore('geschiedenis').clear();
-    tx.oncomplete=res; tx.onerror=rej;
+    tx.oncomplete=()=>{res();cloudGewijzigd();}; tx.onerror=rej;
   });
 }
 // type 'in' = gekocht/toegevoegd, 'uit' = gedronken/weg
@@ -1333,14 +1360,30 @@ function renderSummary(){
   document.getElementById('sum-nu').textContent=nu;
 }
 
+function dagenSinds(iso){ return iso?Math.floor((Date.now()-new Date(iso))/864e5):null; }
 async function checkBackupBanner(){
-  const laatste=await dbInstelling('lastBackup');
   const bb=document.getElementById('backup-banner');
-  if(!laatste||!wijnen.length){ toon(bb,false); return; }
-  const dagen=Math.floor((Date.now()-new Date(laatste))/(1000*60*60*24));
-  if(dagen>=CFG.backupDagen){
-    document.getElementById('bb-days').textContent=`Je laatste back-up is van ${dagen} dagen geleden.`;
+  const zet=(titel,tekst,knop,fn)=>{
+    document.getElementById('bb-titel').textContent=titel;
+    document.getElementById('bb-days').textContent=tekst;
+    const k=document.getElementById('bb-knop'); k.textContent=knop; k.onclick=fn;
     toon(bb,true);
+  };
+  if(!wijnen.length){ toon(bb,false); return; }
+  // 1. De online kopie lukt al een tijd niet
+  const cs=await cloudStatus();
+  if(cs.alarm){
+    zet('De automatische kopie hapert',`Je wijnen staan veilig op deze telefoon. De kopie op internet lukt sinds ${cs.dagenStil} dagen niet.`,'Wat nu',openHulp);
+    return;
+  }
+  // 2. Herinnering voor een eigen back-up-bestand
+  const laatste=await dbInstelling('lastBackup');
+  const dagen=dagenSinds(laatste);
+  const grens=cs.gezond?CFG.backupDagenCloud:CFG.backupDagen;
+  if(!laatste&&wijnen.length>=CFG.backupNaWijnen){
+    zet('Bewaar een kopie van je kelder','Zet een back-up in iCloud Drive of mail hem naar Steven.','Back-up',()=>openStatsSheet('backup'));
+  } else if(laatste&&dagen>=grens){
+    zet('Tijd voor een back-up',`Je laatste back-up is van ${dagen} dagen geleden.`,'Back-up',()=>openStatsSheet('backup'));
   } else { toon(bb,false); }
 }
 
@@ -1353,6 +1396,7 @@ function renderKelderLijst(){
       ${ICON_KELDER}
       <h2>${isFiltered?'Niets gevonden':'De kelder is nog leeg'}</h2>
       <p>${isFiltered?'Probeer een ander woord of filter.':'Voeg je eerste fles toe via Toevoegen, onderin.'}</p>
+      ${isFiltered?'':'<p style="margin-top:12px">Nieuwe telefoon? Haal je kelder terug met je keldercode.</p><button class="bc-link" onclick="vraagKeldercode()">Kelder terughalen</button>'}
     </div>`;
     return;
   }
@@ -2130,8 +2174,10 @@ async function renderStatsBody(){
 
   if(statsTab==='backup'){
     const laatste=await dbInstelling('lastBackup');
-    const dagSinds=laatste?Math.floor((Date.now()-new Date(laatste))/864e5):null;
-    sb.innerHTML=seg+`<div style="height:12px"></div>${renderBackupSectie(laatste,dagSinds,dagSinds===null||dagSinds>=CFG.backupDagen)}<div style="height:32px"></div>`;
+    const dagSinds=dagenSinds(laatste);
+    const cs=await cloudStatus();
+    const grens=cs.gezond?CFG.backupDagenCloud:CFG.backupDagen;
+    sb.innerHTML=seg+`<div style="height:12px"></div>${renderBackupSectie(laatste,dagSinds,dagSinds===null||dagSinds>=grens,cs)}<div style="height:32px"></div>`;
     return;
   }
   if(statsTab==='balans'){ sb.innerHTML=seg+await renderBalans(); return; }
@@ -2266,9 +2312,26 @@ function tekenDonut(data,totaal){
   return `<svg width="132" height="132" viewBox="0 0 132 132" style="flex-shrink:0">${paden}<text x="${cx}" y="${cy+6}" text-anchor="middle" font-size="20" font-weight="700" fill="var(--l1)">${totaal}</text></svg>`;
 }
 
-function renderBackupSectie(laatste,dagSinds,warn){
+function renderBackupSectie(laatste,dagSinds,warn,cs){
   const datumTxt=laatste?`Laatste back-up: ${fmtDatum(laatste)}`:'Je hebt nog geen back-up gemaakt.';
+  let cloudTitel,cloudTxt;
+  if(cs.ok){ cloudTitel='Automatisch bewaard'; cloudTxt=`Online kopie bijgewerkt op ${fmtDatum(cs.ok)} om ${new Date(cs.ok).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}.`; }
+  else { cloudTitel='Automatisch bewaren'; cloudTxt='De eerste online kopie volgt zodra er wijnen in de kelder staan en er internet is.'; }
+  if(cs.alarm){ cloudTitel='De automatische kopie hapert'; cloudTxt=`De kopie op internet lukt sinds ${cs.dagenStil} dagen niet. Je wijnen staan veilig op deze telefoon.`; }
   return `
+    <div class="bc-row${cs.alarm?' warn':''}">
+      <div class="bc-inf">
+        <strong>${cloudTitel}</strong>
+        <span>${cloudTxt}</span>
+      </div>
+    </div>
+    <div class="bc-row">
+      <div class="bc-inf">
+        <strong>Je keldercode</strong>
+        <span class="bc-code">${esc(cs.code)}</span>
+        <span>Hiermee haal je de kelder terug op een nieuwe telefoon. Bewaar hem goed.</span>
+      </div>
+    </div>
     <div class="bc-row${warn?' warn':''}">
       <div class="bc-inf">
         <strong>${warn?'Tijd voor een back-up':'Je back-up is bij'}</strong>
@@ -2276,9 +2339,10 @@ function renderBackupSectie(laatste,dagSinds,warn){
       </div>
     </div>
     <button class="btn-prim" onclick="maakBackup()">Back-up maken</button>
-    <div style="height:12px"></div>
-    <button class="btn-sec" onclick="document.getElementById('backup-import').click()">Back-up terugzetten</button>
-    <div class="finfo" style="padding:0 0 8px">De back-up bevat al je wijnen, foto’s en notities. Bewaar het bestand in Bestanden › iCloud Drive.</div>
+    <div class="finfo" style="padding:8px 0 16px">Een bestand met al je wijnen, foto’s en notities. Bewaar het in iCloud Drive of mail het naar Steven.</div>
+    <button class="btn-sec" onclick="vraagKeldercode()">Kelder terughalen met code</button>
+    <button class="btn-sec" onclick="document.getElementById('backup-import').click()">Back-up-bestand terugzetten</button>
+    <button class="bc-link" onclick="openHulp()">Hulp bij de back-up</button>
     <div style="height:24px"></div>
     <button class="btn-danger" onclick="bevestigAllesVerwijderen()">Alles verwijderen</button>
   `;
@@ -2288,15 +2352,27 @@ function renderBackupSectie(laatste,dagSinds,warn){
    BACKUP / EXPORT / IMPORT
    ================================================================ */
 async function maakBackup(){
-  const data={ versie:3, datum:new Date().toISOString(), wijnen, geschiedenis:await dbAlleGeschiedenis(), wensen:await dbWensen() };
+  // Het bestandsformaat blijft versie 3; 'keldercode' is een extra veld dat oudere versies negeren.
+  const data={ versie:3, datum:new Date().toISOString(), keldercode:await keldercode(), wijnen, geschiedenis:await dbAlleGeschiedenis(), wensen:await dbWensen() };
   const json=JSON.stringify(data);
-  const blob=new Blob([json],{type:'application/json'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
   const datum=new Date().toISOString().slice(0,10);
-  a.href=url; a.download=`bartscellar-backup-${datum}.json`;
-  document.body.appendChild(a); a.click();
-  document.body.removeChild(a); URL.revokeObjectURL(url);
+  const naam=`bartscellar-backup-${datum}.json`;
+  const blob=new Blob([json],{type:'application/json'});
+  let bewaard=false;
+  // Liefst via het deelmenu: dan kies je zelf iCloud Drive, Mail of AirDrop
+  let bestand=null;
+  try{ bestand=new File([blob],naam,{type:'application/json'}); }catch(e){}
+  if(bestand&&navigator.canShare&&navigator.canShare({files:[bestand]})){
+    try{ await navigator.share({files:[bestand],title:'Back-up van Bart’s Cellar'}); bewaard=true; }
+    catch(e){ if(e&&e.name==='AbortError'){ toast('Geen back-up gemaakt.'); return; } }
+  }
+  if(!bewaard){
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url; a.download=naam;
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a); setTimeout(()=>URL.revokeObjectURL(url),4000);
+  }
   await dbInstelling('lastBackup',new Date().toISOString());
   toast('Back-up bewaard.');
   setTimeout(renderStatsBody,500);
@@ -2311,6 +2387,16 @@ async function importBackup(evt){
     const data=JSON.parse(text);
     if(!data.wijnen||!Array.isArray(data.wijnen)) throw new Error('Ongeldig bestand');
     if(!confirm(`Back-up terugzetten?\nDit vervangt ${wijnen.length} bestaande wijn(en) met ${data.wijnen.length} wijn(en) uit het back-upbestand.`)) return;
+    await zetBackupTerug(data);
+    if(CODE_RE.test(data.keldercode||'')) await neemKeldercodeOver(data.keldercode,false);
+    toast(`${wijnen.length} wijnen teruggezet.`);
+  }catch(e){
+    toast('Terugzetten lukte niet: '+e.message);
+  }
+}
+
+// Zet een back-up (bestand of online kopie) terug in de database. Oude formaten blijven werken.
+async function zetBackupTerug(data){
     const tx=db.transaction('wijnen','readwrite');
     tx.objectStore('wijnen').clear();
     await new Promise((res,rej)=>{tx.oncomplete=res;tx.onerror=rej;});
@@ -2323,10 +2409,6 @@ async function importBackup(evt){
     await renderWensRegel();
     renderKelderTab();
     closeSheet('stats');
-    toast(`${wijnen.length} wijnen teruggezet.`);
-  }catch(e){
-    toast('Terugzetten lukte niet: '+e.message);
-  }
 }
 
 /* ================================================================
@@ -2437,6 +2519,7 @@ async function bevestigAllesVerwijderen(){
   await new Promise((res,rej)=>{tx.oncomplete=res;tx.onerror=rej;});
   await dbLeegGeschiedenis();
   await dbWens('clear');
+  await dbInstelling('cloudBewustLeeg',true); // de online kopie mag nu ook leeg worden
   await renderWensRegel();
   wijnen=[];
   renderKelderTab();
@@ -2638,6 +2721,224 @@ async function renderKalender(){
 }
 
 /* ================================================================
+   ONLINE KOPIE (Cloudflare, zelfde adres als de app: api/...)
+   De telefoon is de hoofdopslag. Na elke wijziging gaat er een kopie
+   naar internet, onder de keldercode. Foto's gaan los, één keer per foto.
+   Zie worker/index.js en CLAUDE.md.
+   ================================================================ */
+const CLOUD_API='api/';
+const CODE_RE=/^[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}$/;
+let cloudTimer=null, cloudBezig=false, cloudTeller=0, _keldercode=null;
+const _fotoHashes=new Map();
+
+function nieuweKeldercode(){
+  const tekens='23456789ABCDEFGHJKLMNPQRSTUVWXYZ'; // geen 0/O en 1/I: niet te verwarren
+  const r=crypto.getRandomValues(new Uint8Array(12));
+  let s=''; r.forEach((b,i)=>{ s+=tekens[b%32]; if(i===3||i===7) s+='-'; });
+  return s;
+}
+async function keldercode(){
+  if(_keldercode) return _keldercode;
+  let c=await dbInstelling('keldercode');
+  if(!CODE_RE.test(c||'')){ c=nieuweKeldercode(); await dbInstelling('keldercode',c); }
+  return _keldercode=c;
+}
+async function neemKeldercodeOver(c){ _keldercode=c; await dbInstelling('keldercode',c); }
+function normaliseerCode(s){
+  const t=String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  return t.length===12?`${t.slice(0,4)}-${t.slice(4,8)}-${t.slice(8)}`:t;
+}
+
+function cloudGewijzigd(){
+  cloudTeller++;
+  dbInstelling('cloudDirty',true).catch(()=>{});
+  clearTimeout(cloudTimer);
+  cloudTimer=setTimeout(()=>cloudSync(),CFG.cloudWachtMs);
+}
+
+async function cloudFetch(pad,opt={}){
+  const r=await fetch(CLOUD_API+pad,{...opt,cache:'no-store'});
+  let j=null; try{ j=await r.json(); }catch(e){}
+  if(!r.ok||!j||j.ok===false) throw new Error((j&&j.fout)||`De server antwoordde met ${r.status}`);
+  return j;
+}
+
+async function fotoHash(s){
+  if(_fotoHashes.has(s)) return _fotoHashes.get(s);
+  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
+  const h=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  _fotoHashes.set(s,h); return h;
+}
+
+async function cloudStatus(){
+  const code=await keldercode();
+  const ok=await dbInstelling('cloudOk');
+  const fout=await dbInstelling('cloudFout');
+  const sinds=await dbInstelling('cloudSinds');
+  const dagenStil=dagenSinds(ok||sinds)||0;
+  return {
+    code, ok, fout,
+    gezond: !!ok&&dagenSinds(ok)<CFG.cloudAlarmDagen,
+    alarm: wijnen.length>0&&!!fout&&!!(ok||sinds)&&dagenStil>=CFG.cloudAlarmDagen,
+    dagenStil,
+  };
+}
+
+async function cloudSync(){
+  if(cloudBezig||!navigator.onLine) return;
+  cloudBezig=true;
+  try{
+    const code=await keldercode();
+    const vuil=await dbInstelling('cloudDirty');
+    const ok=await dbInstelling('cloudOk');
+    const hartslag=!ok||dagenSinds(ok)>=CFG.cloudHartslagDagen;
+    const bewustLeeg=!!(await dbInstelling('cloudBewustLeeg'));
+    const wensenNu=await dbWensen();
+    const heeftData=wijnen.length>0||wensenNu.length>0;
+    if((!heeftData&&!bewustLeeg)||(!vuil&&!hartslag)) return;
+    const teller=cloudTeller;
+    if(!(await dbInstelling('cloudSinds'))) await dbInstelling('cloudSinds',new Date().toISOString());
+    try{
+      const fotos=new Map();
+      const zonderFoto=async x=>{
+        if(typeof x.foto==='string'&&x.foto.startsWith('data:')){
+          const h=await fotoHash(x.foto); fotos.set(h,x.foto); return {...x,foto:'foto:'+h};
+        }
+        return x;
+      };
+      const data={ versie:3, datum:new Date().toISOString(), keldercode:code,
+        wijnen:await Promise.all(wijnen.map(zonderFoto)),
+        geschiedenis:await dbAlleGeschiedenis(),
+        wensen:await Promise.all(wensenNu.map(zonderFoto)),
+        fotos:[...fotos.keys()], bewustLeeg:bewustLeeg&&!heeftData };
+      const r=await cloudFetch(`k/${code}/kelder`,{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify(data)});
+      for(const h of (r.ontbrekend||[])){
+        if(fotos.has(h)) await cloudFetch(`k/${code}/foto/${h}`,{method:'PUT',headers:{'content-type':'text/plain'},body:fotos.get(h)});
+      }
+      await dbInstelling('cloudOk',new Date().toISOString());
+      await dbInstelling('cloudFout',null);
+      if(bewustLeeg) await dbInstelling('cloudBewustLeeg',false);
+      if(teller===cloudTeller) await dbInstelling('cloudDirty',false);
+    }catch(e){
+      await dbInstelling('cloudFout',{tijd:new Date().toISOString(),melding:String(e&&e.message||e)});
+    }
+  }finally{ cloudBezig=false; }
+  checkBackupBanner();
+  if(openSheets.includes('stats')&&statsTab==='backup') renderStatsBody();
+}
+
+async function vraagKeldercode(){
+  const invoer=prompt('Typ je keldercode, bijvoorbeeld ABCD-EFGH-JKLM.\nJe vindt hem op je oude telefoon onder Back-up, of op het kaartje bij de app.');
+  if(invoer===null) return;
+  const code=normaliseerCode(invoer);
+  if(!CODE_RE.test(code)){ toast('Die code klopt niet helemaal. Hij heeft twaalf letters en cijfers.',3500); return; }
+  await haalKelderTerug(code);
+}
+
+async function haalKelderTerug(code){
+  if(!navigator.onLine){ toast('Daarvoor is internet nodig.'); return; }
+  toast('Je kelder wordt opgehaald…',15000);
+  let data;
+  try{ data=await cloudFetch(`k/${code}/kelder`); }
+  catch(e){
+    toast(/Geen kelder/.test(e.message)?'Bij deze code staat geen kelder. Kijk de code nog eens na.':'Ophalen lukte niet: '+e.message,4000);
+    return;
+  }
+  if(!Array.isArray(data.wijnen)){ toast('Ophalen lukte niet: ongeldige gegevens.'); return; }
+  toast('',1);
+  if(!confirm(`Kelder terughalen?\nDit vervangt ${wijnen.length} wijn(en) op deze telefoon door ${data.wijnen.length} wijn(en) uit je online kopie.`)) return;
+  toast('Foto’s worden opgehaald…',60000);
+  let mis=0;
+  const metFoto=async x=>{
+    if(typeof x.foto==='string'&&x.foto.startsWith('foto:')){
+      try{
+        const r=await fetch(CLOUD_API+`k/${code}/foto/${x.foto.slice(5)}`,{cache:'no-store'});
+        if(!r.ok) throw new Error();
+        return {...x,foto:await r.text()};
+      }catch(e){ mis++; return {...x,foto:null}; }
+    }
+    return x;
+  };
+  const inGroepjes=async lijst=>{ const uit=[]; for(let i=0;i<lijst.length;i+=6) uit.push(...await Promise.all(lijst.slice(i,i+6).map(metFoto))); return uit; };
+  data.wijnen=await inGroepjes(data.wijnen);
+  if(Array.isArray(data.wensen)) data.wensen=await inGroepjes(data.wensen);
+  await zetBackupTerug(data);
+  await neemKeldercodeOver(code);
+  await dbInstelling('cloudOk',new Date().toISOString());
+  await dbInstelling('cloudFout',null);
+  await dbInstelling('cloudDirty',mis>0); // ontbrekende foto's: volgende keer opnieuw vergelijken
+  closeSheet('hulp');
+  toast(`${wijnen.length} wijnen teruggezet.${mis?` ${mis} foto’s konden niet worden opgehaald.`:''}`,3500);
+  checkBackupBanner();
+}
+
+/* ---------- Hulp bij de back-up (ook voor Barts AI-assistent) ---------- */
+async function hulpTekst(){
+  const cs=await cloudStatus();
+  const nood=(await dbInstelling('noodnotitie')||'').trim();
+  const adres=new URL('.',location.href).href;
+  const fout=cs.fout?`${cs.fout.melding} (${fmtDatum(cs.fout.tijd)})`:'geen';
+  const laatsteBestand=await dbInstelling('lastBackup');
+  return `Hallo, ik ben Bart. Ik houd mijn wijnkelder bij met de app Bart's Cellar op mijn iPhone. De app bewaart normaal vanzelf een kopie op internet, maar dat lukt ${cs.alarm?`al ${cs.dagenStil} dagen niet`:'misschien niet goed'}. Ik ben niet technisch. Help me alsjeblieft stap voor stap, in gewone woorden.
+
+OVER DE APP
+- Bart's Cellar is een webapp (PWA) op het beginscherm van mijn iPhone. Adres: ${adres}
+- Mijn wijnen staan op de telefoon zelf (in de browseropslag, IndexedDB). Die zijn niet weg.
+- De online kopie draait op een eigen, gratis Cloudflare-account: een Worker met de naam "bartscellar" en Workers KV-opslag (binding "KELDER"). De app praat met ${adres}api/
+- Controle: open ${adres}api/status in Safari. Zie je {"ok":true,...}, dan werkt de dienst en ligt het aan de telefoon of het internet.
+- Broncode en uitleg voor ontwikkelaars: https://github.com/StevenHollandia/wijnkelder (lees CLAUDE.md en worker/index.js). Opnieuw live zetten vanuit die map: npx wrangler deploy
+
+MIJN GEGEVENS
+- Keldercode: ${cs.code} (hiermee haal je de kelder terug op een andere telefoon)
+- Aantal wijnen: ${wijnen.length}
+- Laatste geslaagde online kopie: ${cs.ok?fmtDatum(cs.ok):'nog nooit'}
+- Laatste foutmelding: ${fout}
+- Laatste back-up-bestand: ${laatsteBestand?fmtDatum(laatsteBestand):'nog nooit'}
+- Telefoon: ${navigator.userAgent}
+
+INLOGGEGEVENS
+- Het Cloudflare-account staat op het kaartje bij de app en bij Steven (Bart's schoonzoon).${nood?`\n- Notitie voor noodgevallen: ${nood}`:''}
+
+WAT ER WAARSCHIJNLIJK MOET GEBEUREN
+1. Maak eerst in de app een back-up-bestand: Kelder, tik op het waardeblok, tab Back-up, Back-up maken. Bewaar het in iCloud Drive. Daarmee is de kelder altijd terug te zetten, ook zonder Cloudflare.
+2. Kijk of ${adres}api/status werkt (zie hierboven).
+3. Werkt het niet: log in op https://dash.cloudflare.com, open Workers & Pages, dan "bartscellar", en kijk bij Logs en bij het gebruik of er een fout of een limiet is bereikt.
+4. Is de gratis dienst van Cloudflare veranderd of verdwenen, dan blijft het back-up-bestand het vangnet. De app werkt ook zonder online kopie gewoon door.
+5. Lukt het niet: stuur deze tekst naar Steven.`;
+}
+async function openHulp(){ await renderHulp(); openSheet('hulp'); }
+async function renderHulp(){
+  const cs=await cloudStatus();
+  const nood=await dbInstelling('noodnotitie')||'';
+  document.getElementById('hulp-body').innerHTML=`
+    <p class="hulp-p">Je wijnen staan veilig op deze telefoon. ${cs.alarm
+      ?'Alleen de automatische kopie op internet lukt al een tijd niet. Dat is geen ramp, maar laat het wel even nakijken.'
+      :'De app bewaart vanzelf een kopie op internet. Lukt dat een tijd niet, dan zie je dat op de kelderpagina.'}</p>
+    <div class="hulp-stap">1. Maak een back-up-bestand</div>
+    <p class="hulp-p">Bewaar het in iCloud Drive of mail het naar Steven. Daarmee is je kelder altijd terug te zetten.</p>
+    <button class="btn-prim" onclick="maakBackup()">Back-up maken</button>
+    <div class="hulp-stap">2. Vraag hulp</div>
+    <p class="hulp-p">Geef de tekst hieronder aan je AI-assistent, of stuur hem naar Steven. Er staat alles in wat nodig is om het te herstellen.</p>
+    <div class="hulp-tekst" id="hulp-tekst">${esc(await hulpTekst())}</div>
+    <button class="btn-sec" onclick="deelHulp()">Uitleg delen</button>
+    <div class="hulp-stap">Voor noodgevallen</div>
+    <p class="hulp-p" style="font-size:15px;color:var(--rook)">Wat je hier schrijft, blijft alleen op deze telefoon en gaat mee in de uitleg hierboven. Bijvoorbeeld de inloggegevens van het Cloudflare-account.</p>
+    <textarea class="hulp-veld" id="hulp-nood" placeholder="Leeg laten mag" onchange="bewaarNood(this.value)">${esc(nood)}</textarea>
+    <div style="height:32px"></div>`;
+}
+async function bewaarNood(v){
+  await dbInstelling('noodnotitie',v);
+  document.getElementById('hulp-tekst').textContent=await hulpTekst();
+  toast('Bewaard op deze telefoon.');
+}
+async function deelHulp(){
+  const tekst=await hulpTekst();
+  if(navigator.share){ try{ await navigator.share({title:'Hulp bij Bart’s Cellar',text:tekst}); return; }catch(e){ if(e&&e.name==='AbortError') return; } }
+  try{ await navigator.clipboard.writeText(tekst); toast('Gekopieerd. Plak hem in een bericht.'); }
+  catch(e){ prompt('Kopieer de uitleg:',tekst); }
+}
+
+/* ================================================================
    INITIALISATIE
    ================================================================ */
 async function init(){
@@ -2655,6 +2956,15 @@ async function init(){
   await vulStartHistorie();
   await renderWensRegel();
   renderKelderTab();
+
+  // Vraag iOS de gegevens niet op te ruimen bij weinig opslagruimte
+  try{ if(navigator.storage&&navigator.storage.persist&&!(await navigator.storage.persisted())) await navigator.storage.persist(); }catch(e){}
+
+  // Online kopie: bij opstarten, bij terugkeren naar de app en bij weer internet
+  await keldercode();
+  setTimeout(()=>cloudSync(),3000);
+  document.addEventListener('visibilitychange',()=>{ cloudSync(); });
+  window.addEventListener('online',()=>cloudSync());
 
   // Service Worker registreren
   if('serviceWorker' in navigator){
