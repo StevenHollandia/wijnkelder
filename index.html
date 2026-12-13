@@ -4000,12 +4000,12 @@ async function renderProefnotities(){
   const dag=d=>{ const x=new Date(d); return x.getFullYear()+'-'+x.getMonth()+'-'+x.getDate(); };
   const pn=[]; wijnen.forEach(w=>(w.proefnotities||[]).forEach(n=>pn.push({...n,w})));
   const gebruikt=new Set(), ev=[], groepen=new Map();
-  // Openingen van dezelfde wijn in hetzelfde jaar worden één kaart ("3× geopend", één beoordeling)
+  // Openingen van dezelfde wijn op dezelfde dag worden één kaart ("3× geopend")
   const opening=(w,naam,datum,n,aantal)=>{
     if(!w){ ev.push({soort:'open',datum,naam,aantal}); return; }
-    const jaar=new Date(datum).getFullYear(), k=w.id+'|'+jaar;
+    const jaar=new Date(datum).getFullYear(), dk=dagKey(datum), k=w.id+'|'+dk;
     let g=groepen.get(k);
-    if(!g){ g={soort:'fles',w,naam,jaar,datum,aantal:0,noten:[]}; groepen.set(k,g); ev.push(g); }
+    if(!g){ g={soort:'fles',w,naam,jaar,dag:dk,datum,aantal:0,noten:[]}; groepen.set(k,g); ev.push(g); }
     g.aantal+=aantal; if(n) g.noten.push(n); if(new Date(datum)>new Date(g.datum)) g.datum=datum;
   };
   log.forEach(e=>{
@@ -4020,8 +4020,11 @@ async function renderProefnotities(){
     }
   });
   pn.filter(p=>!gebruikt.has(p.id)).forEach(n=>opening(n.w,n.w.naam,n.datum,n,1));
+  // Eén beoordeling per wijn per jaar: die staat op elke kaart van dat jaar (de notitie alleen op de dag zelf)
+  const jaarOordeel=(w,jaar)=>(w.proefnotities||[]).filter(n=>n.score&&new Date(n.datum).getFullYear()===jaar).sort((a,b)=>new Date(b.datum)-new Date(a.datum))[0]||null;
   ev.forEach(g=>{ if(g.soort!=='fles') return;
-    g.oordeel=g.noten.filter(n=>n.score).sort((a,b)=>new Date(b.datum)-new Date(a.datum))[0]||null;
+    g.oordeel=jaarOordeel(g.w,g.jaar);
+    g.eigen=!!(g.oordeel&&g.noten.some(n=>n.id===g.oordeel.id));
     g.personen=[...new Set(g.noten.flatMap(n=>n.personen||[]))];
     g.door=[...new Set(g.noten.map(n=>n.door).filter(Boolean))];
     g.verzamel=g.noten.some(n=>n.verzamel);
@@ -4032,8 +4035,8 @@ async function renderProefnotities(){
     return;
   }
   const isFles=e=>e.soort==='fles'||e.soort==='open';
-  const tel={alles:ev.length,proef:ev.filter(e=>e.oordeel).length,open:ev.filter(isFles).length,in:ev.filter(e=>e.soort==='in').length};
-  const lijst=ev.filter(e=>(tlFilter==='alles'||(tlFilter==='open'?isFles(e):tlFilter==='proef'?!!e.oordeel:e.soort===tlFilter))&&(!tlPersoon||(e.personen||[]).includes(tlPersoon)));
+  const tel={alles:ev.length,proef:ev.filter(e=>e.eigen).length,open:ev.filter(isFles).length,in:ev.filter(e=>e.soort==='in').length};
+  const lijst=ev.filter(e=>(tlFilter==='alles'||(tlFilter==='open'?isFles(e):tlFilter==='proef'?!!e.eigen:e.soort===tlFilter))&&(!tlPersoon||(e.personen||[]).includes(tlPersoon)));
   const mensen=alleMensen();
   const knop=(k,l)=>`<button class="${tlFilter===k?'on':''}" onclick="zetTlFilter('${k}')">${l} · ${tel[k]}</button>`;
   let html=`<div class="tl-filter">${knop('alles','Alles')}${knop('proef','Beoordeeld')}${knop('open','Geopend')}${knop('in','Toegevoegd')}</div>`
@@ -4051,15 +4054,17 @@ async function renderProefnotities(){
     if(e.soort==='in'){ soort='Toegevoegd'; extra=`<div class="tl-meta">${e.aantal} ${e.aantal===1?'fles':'flessen'} erbij${w&&locLabel(w)?' · '+esc(locLabel(w)):''}</div>`; }
     else if(e.soort==='open'){ soort='Geopend'; extra=`<div class="tl-meta">${e.aantal>1?e.aantal+' flessen':'Eén fles'} uit de kelder</div>`; }
     else {
-      const o=e.oordeel; ic=o?'proef':'open';
-      soort=e.verzamel?'Verzamelfles geopend':o?'Geopend en beoordeeld':'Geopend';
-      const keer=e.aantal>1?`${e.aantal}× geopend in ${e.jaar}`:`Geopend in ${e.jaar}`;
-      const stap=isMeekijk?`<span class="tl-keer">${keer}</span>`:`<span class="tl-stap" onclick="event.stopPropagation()"><button onclick="tlMinder('${w.id}',${e.jaar})" ${e.aantal<=1?'disabled':''} aria-label="Eén opening minder">−</button><span>${keer}</span><button onclick="tlMeer('${w.id}',${e.jaar})" ${(w.aantal||0)<1?'disabled':''} aria-label="Nog een fles geopend">+</button></span>`;
-      const meta=[o?brilHTML(o.score)+`<span>${WOORDEN[Math.max(0,Math.round(o.score)-1)]}</span>`:'',o?.gelegenheid?`<span>${o.score?'· ':''}${esc(o.gelegenheid)}</span>`:'',e.door.length?`<span>· geopend door ${esc(metZin(e.door))}</span>`:''].join('');
+      const o=e.oordeel; ic=e.eigen?'proef':'open';
+      soort=e.verzamel?'Verzamelfles geopend':e.eigen?'Geopend en beoordeeld':'Geopend';
+      const keer=e.aantal>1?`${e.aantal}× geopend`:'1× geopend';
+      const stap=isMeekijk?`<span class="tl-keer">${keer}</span>`:`<span class="tl-stap" onclick="event.stopPropagation()"><button onclick="tlMinder('${w.id}','${e.dag}')" ${e.aantal<=1?'disabled':''} aria-label="Eén opening minder">−</button><span>${keer}</span><button onclick="tlMeer('${w.id}','${e.dag}')" ${(w.aantal||0)<1?'disabled':''} aria-label="Nog een fles geopend">+</button></span>`;
+      const meta=[o?brilHTML(o.score)+`<span>${WOORDEN[Math.max(0,Math.round(o.score)-1)]}${e.eigen?'':' · beoordeling '+e.jaar}</span>`:'',e.eigen&&o?.gelegenheid?`<span>· ${esc(o.gelegenheid)}</span>`:'',e.door.length?`<span>· geopend door ${esc(metZin(e.door))}</span>`:''].join('');
       const doel=o||e.noten.slice().sort((a,b)=>new Date(b.datum)-new Date(a.datum))[0];
-      extra=`<div class="tl-meta">${stap}</div>${meta?`<div class="tl-meta">${meta}</div>`:''}${o?.notitie?`<div class="tl-noot">${esc(o.notitie)}</div>`:''}${e.personen.length?`<div class="tl-met">${e.personen.map(p=>`<i>${esc(p.charAt(0))}</i>`).join('')}Met ${esc(metZin(e.personen))}</div>`:''}${o?`<button class="tl-wijzig" onclick="openBeoordeel(event,'${w.id}','${doel.id}')">Wijzig beoordeling</button>`:`<button class="tl-beoordeel" onclick="openBeoordeel(event,'${w.id}',${doel?`'${doel.id}'`:'null'},'${e.datum}')">Beoordelen</button>`}`;
+      extra=`<div class="tl-meta">${stap}</div>${meta?`<div class="tl-meta">${meta}</div>`:''}${e.eigen&&o?.notitie?`<div class="tl-noot">${esc(o.notitie)}</div>`:''}${e.personen.length?`<div class="tl-met">${e.personen.map(p=>`<i>${esc(p.charAt(0))}</i>`).join('')}Met ${esc(metZin(e.personen))}</div>`:''}${o?`<button class="tl-wijzig" onclick="openBeoordeel(event,'${w.id}','${doel.id}')">Wijzig beoordeling</button>`:`<button class="tl-beoordeel" onclick="openBeoordeel(event,'${w.id}',${doel?`'${doel.id}'`:'null'},'${e.datum}')">Beoordelen</button>`}`;
     }
-    groep+=`<div class="tl-item" ${w?`onclick="openWijnDetail('${w.id}','tijdlijn')"`:''}>
+    const doelId=e.soort==='fles'?(e.oordeel||e.noten.slice().sort((a,b)=>new Date(b.datum)-new Date(a.datum))[0])?.id:null;
+    const klik=!w?'':e.soort==='fles'?`onclick="openBeoordeel(event,'${w.id}',${doelId?`'${doelId}'`:'null'},'${e.datum}')"`:`onclick="openWijnDetail('${w.id}','tijdlijn')"`;
+    groep+=`<div class="tl-item" ${klik}>
       <span class="tl-ic ${ic}" aria-hidden="true">${TL_IC[ic]}</span>
       <div class="tl-kaart"><div class="tl-top"><span class="tl-soort">${soort}</span><span>${datum}</span></div>
       <div class="tl-naam">${esc(w?.naam||e.naam)}${jr}</div>${extra}</div></div>`;
@@ -4068,19 +4073,19 @@ async function renderProefnotities(){
   el.innerHTML=html;
 }
 // Vanuit de tijdlijn: nog een fles van deze wijn geopend in dat jaar
-async function tlMeer(wijnId,jaar){
+async function tlMeer(wijnId,dk){
   const w=wijnen.find(x=>x.id===wijnId); if(!w) return;
   if(!(w.aantal>0)){ toast('Er ligt geen fles meer van deze wijn in de kelder.'); return; }
   const nu=new Date();
-  const datum=jaar===nu.getFullYear()?nu.toISOString():new Date(jaar,11,31,12).toISOString();
+  const datum=dk===dagKey(nu)?nu.toISOString():new Date(dk+'T12:00:00').toISOString();
   await pasOpeningToe(w,{id:uid(),datum,score:0,notitie:'',gelegenheid:''});
   wijnen=await dbAlleWijnen(); renderProefnotities(); renderKelderTab();
   toast(`Nog een fles geopend. Er ${w.aantal===1?'ligt':'liggen'} er nog ${w.aantal}.`);
 }
 // Vanuit de tijdlijn: een opening te veel geteld → fles terug in de kelder
-async function tlMinder(wijnId,jaar){
+async function tlMinder(wijnId,dk){
   const w=wijnen.find(x=>x.id===wijnId); if(!w) return;
-  const inJaar=d=>new Date(d).getFullYear()===jaar;
+  const inJaar=d=>dagKey(d)===dk;
   const log=(await dbAlleGeschiedenis()).filter(g=>g.wijnId===wijnId&&g.type==='uit'&&inJaar(g.datum)).sort((a,b)=>new Date(b.datum)-new Date(a.datum));
   const kaal=(w.proefnotities||[]).filter(n=>inJaar(n.datum)&&!n.score&&!n.notitie).sort((a,b)=>new Date(b.datum)-new Date(a.datum))[0];
   const dagVan=d=>dagKey(d);
