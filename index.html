@@ -1007,6 +1007,20 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
 .titel-rij{flex-direction:row!important;align-items:center;justify-content:space-between;gap:12px}
 .titel-rij .ic-knop.plus{flex:none;width:46px;height:46px;border-radius:23px;margin:0}
 .titel-rij .ic-knop.plus svg{width:22px;height:22px}
+
+.bk-blok{background:var(--kaart);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:var(--zacht)}
+.bk-blok.warn{box-shadow:inset 0 0 0 1.5px var(--goud),var(--zacht)}
+.bk-kop{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.bk-ic{flex:none;width:42px;height:42px;border-radius:14px;background:var(--vat);color:var(--goud);display:flex;align-items:center;justify-content:center}
+.bk-ic svg{width:24px;height:24px}
+.bk-kop b{display:block;font-weight:500;font-size:17px}
+.bk-kop small{display:block;font-size:13px;color:var(--rook);margin-top:1px}
+.bk-tekst{font-size:15px;line-height:1.45;color:var(--rook);margin:0 2px 12px}
+.bk-code{background:var(--zwart);border-radius:14px;padding:12px;margin-bottom:12px}
+.bk-code small{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.14em!important;color:var(--rook)}
+.bk-code b{display:block;font-family:var(--f-disp);font-weight:400;font-size:24px;color:var(--goud);margin:4px 0;user-select:all;-webkit-user-select:all}
+.bk-code span{display:block;font-size:13px;color:var(--rook)}
+.bk-blok .btn-sec{margin-bottom:0}
 </style>
 <style id="toegang-stijl-2"></style>
 </head>
@@ -2079,7 +2093,7 @@ function renderKelderLijst(){
     container.innerHTML=`<div class="empty">
       ${ICON_KELDER}
       <h2>${isFiltered?'Niets gevonden':'De kelder is nog leeg'}</h2>
-      <p>${isFiltered?'Probeer een ander woord of filter.':'Voeg je eerste fles toe via Toevoegen, onderin.'}</p>
+      <p>${isFiltered?'Probeer een ander woord of filter.':'Voeg je eerste fles toe met de plusknop.'}</p>
       ${isFiltered||isMeekijk?'':'<p style="margin-top:12px">Nieuwe telefoon? Haal je kelder terug met je keldercode.</p><button class="bc-link" onclick="vraagKeldercode()">Kelder terughalen</button><p style="margin-top:12px">Kreeg je een uitnodiging van Bart?</p><button class="bc-link" onclick="vraagMeekijkcode()">Ik heb een uitnodiging</button>'}
     </div>`;
     return;
@@ -3075,35 +3089,28 @@ function tekenDonut(data,totaal){
 }
 
 async function renderBackupSectie(laatste,dagSinds,warn,cs){
-  const datumTxt=laatste?`Laatste back-up: ${fmtDatum(laatste)}`:'Je hebt nog geen back-up gemaakt.';
-  let cloudTitel,cloudTxt;
-  if(cs.ok){ cloudTitel='Automatisch bewaard'; cloudTxt=`Online kopie bijgewerkt op ${fmtDatum(cs.ok)} om ${new Date(cs.ok).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}.`; }
-  else { cloudTitel='Automatisch bewaren'; cloudTxt='De eerste online kopie volgt zodra er wijnen in de kelder staan en er internet is.'; }
-  if(cs.alarm){ cloudTitel='De automatische kopie hapert'; cloudTxt=`De kopie op internet lukt sinds ${cs.dagenStil} dagen niet. Je wijnen staan veilig op deze telefoon.`; }
+  const datumTxt=laatste?`Laatst gemaakt op ${fmtDatum(laatste)}${dagSinds!==null&&warn?`, ${dagSinds} dagen geleden`:''}.`:'Je hebt er nog geen gemaakt.';
+  let cloudStatusTxt, cloudWarn=false;
+  if(cs.alarm){ cloudWarn=true; cloudStatusTxt=`Lukt sinds ${cs.dagenStil} dagen niet. Je wijnen staan veilig op deze telefoon.`; }
+  else if(cs.ok) cloudStatusTxt=`Bijgewerkt op ${fmtDatum(cs.ok)} om ${new Date(cs.ok).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}.`;
+  else cloudStatusTxt='De eerste kopie volgt zodra er wijnen in de kelder staan en er internet is.';
   return `
-    <div class="bc-row${cs.alarm?' warn':''}">
-      <div class="bc-inf">
-        <strong>${cloudTitel}</strong>
-        <span>${cloudTxt}</span>
-      </div>
+    <p class="inst-uitleg">Je kelder staat op deze telefoon. Er zijn twee vangnetten, voor als je telefoon kwijt of kapot is.</p>
+    <div class="bk-blok${cloudWarn?' warn':''}">
+      <div class="bk-kop"><span class="bk-ic">${'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5H17.5A4 4 0 0 0 18 10.5A6 6 0 0 0 6.5 9A4.75 4.75 0 0 0 7 18.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.5 13.8l1.8 1.8 3.4-3.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'}</span>
+        <span><b>1. Online kopie</b><small>Automatisch · je hoeft niets te doen</small></span></div>
+      <p class="bk-tekst">De app bewaart elke wijziging vanzelf op internet (bij Cloudflare). ${esc(cloudStatusTxt)}</p>
+      <div class="bk-code"><small>Je keldercode</small><b>${esc(toonCode(cs.code))}</b><span>Hiermee haal je de kelder terug op een nieuwe telefoon. Bewaar hem goed.</span></div>
+      <button class="btn-sec" onclick="vraagKeldercode()">Kelder terughalen met code</button>
     </div>
-    <div class="bc-row">
-      <div class="bc-inf">
-        <strong>Je keldercode</strong>
-        <span class="bc-code">${esc(toonCode(cs.code))}</span>
-        <span>Hiermee haal je de kelder terug op een nieuwe telefoon. Bewaar hem goed.</span>
-      </div>
+    <div class="bk-blok${warn?' warn':''}">
+      <div class="bk-kop"><span class="bk-ic">${'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5H14L19 7.5V21.5H6Z M14 2.5V7.5H19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12.5 11v6M10 14.5l2.5 2.5 2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'}</span>
+        <span><b>2. Back-up-bestand</b><small>Zelf bewaren · in iCloud Drive</small></span></div>
+      <p class="bk-tekst">Een bestand met al je wijnen, foto’s en notities, dat je zelf in iCloud Drive zet. Werkt altijd, ook als de online kopie ooit stopt. ${esc(datumTxt)}</p>
+      <button class="btn-prim" onclick="maakBackup()">Back-up-bestand maken</button>
+      <div style="height:10px"></div>
+      <button class="btn-sec" onclick="document.getElementById('backup-import').click()">Back-up-bestand terugzetten</button>
     </div>
-    <div class="bc-row${warn?' warn':''}">
-      <div class="bc-inf">
-        <strong>${warn?'Tijd voor een back-up':'Je back-up is bij'}</strong>
-        <span>${datumTxt}${dagSinds!==null&&warn?` — ${dagSinds} dagen geleden`:''}</span>
-      </div>
-    </div>
-    <button class="btn-prim" onclick="maakBackup()">Back-up maken</button>
-    <div class="finfo" style="padding:8px 0 16px">Een bestand met al je wijnen, foto’s en notities. Bewaar het in iCloud Drive.</div>
-    <button class="btn-sec" onclick="vraagKeldercode()">Kelder terughalen met code</button>
-    <button class="btn-sec" onclick="document.getElementById('backup-import').click()">Back-up-bestand terugzetten</button>
     <button class="bc-link" onclick="openHulp()">Hulp bij de back-up</button>
     <button class="bc-link" onclick="document.getElementById('csv-import').click()">Lijst importeren (CSV)</button>
     <div style="height:24px"></div>
