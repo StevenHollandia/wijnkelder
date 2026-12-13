@@ -27,7 +27,7 @@
  *   GET  /api/m/<meekijkcode>/kelder  en  /foto/<hash>   alleen lezen
  *   PUT  /api/m/<meekijkcode>/geopend/<id>   fles geopend (zelfde id = zelfde bericht)
  *   GET  /api/m/<code>/info           recht en naam van deze toegang
- *   PUT  /api/m/<code>/wijziging/<id> wijziging door iemand met volledige toegang (naar de inbox)
+ *   PUT  /api/m/<code>/wijziging/<id> wijziging (volledige toegang) of beoordeling (iedereen) naar de inbox
  *   PUT  /api/m/<code>/foto/<hash>    foto bij zo'n wijziging (alleen volledige toegang)
  *   GET  /api/k/<code>/toegang        wie heeft toegang (alleen de eigenaar)
  *   PUT|DELETE /api/k/<code>/toegang/<tcode>   toegang geven/wijzigen of intrekken
@@ -45,7 +45,7 @@ const BERICHT_ID = /^[a-z0-9]{8,40}$/;
 const DAG_TTL = 92 * 24 * 3600;
 const TCODE = /^\d\d(?:-\d\d){5}$/;
 const RECHT = ['kijken', 'volledig'];
-const SOORT = ['geopend', 'nieuw', 'wijzig', 'aantal', 'verwijder'];
+const SOORT = ['geopend', 'nieuw', 'wijzig', 'aantal', 'verwijder', 'beoordeel'];
 
 export default {
   async fetch(request, env) {
@@ -204,11 +204,12 @@ async function meekijker(request, env, delen) {
     return json({ ok: true });
   }
   if (delen[3] === 'wijziging' && delen.length === 5 && BERICHT_ID.test(delen[4]) && m === 'PUT') {
-    if (!volledig) return json({ ok: false, fout: 'Alleen met volledige toegang' }, 403);
     const body = await leesBody(request, MAX_BERICHT);
     if (body === null) return json({ ok: false, fout: 'Bericht te groot' }, 413);
     let e; try { e = JSON.parse(body); } catch { return json({ ok: false, fout: 'Ongeldig bericht' }, 400); }
     if (!e || e.id !== delen[4] || !SOORT.includes(e.soort) || e.soort === 'geopend') return json({ ok: false, fout: 'Ongeldig bericht' }, 400);
+    // Beoordelen mag iedereen met toegang (net als een fles openen); de rest alleen met volledige toegang
+    if (!volledig && e.soort !== 'beoordeel') return json({ ok: false, fout: 'Alleen met volledige toegang' }, 403);
     const bericht = { ...e, door: toegang.naam || String(e.door || '').slice(0, 40), ontvangen: new Date().toISOString() };
     await env.KELDER.put(`k:${code}:inbox:${bericht.id}`, JSON.stringify(bericht));
     return json({ ok: true });

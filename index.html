@@ -760,6 +760,9 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
 .tl-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:14px;color:var(--rook)}
 .tl-noot{margin-top:6px;font-size:15px;line-height:1.4;color:var(--perk)}
 .tl-leeg{padding:40px 10px;text-align:center;color:var(--rook)}
+.tl-beoordeel{margin-top:10px;height:36px;padding:0 14px;border-radius:18px;background:var(--goud);color:#FBF8F2;font-size:14px}
+.tl-wijzig{margin-top:6px;min-height:32px;font-size:13px;color:var(--goud)}
+.open-later{text-align:center;font-size:14px;color:var(--rook);margin:14px 0 4px}
 
 /* met wie */
 .mw{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}
@@ -950,7 +953,25 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
 #kluis .k-rechten{list-style:none;text-align:left;margin:0 auto 20px;max-width:320px;font-size:15px;color:var(--rook)}
 #kluis .k-rechten li{padding:4px 0 4px 18px;position:relative}
 #kluis .k-rechten li::before{content:'';position:absolute;left:2px;top:12px;width:6px;height:6px;border-radius:3px;background:var(--goud)}
+
+.inst-uitleg{font-size:15px;line-height:1.45;color:var(--rook);margin:0 4px 14px}
+.inst-uitleg b{color:var(--perk);font-weight:500}
+.inst-sub{font-size:13px;text-transform:uppercase;letter-spacing:.12em!important;color:var(--rook);margin:22px 4px 10px}
+.inst-leeg{padding:4px 4px 12px}
+.p-knop{width:100%;text-align:left}
+.p-pijl{margin-left:auto;color:var(--goud);font-size:22px;transition:transform .2s}
+.persoon.open .p-pijl{transform:rotate(90deg)}
+.p-meer{margin-top:12px;padding-top:12px;border-top:1px solid var(--lijn2)}
+.p-sub{font-size:13px;color:var(--rook);margin:4px 2px 6px}
+.p-tekst{font-size:15px;color:var(--rook);margin:10px 2px}
+.persoon.klaar{box-shadow:inset 0 0 0 1.5px var(--goud),var(--zacht)}
+.deel-rij{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;margin:4px 0 6px}
+.deel-rij button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:62px;border-radius:16px;background:var(--vat);font-size:14px;color:var(--perk)}
+.deel-rij button svg{width:22px;height:22px;color:var(--goud)}
+.deel-rij .deel-wa{background:#25D366;color:#fff}
+.deel-rij .deel-wa svg{color:#fff}
 </style>
+<style id="toegang-stijl-2"></style>
 </head>
 <body>
 
@@ -1290,26 +1311,11 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
   <div class="shdl"></div>
   <div class="shhdr">
     <button class="shbtn" onclick="closeSheet('tasting')">Annuleer</button>
-    <span class="shtitle">Fles openen</span>
+    <span class="shtitle" id="tasting-titel">Fles openen</span>
     <button class="shbtn r" onclick="saveTasting()" id="tasting-save-btn">Bewaar</button>
   </div>
   <div class="shbody">
     <div class="open-kop" id="open-kop"></div>
-    <div class="beoord" role="group" aria-labelledby="beoord-lbl">
-      <span class="lbl" id="beoord-lbl">Beoordeling</span>
-      <div class="star-row" id="star-row">
-        <button class="star-inp" data-s="1" onclick="setStar(1)" aria-label="1 van 5 — Matig"><span></span></button>
-        <button class="star-inp" data-s="2" onclick="setStar(2)" aria-label="2 van 5 — Aardig"><span></span></button>
-        <button class="star-inp" data-s="3" onclick="setStar(3)" aria-label="3 van 5 — Goed"><span></span></button>
-        <button class="star-inp" data-s="4" onclick="setStar(4)" aria-label="4 van 5 — Uitstekend"><span></span></button>
-        <button class="star-inp" data-s="5" onclick="setStar(5)" aria-label="5 van 5 — Onvergetelijk"><span></span></button>
-      </div>
-      <span class="woord" id="beoord-woord" aria-live="polite"></span>
-    </div>
-    <div class="veld">
-      <label for="tasting-note">Proefnotitie</label>
-      <textarea id="tasting-note" placeholder="Kleur, geur, smaak — en met wie je hem dronk."></textarea>
-    </div>
     <div class="velden2">
       <div class="veld">
         <label for="tasting-datum">Geopend op</label>
@@ -1324,8 +1330,26 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
       <label>Met wie</label>
       <div class="mw" id="metwie"></div>
     </div>
-    <div style="height:22px"></div>
-    <button class="btn-prim" onclick="saveTasting()">Bewaar proefnotitie</button>
+    <div style="height:18px"></div>
+    <button class="btn-prim" id="open-snel" onclick="saveTasting()">Fles openen</button>
+    <p class="open-later" id="open-later">Beoordelen kan nu, of later vanuit de tijdlijn.</p>
+    <div class="beoord" role="group" aria-labelledby="beoord-lbl">
+      <span class="lbl" id="beoord-lbl">Beoordeling</span>
+      <div class="star-row" id="star-row">
+        <button class="star-inp" data-s="1" onclick="setStar(1)" aria-label="1 van 5 — Matig"><span></span></button>
+        <button class="star-inp" data-s="2" onclick="setStar(2)" aria-label="2 van 5 — Aardig"><span></span></button>
+        <button class="star-inp" data-s="3" onclick="setStar(3)" aria-label="3 van 5 — Goed"><span></span></button>
+        <button class="star-inp" data-s="4" onclick="setStar(4)" aria-label="4 van 5 — Uitstekend"><span></span></button>
+        <button class="star-inp" data-s="5" onclick="setStar(5)" aria-label="5 van 5 — Onvergetelijk"><span></span></button>
+      </div>
+      <span class="woord" id="beoord-woord" aria-live="polite"></span>
+    </div>
+    <div class="veld">
+      <label for="tasting-note">Proefnotitie</label>
+      <textarea id="tasting-note" placeholder="Kleur, geur, smaak, en hoe de avond was."></textarea>
+    </div>
+    <div style="height:14px"></div>
+    <button class="btn-sec" id="open-met" onclick="saveTasting()">Openen met beoordeling</button>
     <div class="mb32"></div>
   </div>
 </div>
@@ -2579,7 +2603,8 @@ function openFlesSheet(evt,id,bevestigd){
     document.getElementById('vz-vraag').classList.add('open');
     return;
   }
-  tastingWijnId=id; tastingScore=0;
+  tastingWijnId=id; tastingScore=0; tastingModus='open'; beoordeel=null;
+  zetTastingModus();
   tastingMensen=[]; renderMetWie();
   setStar(0);
   const rest=Math.max(0,(w.aantal||0)-1);
@@ -2605,7 +2630,49 @@ function setStar(n){
   document.getElementById('beoord-woord').textContent=n?WOORDEN[n-1]:'';
 }
 
+let tastingModus='open', beoordeel=null;
+function zetTastingModus(){
+  const b=tastingModus==='beoordeel';
+  document.getElementById('tasting-titel').textContent=b?'Beoordelen':'Fles openen';
+  toon('open-snel',!b); toon('open-later',!b);
+  const m=document.getElementById('open-met');
+  m.className=b?'btn-prim':'btn-sec'; m.textContent=b?'Bewaar beoordeling':'Openen met beoordeling';
+  document.querySelector('label[for=tasting-datum]').textContent=b?'Geopend op':'Geopend op';
+}
+// Later beoordelen (vanuit de tijdlijn): een bestaande proefnotitie aanvullen, of bij een opening zonder notitie een nieuwe maken
+function openBeoordeel(evt,wijnId,notitieId,datum){
+  if(evt) evt.stopPropagation();
+  const w=wijnen.find(x=>x.id===wijnId); if(!w) return;
+  const n=notitieId?(w.proefnotities||[]).find(x=>x.id===notitieId):null;
+  tastingWijnId=wijnId; tastingModus='beoordeel';
+  beoordeel={notitieId:n?.id||notitieId||('b'+uid()),datum:n?.datum||datum||new Date().toISOString()};
+  zetTastingModus();
+  setStar(n?.score||0);
+  const sub=[w.wijnhuis,locLabel(w)].filter(Boolean).join(' · ');
+  document.getElementById('open-kop').innerHTML=`<h2>${esc(w.naam)}${w.jaargang?` <span class="jr">${w.jaargang}</span>`:''}</h2>${sub?`<span class="rook">${esc(sub)}</span>`:''}`;
+  document.getElementById('tasting-note').value=n?.notitie||'';
+  document.getElementById('tasting-gel').value=n?.gelegenheid||'';
+  document.getElementById('tasting-datum').value=dagKey(beoordeel.datum);
+  tastingMensen=[...(n?.personen||[])]; renderMetWie();
+  openSheet('tasting');
+}
+async function bewaarBeoordeling(){
+  const w=wijnen.find(x=>x.id===tastingWijnId); if(!w||!beoordeel) return;
+  const dag=document.getElementById('tasting-datum').value;
+  const e={soort:'beoordeel',wijnId:w.id,notitieId:beoordeel.notitieId,
+    datum:dag?new Date(dag+'T12:00:00').toISOString():beoordeel.datum,
+    score:tastingScore,notitie:document.getElementById('tasting-note').value.trim(),
+    gelegenheid:document.getElementById('tasting-gel').value.trim(),personen:[...tastingMensen]};
+  if(isMeekijk) await gastGebeurtenis(e);
+  await pasGebeurtenisToe({...e,tijd:new Date().toISOString(),door:isMeekijk?((await dbInstelling('meekijkNaam'))||''):''});
+  wijnen=await dbAlleWijnen();
+  closeSheet('tasting'); tastingModus='open'; beoordeel=null; tastingMensen=[];
+  if(huidigTab==='pn'){ renderProefnotities(); if(pnModus==='kal') renderKalender(); }
+  renderKelderTab();
+  toast('Beoordeling bewaard.');
+}
 async function saveTasting(){
+  if(tastingModus==='beoordeel') return bewaarBeoordeling();
   const w=wijnen.find(x=>x.id===tastingWijnId); if(!w) return;
   const dag=document.getElementById('tasting-datum').value;
   const datum=dag?new Date(dag+'T12:00:00').toISOString():new Date().toISOString();
@@ -3530,7 +3597,9 @@ async function verwerkInbox(code){
   const gedaan=new Set((await dbInstelling('verwerkteIds'))||[]);
   const ids=[], namen=[], nieuw=[];
   const fotoVan=async ref=>{ try{ const x=await fetch(CLOUD_API+`k/${code}/foto/${ref.slice(5)}`,{cache:'no-store'}); return x.ok?await x.text():null; }catch(e){ return null; } };
-  for(const e of (r.berichten||[])){
+  // beoordelingen na de openingen, zodat een fles altijd eerst uit de voorraad gaat
+  const berichten=(r.berichten||[]).slice().sort((a,b)=>(a.soort==='beoordeel')-(b.soort==='beoordeel'));
+  for(const e of berichten){
     ids.push(e.id); // ook als de wijn intussen weg is: bericht opruimen
     if(gedaan.has(e.id)) continue;
     nieuw.push(e.id);
@@ -3849,11 +3918,11 @@ async function renderProefnotities(){
       ev.push({soort:'in',datum:d,w,naam:e.naam,aantal:e.aantal});
     } else {
       const n=pn.find(p=>p.w.id===e.wijnId&&!gebruikt.has(p.id)&&dag(p.datum)===dag(e.datum));
-      if(n){ gebruikt.add(n.id); ev.push({soort:'proef',datum:n.datum,w,naam:e.naam,n}); }
+      if(n){ gebruikt.add(n.id); ev.push({soort:(n.score||n.notitie)?'proef':'open',datum:n.datum,w,naam:e.naam,n,aantal:1}); }
       else ev.push({soort:'open',datum:e.datum,w,naam:e.naam,aantal:e.aantal});
     }
   });
-  pn.filter(p=>!gebruikt.has(p.id)).forEach(n=>ev.push({soort:'proef',datum:n.datum,w:n.w,naam:n.w.naam,n}));
+  pn.filter(p=>!gebruikt.has(p.id)).forEach(n=>ev.push({soort:(n.score||n.notitie)?'proef':'open',datum:n.datum,w:n.w,naam:n.w.naam,n,aantal:1}));
   ev.sort((a,b)=>new Date(b.datum)-new Date(a.datum));
   if(!ev.length){
     el.innerHTML=`<div class="empty">${ICON_BOEK}<h2>Hier is nog niets gebeurd</h2><p>Voeg een fles toe of open er een. Alles verschijnt hier, per maand.</p></div>`;
@@ -3876,11 +3945,16 @@ async function renderProefnotities(){
     const datum=new Date(e.datum).toLocaleDateString('nl-NL',{day:'numeric',month:'short'});
     let soort, extra='';
     if(e.soort==='in'){ soort='Toegevoegd'; extra=`<div class="tl-meta">${e.aantal} ${e.aantal===1?'fles':'flessen'} erbij${w&&locLabel(w)?' · '+esc(locLabel(w)):''}</div>`; }
-    else if(e.soort==='open'){ soort='Geopend'; extra=`<div class="tl-meta">${e.aantal>1?e.aantal+' flessen':'Eén fles'} uit de kelder</div>`; }
+    else if(e.soort==='open'){
+      const n=e.n;
+      soort=n?.verzamel?'Verzamelfles geopend':'Geopend';
+      const meta=[n?.gelegenheid?esc(n.gelegenheid):'',n?.door?'geopend door '+esc(n.door):''].filter(Boolean).join(' · ');
+      extra=`<div class="tl-meta">${meta||(e.aantal>1?e.aantal+' flessen uit de kelder':'Eén fles uit de kelder')}</div>${(n?.personen||[]).length?`<div class="tl-met">${n.personen.map(p=>`<i>${esc(p.charAt(0))}</i>`).join('')}Met ${esc(metZin(n.personen))}</div>`:''}${w?`<button class="tl-beoordeel" onclick="openBeoordeel(event,'${w.id}',${n?`'${n.id}'`:'null'},'${e.datum}')">Beoordelen</button>`:''}`;
+    }
     else {
-      const n=e.n; soort=n.verzamel?'Verzamelfles geopend':n.score?'Geopend en beoordeeld':'Geopend en geproefd';
+      const n=e.n; soort=n.verzamel?'Verzamelfles geopend':n.score?'Geopend en beoordeeld':n.notitie?'Geopend en geproefd':'Geopend';
       const meta=[n.score?brilHTML(n.score)+`<span>${WOORDEN[n.score-1]}</span>`:'',n.gelegenheid?`<span>${n.score?'· ':''}${esc(n.gelegenheid)}</span>`:'',n.door?`<span>· geopend door ${esc(n.door)}</span>`:''].join('');
-      extra=`${meta?`<div class="tl-meta">${meta}</div>`:''}${n.notitie?`<div class="tl-noot">${esc(n.notitie)}</div>`:''}${(n.personen||[]).length?`<div class="tl-met">${n.personen.map(p=>`<i>${esc(p.charAt(0))}</i>`).join('')}Met ${esc(metZin(n.personen))}</div>`:''}`;
+      extra=`${meta?`<div class="tl-meta">${meta}</div>`:''}${n.notitie?`<div class="tl-noot">${esc(n.notitie)}</div>`:''}${(n.personen||[]).length?`<div class="tl-met">${n.personen.map(p=>`<i>${esc(p.charAt(0))}</i>`).join('')}Met ${esc(metZin(n.personen))}</div>`:''}${w?(n.score?`<button class="tl-wijzig" onclick="openBeoordeel(event,'${w.id}','${n.id}')">Wijzig beoordeling</button>`:`<button class="tl-beoordeel" onclick="openBeoordeel(event,'${w.id}','${n.id}')">Beoordelen</button>`):''}`;
     }
     groep+=`<div class="tl-item" ${w?`onclick="openWijnDetail('${w.id}')"`:''}>
       <span class="tl-ic ${e.soort}" aria-hidden="true">${TL_IC[e.soort]}</span>
@@ -4239,6 +4313,19 @@ async function pasGebeurtenisToe(e,fotoVan){
     await log(w,w.aantal>oud?'in':'uit',Math.abs(w.aantal-oud),new Date(tijd).getFullYear(),tijd);
     return true;
   }
+  if(e.soort==='beoordeel'&&e.notitieId){
+    const velden={score:Math.max(0,Math.min(5,parseInt(e.score)||0)),notitie:String(e.notitie||'').slice(0,4000),gelegenheid:String(e.gelegenheid||'').slice(0,200)};
+    if(Array.isArray(e.personen)) velden.personen=e.personen.slice(0,12).map(x=>String(x).slice(0,40));
+    const lijst=[...(w.proefnotities||[])];
+    const i=lijst.findIndex(n=>n.id===e.notitieId);
+    if(i>=0){
+      if((lijst[i].beoordeeldOp||'')>tijd) return false; // er is al een nieuwere beoordeling
+      lijst[i]={...lijst[i],...velden,datum:e.datum||lijst[i].datum,beoordeeldOp:tijd};
+    } else {
+      lijst.push({id:e.notitieId,datum:e.datum||tijd,...velden,beoordeeldOp:tijd,...(e.door?{door:e.door}:{}),...(w.verzamel?{verzamel:true}:{})});
+    }
+    w.proefnotities=lijst; await dbSlaWijnOp(w); return true;
+  }
   if(e.soort==='verwijder'){
     if(Object.values(w.veldTijd||{}).some(t=>t>tijd)) return false; // daarna nog gewijzigd: laten staan
     await dbVerwijderWijn(w.id); wijnen=wijnen.filter(x=>x.id!==w.id); return true;
@@ -4282,7 +4369,7 @@ async function meldingenGezien(){
    INSTELLINGEN: delen en toegang, back-up
    ================================================================ */
 let instPersonen=null, instFout='', instNieuw=null;
-async function openInstellingen(){ instPersonen=null; instNieuw=null; await renderInstellingen(); openSheet('instellingen'); laadPersonen(); }
+async function openInstellingen(){ instNieuw=null; instKlaar=null; instOpen=null; await renderInstellingen(); openSheet('instellingen'); laadPersonen(); }
 async function laadPersonen(){
   if(isMeekijk||DEMO) return;
   if(!navigator.onLine){ instFout='Zonder internet zie je hier niet wie er meekijkt.'; renderInstellingen(); return; }
@@ -4293,6 +4380,7 @@ async function laadPersonen(){
 const RECHT_LBL={kijken:'Meekijken',volledig:'Volledige toegang'};
 const RECHT_UITLEG={kijken:'Ziet de kelder en kan een fles openen.',volledig:'Kan ook wijnen toevoegen, wijzigen en verwijderen.'};
 function fmtSinds(iso){ return iso?fmtKort(iso):'nog niet'; }
+let instKlaar=null; // code van een net gemaakte uitnodiging
 async function renderInstellingen(){
   const el=document.getElementById('inst-body'); if(!el) return;
   if(isMeekijk){ el.innerHTML=await renderMeekijkSectie()+'<div style="height:32px"></div>'; return; }
@@ -4304,27 +4392,68 @@ async function renderInstellingen(){
   if(DEMO) delen=`<div class="bc-row"><div class="bc-inf"><strong>Delen</strong><span>In de voorbeeldkelder kun je niemand uitnodigen.</span></div></div>`;
   else {
     const mk=await dbInstelling('meekijkcode');
-    const lijst=instPersonen===null?`<div class="finfo" style="padding:4px 4px 12px">${esc(instFout||'Even ophalen…')}</div>`:
-      (instPersonen.length||mk?'':`<div class="finfo" style="padding:4px 4px 12px">Nog niemand. Nodig iemand uit om mee te kijken, of geef volledige toegang om samen de kelder bij te houden.</div>`)+
-      instPersonen.map((p,i)=>`<div class="persoon">
-        <div class="p-kop"><span class="p-ic">${esc((p.naam||'?').charAt(0).toUpperCase())}</span><span class="p-naam"><b>${esc(p.naam||'Zonder naam')}</b><small>Sinds ${fmtSinds(p.sinds)} · laatst actief ${fmtSinds(p.laatst)}</small></span></div>
-        <div class="p-recht">${['kijken','volledig'].map(r=>`<button class="${p.recht===r?'on':''}" onclick="zetRecht(${i},'${r}')">${RECHT_LBL[r]}</button>`).join('')}</div>
-        <div class="p-acties"><button onclick="deelUitnodiging(${i})">Uitnodiging opnieuw delen</button><button class="weg" onclick="trekIn(${i})">Toegang intrekken</button></div>
-      </div>`).join('')+
-      (mk?`<div class="persoon"><div class="p-kop"><span class="p-ic">·</span><span class="p-naam"><b>Oude meekijkcode</b><small>${esc(mk)} · iedereen met deze code kijkt mee</small></span></div><div class="p-acties"><button class="weg" onclick="stopMeekijkcode()">Intrekken</button></div></div>`:'');
-    const form=instNieuw?`<div class="persoon nieuw">
-        <label class="p-lbl" for="inst-naam">Naam</label>
-        <input id="inst-naam" class="p-inp" placeholder="Bijv. Marieke" autocapitalize="words" value="${esc(instNieuw.naam)}" oninput="instNieuw.naam=this.value">
+    const lijst=instPersonen||[];
+    // 1. Uitnodigen
+    let uitn;
+    const klaar=instKlaar&&lijst.find(p=>p.code===instKlaar);
+    if(klaar){
+      uitn=`<div class="persoon klaar">
+        <div class="p-kop"><span class="p-ic">${esc((klaar.naam||'?').charAt(0).toUpperCase())}</span><span class="p-naam"><b>Uitnodiging voor ${esc(klaar.naam)} is klaar</b><small>Code ${esc(toonCode(klaar.code))} · ${RECHT_LBL[klaar.recht].toLowerCase()}</small></span></div>
+        <p class="p-tekst">Stuur hem nu op, bijvoorbeeld via WhatsApp.</p>
+        ${deelKnoppen(klaar.code)}
+        <button class="bc-link" onclick="instKlaar=null;renderInstellingen()">Klaar</button>
+      </div>`;
+    } else if(instNieuw){
+      uitn=`<div class="persoon nieuw">
+        <label class="p-lbl" for="inst-naam">Wie nodig je uit?</label>
+        <input id="inst-naam" class="p-inp" placeholder="Naam, bijv. Marieke" autocapitalize="words" value="${esc(instNieuw.naam)}" oninput="instNieuw.naam=this.value">
         <div class="p-recht">${['kijken','volledig'].map(r=>`<button class="${instNieuw.recht===r?'on':''}" onclick="instNieuw.recht='${r}';renderInstellingen()">${RECHT_LBL[r]}</button>`).join('')}</div>
         <div class="finfo" style="padding:2px 2px 10px">${RECHT_UITLEG[instNieuw.recht]}</div>
-        <button class="btn-prim" onclick="maakUitnodiging()">Uitnodiging maken en delen</button>
+        <button class="btn-prim" onclick="maakUitnodiging(this)">Uitnodiging maken</button>
         <button class="bc-link" onclick="instNieuw=null;renderInstellingen()">Annuleer</button>
-      </div>`:`<button class="btn-sec" onclick="instNieuw={naam:'',recht:'kijken'};renderInstellingen();setTimeout(()=>document.getElementById('inst-naam')?.focus(),50)">Iemand uitnodigen</button>`;
-    delen=lijst+form;
+      </div>`;
+    } else {
+      uitn=`<button class="btn-prim" onclick="instNieuw={naam:'',recht:'kijken'};renderInstellingen();setTimeout(()=>document.getElementById('inst-naam')?.focus(),50)">Iemand uitnodigen</button>`;
+    }
+    // 2. Wie heeft toegang
+    const n=lijst.length+(mk?1:0);
+    let wie;
+    if(instPersonen===null) wie=`<div class="finfo inst-leeg">${esc(instFout||'Even ophalen…')}</div>`;
+    else if(!n) wie=`<div class="finfo inst-leeg">Nog niemand. Wie je uitnodigt, zie je hier. Je kunt dan per persoon het recht wijzigen of de toegang intrekken.</div>`;
+    else wie=lijst.map((p,i)=>{
+      const open=instOpen===p.code;
+      return `<div class="persoon${open?' open':''}">
+        <button class="p-kop p-knop" onclick="instOpen=instOpen==='${p.code}'?null:'${p.code}';renderInstellingen()" aria-expanded="${open}">
+          <span class="p-ic">${esc((p.naam||'?').charAt(0).toUpperCase())}</span>
+          <span class="p-naam"><b>${esc(p.naam||'Zonder naam')}</b><small>${RECHT_LBL[p.recht]} · ${p.laatst?'laatst actief '+fmtSinds(p.laatst):'nog niet geopend'}</small></span>
+          <span class="p-pijl" aria-hidden="true">›</span>
+        </button>
+        ${open?`<div class="p-meer">
+          <div class="p-sub">Recht</div>
+          <div class="p-recht">${['kijken','volledig'].map(r=>`<button class="${p.recht===r?'on':''}" onclick="zetRecht(${i},'${r}')">${RECHT_LBL[r]}</button>`).join('')}</div>
+          <div class="finfo" style="padding:0 2px 10px">${RECHT_UITLEG[p.recht]} Uitgenodigd op ${fmtSinds(p.sinds)}, code ${esc(toonCode(p.code))}.</div>
+          <div class="p-sub">Uitnodiging opnieuw sturen</div>
+          ${deelKnoppen(p.code)}
+          <button class="btn-danger" style="margin-top:10px" onclick="trekIn(${i})">Toegang intrekken</button>
+        </div>`:''}
+      </div>`;
+    }).join('')+(mk?`<div class="persoon"><div class="p-kop"><span class="p-ic">·</span><span class="p-naam"><b>Oude meekijkcode</b><small>${esc(mk)} · iedereen met deze code kijkt mee</small></span></div><div class="p-acties"><button class="weg" onclick="stopMeekijkcode()">Intrekken</button></div></div>`:'');
+    delen=`<p class="inst-uitleg">Nodig familie of vrienden uit. Met <b>Meekijken</b> zien ze je kelder en kunnen ze een fles openen. Met <b>Volledige toegang</b> kunnen ze ook wijnen toevoegen en wijzigen.</p>
+      ${uitn}
+      <div class="inst-sub">Wie heeft toegang${instPersonen?` · ${n}`:''}</div>${wie}`;
   }
   el.innerHTML=`<div class="inst-kop">Delen en toegang</div>${delen}
     <div class="inst-kop">Back-up</div>${await renderBackupSectie(laatste,dagSinds,dagSinds===null||dagSinds>=grens,cs)}
     <div style="height:32px"></div>`;
+}
+let instOpen=null;
+// Drie manieren om te delen; elke knop is een eigen tik, zodat iOS het deelmenu toestaat
+function deelKnoppen(code){
+  return `<div class="deel-rij">
+    <button class="deel-wa" onclick="deelVia('whatsapp','${code}')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.9 8.2c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.7 1.7c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.3 0 .6.4.7 1 1.3 1.6 1.7.6.4.9.4 1.1.2l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.2.4.4 0 .5-.3 1.3-.9 1.6-.5.3-1.3.5-3.2-.3a9 9 0 0 1-3.5-3.1c-.9-1.3-1-2.4-.4-3.1z" fill="currentColor"/></svg>WhatsApp</button>
+    <button onclick="deelVia('menu','${code}')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H4.5v10h15v-10H18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Anders</button>
+    <button onclick="deelVia('kopie','${code}')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 15.5V5.5A1.5 1.5 0 0 1 6.5 4H15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Kopieer</button>
+  </div>`;
 }
 async function zetRecht(i,recht){
   const p=instPersonen?.[i]; if(!p||p.recht===recht) return;
@@ -4334,24 +4463,26 @@ async function zetRecht(i,recht){
 async function trekIn(i){
   const p=instPersonen?.[i]; if(!p) return;
   if(!confirm(`Toegang van ${p.naam||'deze persoon'} intrekken?\nDe kelder verdwijnt dan van zijn of haar telefoon bij de volgende keer openen.`)) return;
-  try{ await cloudFetch(`k/${await keldercode()}/toegang/${p.code}`,{method:'DELETE'}); instPersonen.splice(i,1); renderInstellingen(); toast('Toegang ingetrokken.'); }
+  try{ await cloudFetch(`k/${await keldercode()}/toegang/${p.code}`,{method:'DELETE'}); instPersonen.splice(i,1); instOpen=null; renderInstellingen(); toast('Toegang ingetrokken.'); }
   catch(e){ toast('Dat lukte niet: '+e.message,3500); }
 }
-async function maakUitnodiging(){
+async function maakUitnodiging(knop){
   const naam=(instNieuw?.naam||'').trim().slice(0,40);
   if(!naam){ toast('Vul eerst een naam in.'); document.getElementById('inst-naam')?.focus(); return; }
   if(!navigator.onLine){ toast('Daarvoor is internet nodig.'); return; }
-  const code=nieuweKeldercode();
+  if(knop){ knop.disabled=true; knop.textContent='Even geduld…'; }
+  const code=nieuweKeldercode(), recht=instNieuw.recht;
   try{
-    await cloudFetch(`k/${await keldercode()}/toegang/${code}`,{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({naam,recht:instNieuw.recht})});
-  }catch(e){ toast('Dat lukte niet: '+e.message,3500); return; }
+    await cloudFetch(`k/${await keldercode()}/toegang/${code}`,{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({naam,recht})});
+  }catch(e){ toast('Dat lukte niet: '+e.message,3500); if(knop){ knop.disabled=false; knop.textContent='Uitnodiging maken'; } return; }
   await dbInstelling('toegangActief',true); laatsteInbox=0;
   await dbInstelling('cloudDirty',true); cloudSync(); // zorg dat er een online kopie klaarstaat
   instNieuw=null;
-  (instPersonen||=[]).push({code,naam,recht:'kijken',sinds:new Date().toISOString(),laatst:null});
-  await laadPersonen();
-  const i=instPersonen.findIndex(p=>p.code===code);
-  deelUitnodiging(i);
+  (instPersonen||=[]).push({code,naam,recht,sinds:new Date().toISOString(),laatst:null});
+  instKlaar=code;
+  renderInstellingen();
+  document.getElementById('inst-body').scrollTop=0;
+  laadPersonen();
 }
 function uitnodigingTekst(p){
   const adres=new URL('.',location.href).href;
@@ -4359,13 +4490,23 @@ function uitnodigingTekst(p){
   const wat=p.recht==='volledig'?'Je kunt meekijken, flessen openen en de kelder mee bijhouden.':'Je kunt meekijken en een fles openen.';
   return {link,tekst:`${p.naam?p.naam+', ':''}Bart nodigt je uit in zijn wijnkelder, The Treasure Room of the Flumserberg. ${wat}\n\nTik op de link en volg de stappen:\n${link}\n\nJe code: ${toonCode(p.code)}\n\nProost.`};
 }
-async function deelUitnodiging(i){
-  const p=instPersonen?.[i]; if(!p) return;
+async function deelVia(hoe,code){
+  const p=(instPersonen||[]).find(x=>x.code===code); if(!p) return;
   const {tekst}=uitnodigingTekst(p);
-  if(navigator.share){ try{ await navigator.share({title:'Uitnodiging voor Bart’s Cellar',text:tekst}); return; }catch(e){ if(e&&e.name==='AbortError') return; } }
+  if(hoe==='whatsapp'){
+    const url='https://wa.me/?text='+encodeURIComponent(tekst);
+    const w=window.open(url,'_blank'); if(!w) location.href=url;
+    return;
+  }
+  if(hoe==='menu'&&navigator.share){
+    try{ await navigator.share({title:'Uitnodiging voor Bart’s Cellar',text:tekst}); return; }
+    catch(e){ if(e&&e.name==='AbortError') return; }
+  }
   try{ await navigator.clipboard.writeText(tekst); toast('Gekopieerd. Plak het in een bericht.'); }
   catch(e){ prompt('Kopieer de uitnodiging:',tekst); }
 }
+// oude naam, voor de zekerheid
+function deelUitnodiging(i){ const p=instPersonen?.[i]; if(p) deelVia('menu',p.code); }
 
 /* ================================================================
    UITNODIGING ONTVANGEN
