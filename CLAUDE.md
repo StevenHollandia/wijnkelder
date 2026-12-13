@@ -49,7 +49,7 @@ Basis-CSS staat bovenaan index.html; `style#ivoor-cognac` en `style#kluis-stijl`
 - Kleuren: achtergrond #F3EDE3, kaart #FBF8F2, vlak #E9E0D2, vlak2 #DDD2C1, tekst #2B1F18, subtekst #7C6C5E, accent cognac #9C5524 (tekst erop #FBF8F2). Waardekaart/advies: verloop 155deg #A85E2A → #6E3514, subtekst #F0D9C2. Licht (color-scheme light).
 - Letters: Tenor Sans voor titels, Inter voor tekst (lokaal in `fonts/`, ook in de sw-cache). Logo: de zegel met B (merkje in de kop, groot op het startscherm) plus woordmerk BART’S CELLAR in Tenor Sans met ruime letterafstand. Pinyon Script alleen nog als versiering (medaillon in het wijndetail, kluis).
 - Vormen: kaarten 22-24px, knoppen 16-18px, chips als pil, sheets 24px. Schaduw zacht 0 6px 20px rgba(80,45,20,.07). Zwevende menubalk 64px, pil, actieve tab cognac.
-- Beoordeling als cijfer met één decimaal plus ronde puntjes; geen ruiten of sterren. Geen emoji.
+- Beoordeling als cijfer met één decimaal (bijv. 4,4) met daaronder vijf kleine sterren, gedeeltelijk gevuld. Invoer in stappen van 0,1: tik een ster, schuif voor de fijnregeling. Geen emoji.
 - Toon: kort, warm, een tikje plechtig; "je", nooit "u"; geen uitroeptekens.
 
 ## Werkwijze

@@ -226,7 +226,7 @@ async function meekijker(request, env, delen) {
     const bericht = {
       id: e.id, wijnId: e.wijnId.slice(0, 64),
       datum: isNaN(Date.parse(e.datum)) ? new Date().toISOString() : new Date(e.datum).toISOString(),
-      score: Math.max(0, Math.min(5, parseInt(e.score) || 0)),
+      score: Math.max(0, Math.min(5, Math.round((parseFloat(e.score) || 0) * 10) / 10)),
       notitie: String(e.notitie || '').slice(0, 4000),
       gelegenheid: String(e.gelegenheid || '').slice(0, 200),
       door: toegang.naam || String(e.door || '').slice(0, 40),

@@ -973,6 +973,26 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
 .deel-rij button svg{width:22px;height:22px;color:var(--goud)}
 .deel-rij .deel-wa{background:#25D366;color:#fff}
 .deel-rij .deel-wa svg{color:#fff}
+
+/* beoordeling: getal met vijf kleine sterren eronder */
+.score{display:inline-flex;flex-direction:column;align-items:center;gap:1px;line-height:1;vertical-align:middle}
+.score b{font-family:var(--f-disp);font-weight:400;font-size:17px;color:var(--perk);font-variant-numeric:lining-nums tabular-nums}
+.sterren{position:relative;display:inline-block;font-size:10px;letter-spacing:1px!important;line-height:1;font-family:system-ui,-apple-system,sans-serif;font-size-adjust:none!important}
+.sterren .leeg{color:var(--vat2)}
+.sterren .vol{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;color:var(--perk)}
+.det-dl .score{align-items:flex-start}
+.det-dl .score b{font-size:30px}
+.det-dl .score .sterren{font-size:12px}
+.som-advies .score b,.som-advies .sterren .vol{color:#FBF8F2}
+.star-inp span{width:30px!important;height:30px!important;border:0!important;border-radius:0!important;transform:none!important;background:var(--vat2);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5L2.5 9.4l6.6-.8z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5L2.5 9.4l6.6-.8z'/%3E%3C/svg%3E") center/contain no-repeat}
+
+.beoord{display:flex;flex-direction:column;align-items:center}
+.beoord-getal{order:-1;font-family:var(--f-disp);font-size:40px;line-height:1;color:var(--perk);margin:4px 0 8px;font-variant-numeric:lining-nums tabular-nums}
+.beoord-schuif{width:min(260px,80%);margin:14px 0 2px;-webkit-appearance:none;appearance:none;height:28px;background:transparent}
+.beoord-schuif::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--vat2)}
+.beoord-schuif::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:#FBF8F2;box-shadow:0 0 0 2px var(--perk),0 2px 6px rgba(43,31,24,.2)}
+
+.star-row{gap:10px}
 </style>
 <style id="toegang-stijl-2"></style>
 </head>
@@ -1344,6 +1364,8 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
         <button class="star-inp" data-s="4" onclick="setStar(4)" aria-label="4 van 5 — Uitstekend"><span></span></button>
         <button class="star-inp" data-s="5" onclick="setStar(5)" aria-label="5 van 5 — Onvergetelijk"><span></span></button>
       </div>
+      <span class="beoord-getal" id="beoord-getal">–</span>
+      <input type="range" class="beoord-schuif" id="beoord-schuif" min="0" max="5" step="0.1" value="0" oninput="setStar(this.value)" aria-label="Beoordeling fijnregelen">
       <span class="woord" id="beoord-woord" aria-live="polite"></span>
     </div>
     <div class="veld">
@@ -2624,14 +2646,18 @@ function openFlesSheet(evt,id,bevestigd){
   openSheet('tasting');
 }
 
+// Beoordeling in stappen van 0,1: tik een ster voor een heel getal, schuif voor de fijnregeling
 function setStar(n){
+  n=Math.max(0,Math.min(5,Math.round((Number(n)||0)*10)/10));
   tastingScore=n;
   document.querySelectorAll('.star-inp').forEach(s=>{
-    const aan=parseInt(s.dataset.s)<=n;
-    s.classList.toggle('on',aan);
-    s.setAttribute('aria-pressed',parseInt(s.dataset.s)===n?'true':'false');
+    const i=parseInt(s.dataset.s), vul=Math.max(0,Math.min(1,n-(i-1)))*100;
+    s.querySelector('span').style.background=`linear-gradient(90deg,var(--perk) ${vul}%,var(--vat2) ${vul}%)`;
+    s.setAttribute('aria-pressed',i===Math.round(n)?'true':'false');
   });
-  document.getElementById('beoord-woord').textContent=n?WOORDEN[n-1]:'';
+  const sch=document.getElementById('beoord-schuif'); if(sch) sch.value=n;
+  const g=document.getElementById('beoord-getal'); if(g) g.textContent=n?n.toFixed(1).replace('.',','):'–';
+  document.getElementById('beoord-woord').textContent=n?WOORDEN[Math.max(0,Math.round(n)-1)]:'';
 }
 
 let tastingModus='open', beoordeel=null;
@@ -3861,9 +3887,11 @@ async function deelHulp(){
 /* ================================================================
    BEOORDELING, PRIJSNIVEAU EN VERZAMELFLES
    ================================================================ */
+// Beoordeling zoals een hotelcijfer: het getal, met daaronder vijf kleine sterren (gedeeltelijk gevuld bij een gemiddelde)
 function brilHTML(n){
-  const x=Number(n||0), r=Math.round(x), c=x.toFixed(1).replace('.',',');
-  return `<span class="score" role="img" aria-label="${c} van 5"><b>${c}</b><span class="brill" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i class="${i<=r?'v':''}"></i>`).join('')}</span></span>`;
+  const x=Math.max(0,Math.min(5,Number(n||0)));
+  const c=x.toFixed(1).replace('.',',');
+  return `<span class="score" role="img" aria-label="${c} van 5"><b>${c}</b><span class="sterren" aria-hidden="true"><span class="leeg">★★★★★</span><span class="vol" style="width:${x/5*100}%">★★★★★</span></span></span>`;
 }
 const VZ_SLOT='<svg class="vz-slot" viewBox="0 0 22 26" aria-label="Verzamelfles"><path d="M5 11V7a6 6 0 0 1 12 0v4" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="2" y="11" width="18" height="14" rx="4" fill="currentColor"/></svg>';
 function prijsNiveau(w){ const p=w.huidigeWaarde||w.aankoopprijs||0; if(!p) return 0; return p<25?1:p<60?2:p<120?3:4; }
@@ -3969,7 +3997,7 @@ async function renderProefnotities(){
     }
     else {
       const n=e.n; soort=n.verzamel?'Verzamelfles geopend':n.score?'Geopend en beoordeeld':n.notitie?'Geopend en geproefd':'Geopend';
-      const meta=[n.score?brilHTML(n.score)+`<span>${WOORDEN[n.score-1]}</span>`:'',n.gelegenheid?`<span>${n.score?'· ':''}${esc(n.gelegenheid)}</span>`:'',n.door?`<span>· geopend door ${esc(n.door)}</span>`:''].join('');
+      const meta=[n.score?brilHTML(n.score)+`<span>${WOORDEN[Math.max(0,Math.round(n.score)-1)]}</span>`:'',n.gelegenheid?`<span>${n.score?'· ':''}${esc(n.gelegenheid)}</span>`:'',n.door?`<span>· geopend door ${esc(n.door)}</span>`:''].join('');
       extra=`${meta?`<div class="tl-meta">${meta}</div>`:''}${n.notitie?`<div class="tl-noot">${esc(n.notitie)}</div>`:''}${(n.personen||[]).length?`<div class="tl-met">${n.personen.map(p=>`<i>${esc(p.charAt(0))}</i>`).join('')}Met ${esc(metZin(n.personen))}</div>`:''}${w?(n.score?`<button class="tl-wijzig" onclick="openBeoordeel(event,'${w.id}','${n.id}')">Wijzig beoordeling</button>`:`<button class="tl-beoordeel" onclick="openBeoordeel(event,'${w.id}','${n.id}')">Beoordelen</button>`):''}`;
     }
     groep+=`<div class="tl-item" ${w?`onclick="openWijnDetail('${w.id}')"`:''}>
@@ -4330,7 +4358,7 @@ async function pasGebeurtenisToe(e,fotoVan){
     return true;
   }
   if(e.soort==='beoordeel'&&e.notitieId){
-    const velden={score:Math.max(0,Math.min(5,parseInt(e.score)||0)),notitie:String(e.notitie||'').slice(0,4000),gelegenheid:String(e.gelegenheid||'').slice(0,200)};
+    const velden={score:Math.max(0,Math.min(5,Math.round((parseFloat(e.score)||0)*10)/10)),notitie:String(e.notitie||'').slice(0,4000),gelegenheid:String(e.gelegenheid||'').slice(0,200)};
     if(Array.isArray(e.personen)) velden.personen=e.personen.slice(0,12).map(x=>String(x).slice(0,40));
     const lijst=[...(w.proefnotities||[])];
     const i=lijst.findIndex(n=>n.id===e.notitieId);
