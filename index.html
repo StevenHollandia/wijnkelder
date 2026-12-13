@@ -1021,6 +1021,16 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
 .bk-code b{display:block;font-family:var(--f-disp);font-weight:400;font-size:24px;color:var(--goud);margin:4px 0;user-select:all;-webkit-user-select:all}
 .bk-code span{display:block;font-size:13px;color:var(--rook)}
 .bk-blok .btn-sec{margin-bottom:0}
+
+/* regel boven de wijnlijst: titel links, zoeken en toevoegen rechts; de zoekbalk klapt eronder uit */
+.lijst-kop{display:flex;align-items:center;gap:8px;margin:6px 0 10px;padding:0 0 0 4px}
+.lk-titel{display:flex;align-items:baseline;gap:8px;margin-right:auto;font-family:var(--f-disp);font-size:19px;color:var(--perk)}
+.lijst-kop .ic-knop{flex:none;margin:0}
+.lijst-kop .ic-knop.rustig{width:40px;height:40px;border-radius:20px;background:var(--kaart);color:var(--perk);box-shadow:0 0 0 1px var(--lijn2),0 2px 8px rgba(80,45,20,.06)}
+.lijst-kop .ic-knop.rustig svg{width:19px;height:19px}
+.lijst-kop .ic-knop.plus{width:40px;height:40px;border-radius:20px}
+.lijst-kop .ic-knop.plus svg{width:20px;height:20px}
+#zoekbalk{margin:0 0 12px}
 </style>
 <style id="toegang-stijl-2"></style>
 </head>
@@ -1054,20 +1064,12 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
         </div>
 
 
-        <button class="ic-knop rustig" onclick="toggleZoek()" aria-label="Zoeken in de kelder">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 a6.5 6.5 0 1 0 13 0 a6.5 6.5 0 1 0 -13 0 M15.3 15.3 L20.5 20.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
-        </button>
+        
         <button class="ic-knop rustig" onclick="openInstellingen()" aria-label="Instellingen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 1 0 0-6.8z M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.5-2-3.4-2.3 1a7.6 7.6 0 0 0-2.6-1.5L14.2 2.6h-4l-.4 2.5a7.6 7.6 0 0 0-2.6 1.5l-2.3-1-2 3.4 2 1.5a7.6 7.6 0 0 0 0 3l-2 1.5 2 3.4 2.3-1a7.6 7.6 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 2.6-1.5l2.3 1 2-3.4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
       </header>
-      <div class="ptitel titel-rij">
+      <div class="ptitel">
         <h1 id="kelder-titel">Mijn kelder</h1>
-        <button class="ic-knop plus bewerk" onclick="switchTab('scan')" aria-label="Wijn toevoegen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button>
-      </div>
-      <div class="srchwrap" id="zoekbalk" hidden>
-        <div class="srchbox">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 a6.5 6.5 0 1 0 13 0 a6.5 6.5 0 1 0 -13 0 M15.3 15.3 L20.5 20.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg>
-          <input type="search" id="search-input" placeholder="Naam, druif, regio of notitie" oninput="onSearch()" autocapitalize="none" autocomplete="off" spellcheck="false" aria-label="Zoeken">
-        </div>
+
       </div>
       <div id="demo-banner" style="display:none" class="bb">
         <div class="bb-txt">
@@ -1109,6 +1111,19 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
         <button class="chip" data-color="rose" onclick="setFilter(this,'rose')"><span class="cdot rose"></span>Rosé</button>
         <button class="chip" data-color="mousserend" onclick="setFilter(this,'mousserend')"><span class="cdot mousserend"></span>Mousserend</button>
         <button class="chip" data-color="dessert" onclick="setFilter(this,'dessert')"><span class="cdot dessert"></span>Dessert</button>
+      </div>
+      <div class="lijst-kop">
+        <span class="lk-titel"><span id="lk-titel">In de kelder</span><span class="mini" id="lk-aantal"></span></span>
+        <button class="ic-knop rustig lk-zoek" onclick="toggleZoek()" aria-label="Zoeken in de kelder">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 a6.5 6.5 0 1 0 13 0 a6.5 6.5 0 1 0 -13 0 M15.3 15.3 L20.5 20.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+        </button>
+        <button class="ic-knop plus bewerk" onclick="switchTab('scan')" aria-label="Wijn toevoegen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button>
+      </div>
+      <div class="srchwrap" id="zoekbalk" hidden>
+        <div class="srchbox">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 a6.5 6.5 0 1 0 13 0 a6.5 6.5 0 1 0 -13 0 M15.3 15.3 L20.5 20.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg>
+          <input type="search" id="search-input" placeholder="Naam, druif, regio of notitie" oninput="onSearch()" autocapitalize="none" autocomplete="off" spellcheck="false" aria-label="Zoeken">
+        </div>
       </div>
       <div id="wine-list"></div>
     </div>
@@ -2088,6 +2103,9 @@ async function checkBackupBanner(){
 function renderKelderLijst(){
   const lijst=gefilterd();
   const container=document.getElementById('wine-list');
+  const nVol=lijst.filter(w=>(w.aantal||0)>0).length;
+  document.getElementById('lk-titel').textContent=zoekQ?'Gevonden':'In de kelder';
+  document.getElementById('lk-aantal').textContent=wijnen.length?`${nVol} ${nVol===1?'wijn':'wijnen'}`:'';
   if(lijst.length===0){
     const isFiltered=filterKleur||zoekQ;
     container.innerHTML=`<div class="empty">
@@ -2102,7 +2120,9 @@ function renderKelderLijst(){
   lijst.sort((a,b)=>((b.aantal||0)>0)-((a.aantal||0)>0) || (volgorde[a.kleur]??9)-(volgorde[b.kleur]??9) || a.naam.localeCompare(b.naam,'nl'));
   const vol=lijst.filter(w=>(w.aantal||0)>0), op=lijst.filter(w=>!(w.aantal||0));
   const kop=(t,n)=>`<div class="shdr"${t==='Op'?' style="margin-top:22px"':''}><span>${t}</span><span class="mini">${n} ${n===1?'wijn':'wijnen'}</span></div>`;
-  container.innerHTML=(vol.length?kop(zoekQ?'Gevonden':'In de kelder',vol.length)+`<div class="ilist">${vol.map(wijnRijHTML).join('')}</div>`:'')+
+  document.getElementById('lk-titel').textContent=zoekQ?'Gevonden':'In de kelder';
+  document.getElementById('lk-aantal').textContent=`${vol.length} ${vol.length===1?'wijn':'wijnen'}`;
+  container.innerHTML=(vol.length?`<div class="ilist">${vol.map(wijnRijHTML).join('')}</div>`:'')+
     (op.length?kop('Op',op.length)+`<div class="ilist">${op.map(wijnRijHTML).join('')}</div>`:'');
   container.querySelectorAll('.wrow').forEach(row=>{
     voegSwipeToe(row);
