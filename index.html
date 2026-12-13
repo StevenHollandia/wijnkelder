@@ -763,6 +763,9 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
 .tl-beoordeel{margin-top:10px;height:36px;padding:0 14px;border-radius:18px;background:var(--goud);color:#FBF8F2;font-size:14px}
 .tl-wijzig{margin-top:6px;min-height:32px;font-size:13px;color:var(--goud)}
 .open-later{text-align:center;font-size:14px;color:var(--rook);margin:14px 0 4px}
+.eerder-kop{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--f-disp);font-size:18px;margin:26px 2px 4px}
+.eerder-kop span{font-family:var(--f-tekst);font-size:13px;color:var(--rook)}
+#eerder .tnote{background:var(--kaart);border-radius:14px;padding:10px 12px;margin-top:8px;border-bottom:0;box-shadow:var(--zacht)}
 
 /* met wie */
 .mw{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}
@@ -1350,6 +1353,7 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
     </div>
     <div style="height:14px"></div>
     <button class="btn-sec" id="open-met" onclick="saveTasting()">Openen met beoordeling</button>
+    <div id="eerder"></div>
     <div class="mb32"></div>
   </div>
 </div>
@@ -2606,6 +2610,7 @@ function openFlesSheet(evt,id,bevestigd){
   tastingWijnId=id; tastingScore=0; tastingModus='open'; beoordeel=null;
   zetTastingModus();
   tastingMensen=[]; renderMetWie();
+  renderEerder(w,null);
   setStar(0);
   const rest=Math.max(0,(w.aantal||0)-1);
   const sub=[w.wijnhuis,locLabel(w)].filter(Boolean).join(' · ');
@@ -2654,7 +2659,19 @@ function openBeoordeel(evt,wijnId,notitieId,datum){
   document.getElementById('tasting-gel').value=n?.gelegenheid||'';
   document.getElementById('tasting-datum').value=dagKey(beoordeel.datum);
   tastingMensen=[...(n?.personen||[])]; renderMetWie();
+  renderEerder(w,beoordeel.notitieId);
   openSheet('tasting');
+}
+// Eerdere proefnotities van deze wijn, als geheugensteun bij openen en beoordelen
+function renderEerder(w,zonder){
+  const el=document.getElementById('eerder'); if(!el) return;
+  const lijst=(w.proefnotities||[]).filter(n=>n.id!==zonder&&(n.score||n.notitie||(n.personen||[]).length)).sort((a,b)=>new Date(b.datum)-new Date(a.datum));
+  if(!lijst.length){ el.innerHTML=''; return; }
+  const getoond=lijst.slice(0,5);
+  el.innerHTML=`<div class="eerder-kop">Eerder geproefd<span>${lijst.length}×</span></div>`+getoond.map(n=>`<div class="tnote">
+      <div class="tnote-top"><span class="tnote-date">${fmtDatum(n.datum)}${n.gelegenheid?' · '+esc(n.gelegenheid):''}${(n.personen||[]).length?' · met '+esc(metZin(n.personen)):''}${n.door?' · '+esc(n.door):''}</span>${n.score?brilHTML(n.score):''}</div>
+      ${n.notitie?`<div class="tnote-text">${esc(n.notitie)}</div>`:''}
+    </div>`).join('')+(lijst.length>5?`<div class="finfo" style="padding:8px 2px">En nog ${lijst.length-5} oudere, in het wijndetail.</div>`:'');
 }
 async function bewaarBeoordeling(){
   const w=wijnen.find(x=>x.id===tastingWijnId); if(!w||!beoordeel) return;
