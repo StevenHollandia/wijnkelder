@@ -713,6 +713,7 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
 .foto-kaart span{font-size:15px;color:#F0D9C2;margin-top:4px}
 .optie{background:var(--kaart);border-bottom:0;border-radius:18px;padding:10px 14px;margin-bottom:8px;box-shadow:var(--zacht);grid-template-columns:44px minmax(0,1fr) auto}
 .optie svg{width:44px;height:44px;padding:11px;border-radius:14px;background:var(--vat)}
+.wensregel[hidden]{display:none!important}
 .wensregel{background:var(--kaart);border:0;border-radius:18px;padding:8px 14px;box-shadow:var(--zacht);grid-template-columns:44px minmax(0,1fr) auto}
 .wensregel svg{width:44px;height:44px;padding:11px;border-radius:14px;background:var(--vat)}
 .wens-rij{background:var(--kaart);border-bottom:0;border-radius:18px;padding:10px 14px;margin-bottom:8px;grid-template-columns:42px minmax(0,1fr) auto}
@@ -1067,7 +1068,7 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
           <div class="sum-s"><span class="sum-v" id="sum-nu">0</span><span class="sum-l">Nu drinken</span></div>
         </div>
       </section>
-      <button class="wensregel" onclick="openWensen()" id="wensregel">
+      <button class="wensregel" onclick="openWensen()" id="wensregel" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 H20 V20.5 H4 Z M3 6.5 H21 V9.5 H3 Z M12 6.5 V20.5 M12 6.5 C10 3 6.5 3.2 7 5.2 C7.4 6.5 12 6.5 12 6.5 C12 6.5 16.6 6.5 17 5.2 C17.5 3.2 14 3 12 6.5" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         <span><span class="t">Verlanglijst</span><span class="s" id="wens-sub">Wensen voor cadeaus</span></span>
         <span class="pijl" aria-hidden="true">›</span>
@@ -3297,6 +3298,7 @@ async function renderWensRegel(){
   const n=wensen.length;
   document.getElementById('wens-sub').textContent=n?`${n} ${n===1?'wens':'wensen'} · deel met de familie`:'Wensen voor cadeaus';
   if(openSheets.includes('wensen')) renderWensen();
+  if(openSheets.includes('instellingen')) renderInstellingen();
 }
 async function openWensen(){ await renderWensen(); openSheet('wensen'); }
 async function renderWensen(){
@@ -4427,7 +4429,7 @@ function fmtSinds(iso){ return iso?fmtKort(iso):'nog niet'; }
 let instKlaar=null; // code van een net gemaakte uitnodiging
 async function renderInstellingen(){
   const el=document.getElementById('inst-body'); if(!el) return;
-  if(isMeekijk){ el.innerHTML=await renderMeekijkSectie()+'<div style="height:32px"></div>'; return; }
+  if(isMeekijk){ el.innerHTML=await wensRij()+await renderMeekijkSectie()+'<div style="height:32px"></div>'; return; }
   const laatste=await dbInstelling('lastBackup');
   const dagSinds=dagenSinds(laatste);
   const cs=await cloudStatus();
@@ -4486,11 +4488,20 @@ async function renderInstellingen(){
       ${uitn}
       <div class="inst-sub">Wie heeft toegang${instPersonen?` · ${n}`:''}</div>${wie}`;
   }
-  el.innerHTML=`<div class="inst-kop">Delen en toegang</div>${delen}
+  el.innerHTML=`${await wensRij()}<div class="inst-kop">Delen en toegang</div>${delen}
     <div class="inst-kop">Back-up</div>${await renderBackupSectie(laatste,dagSinds,dagSinds===null||dagSinds>=grens,cs)}
     <div style="height:32px"></div>`;
 }
 let instOpen=null;
+// Verlanglijst: staat in Instellingen, niet meer op de kelderpagina
+async function wensRij(){
+  const n=(await dbWensen()).length;
+  return `<div style="height:8px"></div><button class="wensregel" onclick="openWensen()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 H20 V20.5 H4 Z M3 6.5 H21 V9.5 H3 Z M12 6.5 V20.5 M12 6.5 C10 3 6.5 3.2 7 5.2 C7.4 6.5 12 6.5 12 6.5 C12 6.5 16.6 6.5 17 5.2 C17.5 3.2 14 3 12 6.5" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <span><span class="t">Verlanglijst</span><span class="s">${n?`${n} ${n===1?'wens':'wensen'} · deel met de familie`:'Wensen voor cadeaus'}</span></span>
+      <span class="pijl" aria-hidden="true">›</span>
+    </button>`;
+}
 // Drie manieren om te delen; elke knop is een eigen tik, zodat iOS het deelmenu toestaat
 function deelKnoppen(code){
   return `<div class="deel-rij">
