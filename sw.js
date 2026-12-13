@@ -1,5 +1,5 @@
 /* Service Worker — Bart's Cellar */
-const CACHE = 'bartscellar-v22';
+const CACHE = 'bartscellar-v23';
 const FILES = ['./index.html', './wijndata.js', './manifest.json',
   './icon-180-zegel.png', './icon-192-zegel.png', './icon-512-zegel.png', './merk-120.png',
   './fonts/pinyon-script.woff2', './fonts/cormorant.woff2', './fonts/cormorant-italic.woff2',
