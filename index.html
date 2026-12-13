@@ -960,6 +960,7 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
 
 .inst-uitleg{font-size:15px;line-height:1.45;color:var(--rook);margin:0 4px 14px}
 .inst-uitleg b{color:var(--perk);font-weight:500}
+.inst-uitleg.demo-let{background:var(--vat);border-radius:14px;padding:10px 12px;color:var(--perk)}
 .inst-sub{font-size:13px;text-transform:uppercase;letter-spacing:.12em!important;color:var(--rook);margin:22px 4px 10px}
 .inst-leeg{padding:4px 4px 12px}
 .p-knop{width:100%;text-align:left}
@@ -1043,7 +1044,7 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
       <div id="demo-banner" style="display:none" class="bb">
         <div class="bb-txt">
           <strong>Voorbeeldkelder</strong>
-          <span>Alleen om te bekijken. Niets gaat online en je echte kelder blijft onaangeroerd.</span>
+          <span>Om te bekijken en uit te proberen. Je echte kelder blijft onaangeroerd.</span>
         </div>
         <button class="bb-btn" onclick="demoWissen()">Wissen</button>
       </div>
@@ -1559,6 +1560,9 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
 // Voorbeeldkelder: via de verborgen link ...?demo of vijf keer snel op het monogram tikken. Eigen opslag, nooit online.
 const DEMO = /[?&]demo(=|&|$)/.test(location.search) || (()=>{ try{ return localStorage.getItem('bcDemo')==='1'; }catch(e){ return false; } })();
 const DB_NAAM = DEMO ? 'bartscellar-demo' : 'bartscellar';
+// De voorbeeldkelder blijft offline, tot je hem deelt om uitnodigen te proberen. Dan krijgt hij een
+// eigen keldercode en online kopie (in de aparte voorbeeldopslag), los van de echte kelder.
+let demoOnline=false;
 const CFG = {
   welkomXmas:  'Fijne Kerst!',
   welkomSubt:  "Bart's Cellar",
@@ -3494,7 +3498,7 @@ function normaliseerCode(s){
 function toonCode(c){ return /^\d\d(-\d\d){5}$/.test(c||'')?c.split('-').join(' · '):(c||''); }
 
 function cloudGewijzigd(){
-  if(DEMO) return;
+  if(DEMO&&!demoOnline) return;
   cloudTeller++;
   dbInstelling('cloudDirty',true).catch(()=>{});
   clearTimeout(cloudTimer);
@@ -3502,7 +3506,7 @@ function cloudGewijzigd(){
 }
 
 async function cloudFetch(pad,opt={}){
-  if(DEMO) throw new Error('Dit kan niet in de voorbeeldkelder');
+  if(DEMO&&!demoOnline) throw new Error('Dit kan niet in de voorbeeldkelder');
   const r=await fetch(CLOUD_API+pad,{...opt,cache:'no-store'});
   let j=null; try{ j=await r.json(); }catch(e){}
   if(!r.ok||!j||j.ok===false) throw new Error((j&&j.fout)||`De server antwoordde met ${r.status}`);
@@ -3531,7 +3535,7 @@ async function cloudStatus(){
 }
 
 async function cloudSync(){
-  if(DEMO) return;
+  if(DEMO&&!demoOnline) return;
   if(isMeekijk){ return meekijkVernieuw(); }
   if(cloudBezig||!navigator.onLine) return;
   cloudBezig=true;
@@ -4417,7 +4421,8 @@ async function meldingenGezien(){
 let instPersonen=null, instFout='', instNieuw=null;
 async function openInstellingen(){ instNieuw=null; instKlaar=null; instOpen=null; await renderInstellingen(); openSheet('instellingen'); laadPersonen(); }
 async function laadPersonen(){
-  if(isMeekijk||DEMO) return;
+  if(isMeekijk) return;
+  if(DEMO&&!demoOnline){ instPersonen=[]; renderInstellingen(); return; }
   if(!navigator.onLine){ instFout='Zonder internet zie je hier niet wie er meekijkt.'; renderInstellingen(); return; }
   try{ const r=await cloudFetch(`k/${await keldercode()}/toegang`); instPersonen=r.personen||[]; instFout=''; await dbInstelling('toegangActief',instPersonen.length>0||!!(await dbInstelling('meekijkcode'))); }
   catch(e){ instFout='Ophalen lukte niet: '+e.message; }
@@ -4435,8 +4440,7 @@ async function renderInstellingen(){
   const cs=await cloudStatus();
   const grens=cs.gezond?CFG.backupDagenCloud:CFG.backupDagen;
   let delen='';
-  if(DEMO) delen=`<div class="bc-row"><div class="bc-inf"><strong>Delen</strong><span>In de voorbeeldkelder kun je niemand uitnodigen.</span></div></div>`;
-  else {
+  {
     const mk=await dbInstelling('meekijkcode');
     const lijst=instPersonen||[];
     // 1. Uitnodigen
@@ -4484,7 +4488,7 @@ async function renderInstellingen(){
         </div>`:''}
       </div>`;
     }).join('')+(mk?`<div class="persoon"><div class="p-kop"><span class="p-ic">·</span><span class="p-naam"><b>Oude meekijkcode</b><small>${esc(mk)} · iedereen met deze code kijkt mee</small></span></div><div class="p-acties"><button class="weg" onclick="stopMeekijkcode()">Intrekken</button></div></div>`:'');
-    delen=`<p class="inst-uitleg">Nodig familie of vrienden uit. Met <b>Meekijken</b> zien ze je kelder en kunnen ze een fles openen. Met <b>Volledige toegang</b> kunnen ze ook wijnen toevoegen en wijzigen.</p>
+    delen=`${DEMO?'<p class="inst-uitleg demo-let">Dit is de voorbeeldkelder. Wie je hier uitnodigt, kijkt mee in de voorbeeldkelder, niet in je echte kelder. Handig om delen uit te proberen met een tweede telefoon.</p>':''}<p class="inst-uitleg">Nodig familie of vrienden uit. Met <b>Meekijken</b> zien ze je kelder en kunnen ze een fles openen. Met <b>Volledige toegang</b> kunnen ze ook wijnen toevoegen en wijzigen.</p>
       ${uitn}
       <div class="inst-sub">Wie heeft toegang${instPersonen?` · ${n}`:''}</div>${wie}`;
   }
@@ -4525,6 +4529,7 @@ async function maakUitnodiging(knop){
   const naam=(instNieuw?.naam||'').trim().slice(0,40);
   if(!naam){ toast('Vul eerst een naam in.'); document.getElementById('inst-naam')?.focus(); return; }
   if(!navigator.onLine){ toast('Daarvoor is internet nodig.'); return; }
+  if(DEMO&&!demoOnline){ demoOnline=true; await dbInstelling('demoDelen',true); }
   if(knop){ knop.disabled=true; knop.textContent='Even geduld…'; }
   const code=nieuweKeldercode(), recht=instNieuw.recht;
   try{
@@ -4715,6 +4720,9 @@ function demoLangDrukken(){
 }
 async function demoWissen(){
   try{ localStorage.removeItem('bcDemo'); }catch(e){}
+  if(demoOnline&&navigator.onLine){ // uitnodigingen naar de voorbeeldkelder intrekken
+    try{ const code=await keldercode(); const r=await cloudFetch(`k/${code}/toegang`); for(const p of (r.personen||[])) await cloudFetch(`k/${code}/toegang/${p.code}`,{method:'DELETE'}); }catch(e){}
+  }
   try{ db.close(); }catch(e){}
   await new Promise(r=>{ const q=indexedDB.deleteDatabase('bartscellar-demo'); q.onsuccess=q.onerror=q.onblocked=r; });
   location.replace(location.pathname);
@@ -4723,7 +4731,7 @@ async function demoWissen(){
 async function init(){
   demoLangDrukken();
   await dbOpen();
-  if(DEMO){ await vulDemo(); toon('demo-banner',true); }
+  if(DEMO){ await vulDemo(); demoOnline=!!(await dbInstelling('demoDelen')); toon('demo-banner',true); }
 
   // Welkomscherm: toon alleen als nog niet getoond
   const getoond=await dbInstelling('welkomGetoond');
