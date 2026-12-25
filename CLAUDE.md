@@ -45,6 +45,8 @@ Voorbeeldkelder: met `?demo` achter het adres (bijv. https://bartscellar.bartsce
 - Drinkvenster-model: `berekenDrinkvenster(wijn)` → {van, piek, tot, profiel, niveau, jaar}. Tabellen DW_STREEK, DW_DRUIF, DW_KLEUR, DW_NAAM. **De jaargangtabel DW_JAREN loopt t/m oogst 2026 (DW_JAREN_TOT); latere jaren tellen als normaal. Wie later verder gaat: DW_JAREN aanvullen en DW_JAREN_TOT verschuiven.**
 - Keldercode: nieuwe codes zijn zes getallen (12-47-03-88-26-59), in te voeren met de kluis (draaiknop) of door te typen. Oudere codes met letters (ABCD-EFGH-JKLM) blijven werken via "Mijn code heeft letters". Meekijkcodes houden letters. App (`CODE_RE`) en Worker (`CODE`) accepteren beide vormen.
 
+Overzetten uit Vivino (Instellingen, blok OVERZETTEN UIT VIVINO): leest de Vivino-export (zip met cellar.csv, full_wine_list.csv, wishlisted.csv, of een losse csv) op het toestel; zip uitpakken met DecompressionStream('deflate-raw'). Kolommen worden ruim herkend (VIV_KOL). Kelderwijnen met aantal staan aangevinkt, alleen-beoordeelde wijnen uitgevinkt, de verlanglijst gaat naar `wensen`. Wijnen die al in de app staan (zelfde naam en jaargang) worden overgeslagen. Nog niet getest met een echt Vivino-bestand.
+
 ## Huisstijl (ivoor & cognac, vanaf versie 11)
 Basis-CSS staat bovenaan index.html; `style#ivoor-cognac` en `style#kluis-stijl` leggen het nieuwe ontwerp eroverheen. Ontwerptest: https://claude.ai/artifact/S9uZLUWiws1FpCLV33Gg4r
 - Kleuren: achtergrond #F3EDE3, kaart #FBF8F2, vlak #E9E0D2, vlak2 #DDD2C1, tekst #2B1F18, subtekst #7C6C5E, accent cognac #9C5524 (tekst erop #FBF8F2). Waardekaart/advies: verloop 155deg #A85E2A → #6E3514, subtekst #F0D9C2. Licht (color-scheme light).
