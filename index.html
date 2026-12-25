@@ -1053,6 +1053,23 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
 .viv-tel span{min-width:18px;text-align:center;font-size:16px;font-variant-numeric:tabular-nums}
 .viv-tel button{width:30px;height:30px;border-radius:15px;background:var(--vat);color:var(--goud);font-size:18px;line-height:1}
 .viv-tel button:disabled{opacity:.35}
+
+.dw-waarom{display:block;margin-top:10px;min-height:40px;font-size:15px;color:var(--goud);text-align:left}
+.dw-waarom::after{content:' ›'}
+.dwm-blok{margin-top:6px}
+.dwm{width:100%;border-collapse:collapse;font-size:13px;background:var(--kaart);border-radius:14px;overflow:hidden;box-shadow:var(--zacht)}
+.dwm th{text-align:left;font-weight:500;color:var(--rook);padding:8px 10px;border-bottom:1px solid var(--lijn2)}
+.dwm td{padding:7px 10px;border-bottom:1px solid var(--lijn2);color:var(--perk);vertical-align:top}
+.dwm tr:last-child td{border-bottom:0}
+.dwu-eigen{font-size:14px;color:var(--perk);background:var(--vat);border-radius:12px;padding:8px 10px;margin:4px 0 10px}
+.dwu-rijen{list-style:none;margin:4px 0 0}
+.dwu-rijen li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--lijn2)}
+.dwu-rijen li span{display:flex;flex-direction:column;min-width:0}
+.dwu-rijen b{font-weight:500;font-size:15px;color:var(--perk)}
+.dwu-rijen small{font-size:13px;line-height:1.35;color:var(--rook);margin-top:2px}
+.dwu-rijen em{flex:none;font-style:normal;font-size:13px;color:var(--goud);text-align:right;max-width:44%}
+.dwu-uit{font-size:15px;margin:10px 0 8px;color:var(--perk)}
+.dwu-model{font-size:13px;line-height:1.45;color:var(--rook)}
 </style>
 <style id="toegang-stijl-2"></style>
 </head>
@@ -1378,6 +1395,7 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
         </div>
       </div>
       <div class="finfo alleen-kelder" id="dw-hint"></div>
+      <button type="button" class="dw-waarom alleen-kelder" id="dw-waarom-form" onclick="openDwUitleg(null)" style="display:none">Waarom dit drinkvenster</button>
     </div>
     <div class="fsec">
       <div class="fsec-l">Notitie</div>
@@ -1479,6 +1497,15 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
   <div class="shbody" id="inst-body"></div>
 </div>
 <div id="uitnodiging" role="dialog" aria-label="Uitnodiging"></div>
+<div class="sheet" id="sheet-dwuitleg" style="height:88svh">
+  <div class="shdl"></div>
+  <div class="shhdr">
+    <button class="shbtn" onclick="closeSheet('dwuitleg')">Sluiten</button>
+    <span class="shtitle">Waarom dit drinkvenster</span>
+    <div style="min-width:44px"></div>
+  </div>
+  <div class="shbody" id="dwu-body"></div>
+</div>
 <div class="sheet" id="sheet-vivino" style="height:92svh">
   <div class="shdl"></div>
   <div class="shhdr">
@@ -1909,13 +1936,59 @@ const DW_NAAM = [
   {w:/vintage port|\bvintage\b.*port/i, profiel:[15,40]},
   {w:/tokaj|aszú/i, profiel:[5,30]},
 ];
-function dwNiveauVoorstel(w){
-  for(const n of DW_NAAM) if(n.q && n.w.test(w.naam||'')) return n.q;
-  const p = w.aankoopprijs;
-  if(!p) return 'goed';
-  if(p < 25) return 'eenvoudig';
-  if(p > 80) return 'top';
-  return 'goed';
+/* UITLEG BIJ HET DRINKVENSTER — hoort bij het model in index.html (DW_*, dwProfiel, berekenDrinkvenster).
+   dwUitleg(w) geeft gewone tekst terug; alle getallen komen uit het model zelf, dus uitleg en uitkomst lopen nooit uiteen.
+   Teksten bevatten invoer van Bart (naam, streek): altijd via esc() of textContent tonen. */
+
+/* CORRECTIE: vervangt dwNiveauVoorstel. Riserva, Premier Cru enz. betekent MINSTENS goed;
+   een prijs boven CHF 80 maakt de wijn alsnog top. Eerst bleef zo'n wijn altijd op goed staan. */
+function dwNiveauReden(w){
+  const p=parseFloat(w.aankoopprijs)||0;
+  let label=null;
+  for(const n of DW_NAAM){
+    const m=n.q&&(w.naam||'').match(n.w);
+    if(m){ label={q:n.q,woord:m[0]}; break; }
+  }
+  if(label&&label.q==='top') return {niveau:'top', reden:`"${label.woord}" in de naam`};
+  if(p>80) return {niveau:'top', reden:`meer dan ${CFG.valuta} 80 per fles`};
+  if(label) return {niveau:label.q, reden:`"${label.woord}" in de naam`};
+  if(!p) return {niveau:'goed', reden:'geen prijs ingevuld, dus we gaan uit van een goede wijn'};
+  if(p<25) return {niveau:'eenvoudig', reden:`minder dan ${CFG.valuta} 25 per fles`};
+  return {niveau:'goed', reden:`tussen ${CFG.valuta} 25 en 80 per fles`};
+}
+function dwNiveauVoorstel(w){ return dwNiveauReden(w).niveau; }
+
+function dwEffect(f,zonderJaar){
+  const deel=(x,wat)=>x===1?'':`${wat} ${Math.round(Math.abs(x-1)*100)}% ${x>1?'later':'eerder'}`;
+  return [zonderJaar?'':deel(f.van,'begint'),deel(f.tot,'eindigt')].filter(Boolean).join(', ')||'verandert daardoor niet';
+}
+
+function dwUitleg(w){
+  const b=berekenDrinkvenster(w), prof=dwProfiel(w), q=dwNiveauReden(w);
+  const [v,t]=prof.v, zonderJaar=!w.jaargang;
+  const soort={rood:'rode wijn',wit:'witte wijn',rose:'rosé',mousserend:'mousserende wijn',dessert:'dessertwijn'}[w.kleur]||'wijn';
+  const bron=prof.bron==='soort'?`${soort}, want streek en druif staan niet in de tabel`
+    :prof.bron==='naam'?`${soort} met deze naam`:`${soort}, ${prof.bron}`;
+  const stappen=[];
+  stappen.push({kop:'Uitgangspunt', waarde:`${v}–${t} jaar`, tekst:`${bron[0].toUpperCase()+bron.slice(1)}. Zo lang na de oogst is een goede fles meestal op dronk.`});
+  if(zonderJaar) stappen.push({kop:'Zonder jaargang', waarde:`0–${Math.max(2,Math.round(t*0.3))} jaar`, tekst:'Zo’n wijn is klaar om te drinken als je hem koopt. We tellen vanaf het aankoopjaar.'});
+  stappen.push({kop:'Kwaliteit', waarde:{eenvoudig:'Eenvoudig',goed:'Goed',top:'Top'}[q.niveau], tekst:`Afgeleid: ${q.reden}. Het venster ${dwEffect(DW_Q[q.niveau],zonderJaar)}.`});
+  if(!zonderJaar){
+    const laat=parseInt(w.jaargang)>DW_JAREN_TOT;
+    stappen.push({kop:'Oogstjaar', waarde:{groot:'Groot jaar',normaal:'Gemiddeld',zwak:'Zwak jaar'}[b.jaar],
+      tekst:laat?`De jaargangtabel loopt tot en met ${DW_JAREN_TOT}. ${w.jaargang} telt daarom als gemiddeld.`
+        :b.jaar==='normaal'?`${w.jaargang} staat voor deze wijn niet als groot of zwak jaar in de tabel.`
+        :`${w.jaargang} was hier een ${b.jaar==='groot'?'groot':'zwak'} jaar. Het venster ${dwEffect(DW_J[b.jaar])}.`});
+  }
+  const fm=w.formaat||'standaard';
+  stappen.push({kop:'Fles', waarde:{half:'Halve fles',standaard:'75 cl',magnum:'Magnum',groter:'Groter dan magnum'}[fm],
+    tekst:fm==='standaard'?'De gewone maat, dus geen aanpassing.':`Een ${fm==='half'?'kleine fles rijpt sneller':'grote fles rijpt trager'}. Het venster ${dwEffect(DW_F[fm],zonderJaar)}.`});
+  const heeft=!!(w.drinkenVanaf||w.drinkenTot);
+  const afwijkend=heeft&&(w.drinkenVanaf!==b.van||w.drinkenTot!==b.tot);
+  return {van:b.van, piek:b.piek, tot:b.tot, stappen, afwijkend,
+    uitkomst:`Voorstel: ${b.van}–${b.tot}, op zijn best rond ${b.piek}.`,
+    opmerking:afwijkend?`Bij deze fles staat ${w.drinkenVanaf||'?'}–${w.drinkenTot||'?'}. Dat wijkt af van het voorstel en blijft gewoon staan.`:'',
+    slot:'Dit is een schatting met vuistregels, geen zekerheid. We gaan uit van een koele kelder. Je eigen smaak telt het zwaarst.'};
 }
 const DW_J = {zwak:{van:0.8,tot:0.75}, normaal:{van:1,tot:1}, groot:{van:1.1,tot:1.15}};
 const DW_F = {half:{van:0.8,tot:0.8}, standaard:{van:1,tot:1}, magnum:{van:1.1,tot:1.15}, groter:{van:1.15,tot:1.25}};
@@ -2273,6 +2346,7 @@ function renderWijnDetail(w){
       <div class="dw-kop"><span>Drinkvenster</span><span class="num">${w.drinkenVanaf||'?'} — ${w.drinkenTot||'?'}</span></div>
       ${dwBalkHTML(w.drinkenVanaf,w.drinkenTot)}
       <p style="font-size:17px;line-height:22px">${dwZin(w)}</p>
+      ${dwUitlegHTML(w)}
     </section>`:'';
 
   const noten=(w.proefnotities||[]).slice().reverse().map(x=>`
@@ -2572,6 +2646,7 @@ function jaarKlaar(){
 function updateDWHint(){
   const hint=document.getElementById('dw-hint');
   const w=formWijn();
+  toon('dw-waarom-form',!!w.kleur);
   if(!w.kleur||!w.jaargang){ toon(hint,false); return; }
   const v=berekenDrinkvenster(w);
   const bron=v.profiel==='soort'?kleurLabel(w.kleur).toLowerCase()+'e wijn':v.profiel==='naam'?w.naam:v.profiel;
@@ -4786,6 +4861,43 @@ async function koppelGast(code,info){
   return naam;
 }
 
+
+
+/* ================================================================
+   UITLEG BIJ HET DRINKVENSTER: sheet met de stappen uit dwUitleg(w) en het hele model
+   ================================================================ */
+let dwuWijn=null;
+function dwUitlegHTML(w){ return w.kleur?`<button class="dw-waarom" onclick="openDwUitleg('${w.id}')">Waarom dit drinkvenster</button>`:''; }
+function openDwUitleg(id){
+  const w=id?wijnen.find(x=>x.id===id):formWijn();
+  if(!w||!w.kleur) return;
+  dwuWijn=id?w:{...w,drinkenVanaf:null,drinkenTot:null};
+  renderDwUitleg(false); openSheet('dwuitleg');
+}
+function renderDwUitleg(model){
+  const el=document.getElementById('dwu-body'), w=dwuWijn; if(!el||!w) return;
+  const u=dwUitleg(w);
+  el.innerHTML=`<p class="dwu-uit">${esc(u.uitkomst)}</p>
+    <ol class="dwu-rijen">${u.stappen.map(r=>`<li><span><b>${esc(r.kop)}</b><small>${esc(r.tekst)}</small></span><em>${esc(r.waarde)}</em></li>`).join('')}</ol>
+    ${u.opmerking?`<p class="dwu-eigen">${esc(u.opmerking)}</p>`:''}
+    <p class="dwu-model">${esc(u.slot)}</p>
+    <button class="som-dwknop" onclick="renderDwUitleg(${!model})">${model?'Verberg het model':'Bekijk het hele model'}</button>
+    ${model?dwModelHTML():''}
+    <div class="mb32"></div>`;
+}
+function dwModelHTML(){
+  const tab=(titel,kop,rijen)=>`<div class="dwm-blok"><div class="inst-sub">${esc(titel)}</div><table class="dwm"><thead><tr>${kop.map(k=>`<th>${esc(k)}</th>`).join('')}</tr></thead><tbody>${rijen.map(r=>`<tr>${r.map(c=>`<td>${esc(String(c))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const jr=([v,t])=>`${v}–${t}`;
+  const x=n=>'× '+String(n).replace('.',',');
+  return `<p class="dwu-model" style="margin-top:6px">Uitgangspunt in jaren na de oogst, maal kwaliteit, oogstjaar en fles. Het beste moment ligt op 40% van het venster.</p>
+    ${tab('Streek',['Streek','Soort','Jaren'],DW_STREEK.map(s=>[s.r.join(', '),kleurLabel(s.k),jr(s.v)]))}
+    ${tab('Druif (als de streek onbekend is)',['Druif','Jaren'],Object.entries(DW_DRUIF).map(([d,v])=>[d,jr(v)]))}
+    ${tab('Soort (als streek en druif onbekend zijn)',['Soort','Jaren'],Object.entries(DW_KLEUR).map(([k,v])=>[kleurLabel(k),jr(v)]))}
+    ${tab('Kwaliteit',['Niveau','Begin','Einde'],Object.entries(DW_Q).map(([k,f])=>[k,x(f.van),x(f.tot)]))}
+    ${tab('Oogstjaar',['Soort jaar','Begin','Einde'],Object.entries(DW_J).map(([k,f])=>[k,x(f.van),x(f.tot)]))}
+    ${tab(`Grote en zwakke jaren (tot en met ${DW_JAREN_TOT})`,['Gebied','Groot','Zwak'],DW_JAREN.map(g=>[g.naam,g.groot.join(', ')||'–',g.zwak.join(', ')||'–']))}
+    ${tab('Fles',['Maat','Begin','Einde'],Object.entries(DW_F).map(([k,f])=>[k,x(f.van),x(f.tot)]))}`;
+}
 
 /* ================================================================
    OVERZETTEN UIT VIVINO
