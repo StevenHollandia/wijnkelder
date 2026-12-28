@@ -1078,7 +1078,7 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
 <!-- ============================================================
      WELKOMSTSCHERM
      ============================================================ -->
-<div id="welcome">
+<div id="welcome" style="display:none">
   <div class="w-stars" id="w-stars"></div>
   <svg class="w-zegel" viewBox="0 0 180 180" role="img" aria-label="Zegel van Bart’s Cellar"><circle cx="90" cy="90" r="64" fill="none" stroke="#9C5524" stroke-width="2.2"/><circle cx="90" cy="90" r="45" fill="none" stroke="#9C5524" stroke-width="1"/><path id="zegelRand" d="M37 90 a53 53 0 1 1 106 0 a53 53 0 1 1 -106 0" fill="none"/><text font-family="Inter, sans-serif" font-size="10" font-weight="500" fill="#9C5524"><textPath href="#zegelRand" startOffset="0" textLength="333" lengthAdjust="spacing">· BART’S CELLAR · FLUMSERBERG · SINDS 2026 </textPath></text><path d="M120 0H371Q438 0 484.0 17.5Q530 35 558.0 63.0Q586 91 598.5 126.5Q611 162 611 198Q611 255 586.5 289.0Q562 323 528.0 341.0Q494 359 458.0 365.0Q422 371 400 372V376Q435 376 466.0 389.5Q497 403 520.5 424.5Q544 446 558.0 474.5Q572 503 572 535Q572 563 560.0 592.0Q548 621 523.5 645.0Q499 669 460.5 684.5Q422 700 370 700H120ZM211 44V350H321Q370 350 406.0 337.0Q442 324 465.5 302.0Q489 280 500.5 251.0Q512 222 512 190Q512 155 499.5 128.0Q487 101 466.0 82.0Q445 63 416.5 53.5Q388 44 356 44ZM211 394V656H333Q372 656 399.5 645.0Q427 634 444.5 616.0Q462 598 470.0 575.0Q478 552 478 529Q478 500 466.5 475.0Q455 450 434.5 432.0Q414 414 387.5 404.0Q361 394 331 394Z" transform="translate(73.475 108) scale(0.05 -0.05)" fill="#2B1F18"/></svg>
   <div class="w-xmas" id="w-xmas">Fijne Kerst!</div>
@@ -1091,7 +1091,7 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
 <!-- ============================================================
      APP
      ============================================================ -->
-<div id="app" hidden>
+<div id="app">
   <div class="content" id="main-content">
 
     <!-- TAB: KELDER -->
@@ -5209,11 +5209,10 @@ async function init(){
   if(DEMO){ await vulDemo(); demoOnline=!!(await dbInstelling('demoDelen')); toon('demo-banner',true); }
 
   // Welkomscherm: toon alleen als nog niet getoond
-  const getoond=await dbInstelling('welkomGetoond');
-  if(getoond){
-    document.getElementById('welcome').remove();
-    document.getElementById('app').removeAttribute('hidden');
-  }
+  // Geen welkomstscherm meer: de app opent direct in de kelder
+  document.getElementById('welcome')?.remove();
+  document.getElementById('app').removeAttribute('hidden');
+  if(!(await dbInstelling('welkomGetoond'))) await dbInstelling('welkomGetoond',true);
 
   wijnen=await dbAlleWijnen();
   await vulStartHistorie();
