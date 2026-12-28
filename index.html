@@ -606,6 +606,11 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
 .wdot.rood{background:rgba(180,52,74,.13);color:#B4344A}.wdot.wit{background:rgba(200,175,90,.18);color:#C9B262}
 .wdot.rose{background:rgba(224,163,151,.22);color:#D98C7C}.wdot.mousserend{background:rgba(200,180,120,.18);color:#D4C08C}
 .wdot.dessert{background:rgba(194,132,47,.15);color:#C2842F}
+.wdot.foto{overflow:hidden;background:#EFE7DA}.wdot.foto::after{display:none}
+.wdot.foto img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
+.det-dl dd .was{font-size:14px;color:var(--rook);font-weight:400}
+.aantal-bewaar{display:flex;margin-top:12px;flex-direction:column;align-items:center;gap:2px;padding:10px 0 4px}
+.aantal-bewaar .btn-prim{margin:0;width:100%}
 .wname{font-size:20px;line-height:24px}.wmeta{font-size:14px}
 .wright{flex-direction:row;align-items:center}
 .wcnt{min-width:38px;height:30px;padding:0 10px;border-radius:15px;background:var(--vat);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600}
@@ -1319,9 +1324,9 @@ input,textarea,select{font-size:max(16px,1em)}
 <div class="sheet" id="sheet-detail">
   <div class="shdl"></div>
   <div class="shhdr">
-    <button class="shbtn" onclick="closeSheet('detail')">Sluiten</button>
+    <button class="shbtn" id="det-links" onclick="detailLinks()">Sluiten</button>
     <span class="shtitle" id="detail-sheet-title"></span>
-    <button class="shbtn r bewerk" onclick="editCurrentWine()">Wijzig</button>
+    <button class="shbtn r bewerk" id="det-rechts" onclick="detailRechts()">Wijzig</button>
   </div>
   <div class="shbody" id="detail-body"></div>
 </div>
@@ -1420,11 +1425,11 @@ input,textarea,select{font-size:max(16px,1em)}
         </div>
         <div class="frow">
           <span class="flbl" id="prijs-lbl">Aankoopprijs</span>
-          <input class="finput getal" id="f-buy" type="text" inputmode="decimal" data-soort="bedrag" placeholder="€ per fles" autocomplete="off" oninput="updateDWHint()">
+          <input class="finput getal" id="f-buy" type="text" inputmode="decimal" data-soort="bedrag" placeholder="€ per fles" autocomplete="off" oninput="updateDWHint();volgWaarde()">
         </div>
         <div class="frow alleen-kelder">
           <span class="flbl">Huidige waarde</span>
-          <input class="finput getal" id="f-val" type="text" inputmode="decimal" data-soort="bedrag" placeholder="€ per fles" autocomplete="off">
+          <input class="finput getal" id="f-val" type="text" inputmode="decimal" data-soort="bedrag" placeholder="Zelfde als aankoop" autocomplete="off" oninput="waardeEigen=this.value.trim()!==''" onblur="if(!this.value.trim()){waardeEigen=false;volgWaarde();}">
         </div>
       </div>
     </div>
@@ -1906,6 +1911,8 @@ function wisselWaarde(){
   if(huidigTab==='dw') renderDrinkvenster();
 }
 // Getalvelden: gewone tekstvelden met cijfertoetsenbord, zodat de cursor achteraan kan staan
+let waardeEigen=false;
+function volgWaarde(){ if(waardeEigen) return; const b=document.getElementById('f-buy'), v=document.getElementById('f-val'); if(b&&v) v.value=b.value; }
 function toonGetal(n){ return n==null||n===''?'':String(n).replace('.',','); }
 function leesBedrag(id){ const v=String(document.getElementById(id).value||'').replace(/\s/g,'').replace(',','.'); const x=parseFloat(v); return isNaN(x)||x<0?null:x; }
 document.addEventListener('focusin',e=>{
@@ -2219,6 +2226,7 @@ function openSheet(naam){
 }
 
 function closeSheet(naam){
+  if(naam==='detail') aantalBeslissen();
   const s=document.getElementById('sheet-'+naam);
   s.classList.remove('on');
   openSheets=openSheets.filter(n=>n!==naam);
@@ -2401,7 +2409,7 @@ function wijnRijHTML(w){
       <button class="sact del-a bewerk" onclick="vraagVerwijder(event,'${w.id}')">${ICON_WEG}Verwijder</button>
     </div>
     <div class="wrow-c">
-      <span class="wdot ${w.kleur||''}" aria-hidden="true"></span>
+      ${w.foto?`<span class="wdot foto" aria-hidden="true"><img src="${w.foto}" alt="" loading="lazy" decoding="async"></span>`:`<span class="wdot ${w.kleur||''}" aria-hidden="true"></span>`}
       <span class="winfo">
         <span class="wname">${esc(w.naam)}${w.jaargang?` <span class="jr">${w.jaargang}</span>`:''}${w.verzamel?VZ_SLOT:''}</span>
         <span class="wmeta">${esc(sub)||'&nbsp;'}</span>
@@ -2452,6 +2460,7 @@ function voegSwipeToe(row){
    ================================================================ */
 let detailVanTijdlijn=false;
 function openWijnDetail(id,bron){
+  aantalConcept=null;
   detailVanTijdlijn=bron==='tijdlijn';
   viewWijnId=id;
   const w=wijnen.find(x=>x.id===id);
@@ -2480,7 +2489,12 @@ function dwZin(w){
   }[drinkStatus(w)];
 }
 function renderWijnDetail(w){
-  const n=w.aantal||0;
+  const opgeslagen=w.aantal||0;
+  const nieuw=(aantalConcept&&aantalConcept.id===w.id)?aantalConcept.aantal:opgeslagen;
+  const gewijzigd=nieuw!==opgeslagen;
+  const n=nieuw;
+  document.getElementById('det-links').textContent=gewijzigd?'Annuleer':'Sluiten';
+  document.getElementById('det-rechts').textContent=gewijzigd?'Bewaar':'Wijzig';
   const loc=locLabel(w);
   const kop=w.foto
     ?`<div class="det-kop ecrin foto" style="position:relative"><img src="${w.foto}" alt="Etiket van ${esc(w.naam)}">${loc?`<span class="loc-pil">${esc(loc)}</span>`:''}</div>`
@@ -2494,7 +2508,7 @@ function renderWijnDetail(w){
   const cellen=[
     cel('Gekocht in',w.aankoopjaar||'—'),
     cel('Aankoopprijs',w.aankoopprijs?`${fmtDecimaal(w.aankoopprijs)} <small>per fles</small>`:'—'),
-    w.huidigeWaarde?cel('Huidige waarde',`<span style="color:var(--lgoud)">${fmtDecimaal(w.huidigeWaarde)}</span> <small>per fles</small>`):'',
+    (w.huidigeWaarde||w.aankoopprijs)?cel('Huidige waarde',`<span style="color:var(--lgoud)">${fmtDecimaal(w.huidigeWaarde||w.aankoopprijs)}</span> <small>per fles</small>`):'',
     gem?cel('Beoordeling',`${brilHTML(gem)} <small>${WOORDEN[Math.round(gem)-1]}</small>`):'',
   ].filter(Boolean);
   if(cellen.length%2) cellen.push('<div></div>');
@@ -2521,25 +2535,51 @@ function renderWijnDetail(w){
     </div>
     <dl class="det-dl">
       <div class="vol" style="display:flex;align-items:center;justify-content:space-between">
-        <div><dt>Voorraad</dt><dd>${n} ${n===1?'fles':'flessen'}</dd></div>
+        <div><dt>Voorraad</dt><dd>${n} ${n===1?'fles':'flessen'}${gewijzigd?` <small class="was">was ${opgeslagen}</small>`:''}</dd></div>
         <div class="cnt-ctrl bewerk">
-          <button class="cnt-btn" onclick="updateAantal('${w.id}',-1)" ${n<=0?'disabled':''} aria-label="Eén fles minder">−</button>
-          <button class="cnt-btn" onclick="updateAantal('${w.id}',1)" aria-label="Eén fles erbij">+</button>
+          <button class="cnt-btn" onclick="kiesAantal('${w.id}',-1)" ${n<=0?'disabled':''} aria-label="Eén fles minder">−</button>
+          <button class="cnt-btn" onclick="kiesAantal('${w.id}',1)" aria-label="Eén fles erbij">+</button>
         </div>
       </div>
       ${cellen.join('')}
     </dl>
+    ${gewijzigd?`<div class="aantal-bewaar"><button class="btn-prim" onclick="bewaarAantal()">Bewaar · ${n} ${n===1?'fles':'flessen'}</button><button class="bc-link" onclick="annuleerAantal()">Annuleer</button></div>`:''}
     ${vzRijHTML(w)}
     ${dw}
     ${w.notitie?`<div class="det-note"><b>Notitie</b>${esc(w.notitie)}</div>`:''}
     <div style="height:18px"></div>
-    ${detailVanTijdlijn?'':`<button class="btn-prim" onclick="openFlesSheet(null,'${w.id}')" ${n<=0?'disabled':''}>Fles openen</button>`}
+    ${detailVanTijdlijn||gewijzigd?'':`<button class="btn-prim" onclick="openFlesSheet(null,'${w.id}')" ${n<=0?'disabled':''}>Fles openen</button>`}
     ${noten?`<div class="shdr" style="margin-top:22px"><span>Proefnotities</span><span class="mini">${w.proefnotities.length}</span></div><div>${noten}</div>`:''}
     <div style="height:28px"></div>
     <button class="btn-danger bewerk" onclick="vraagVerwijder(event,'${w.id}')">Wijn verwijderen</button>
     <div class="mb32"></div>`;
 }
 
+// Plus en min kiezen eerst een nieuw aantal; pas "Bewaar" zet het in de kelder (één regel in de tijdlijn)
+let aantalConcept=null;
+function aantalOpen(){ const w=aantalConcept&&wijnen.find(x=>x.id===aantalConcept.id); return !!(w&&aantalConcept.aantal!==(w.aantal||0)); }
+function kiesAantal(id,d){
+  const w=wijnen.find(x=>x.id===id); if(!w) return;
+  const nu=(aantalConcept&&aantalConcept.id===id)?aantalConcept.aantal:(w.aantal||0);
+  aantalConcept={id,aantal:Math.max(0,nu+d)};
+  renderWijnDetail(w);
+}
+function bewaarAantal(){
+  const c=aantalConcept; aantalConcept=null;
+  const w=c&&wijnen.find(x=>x.id===c.id); if(!w) return;
+  const delta=c.aantal-(w.aantal||0);
+  if(delta){ updateAantal(w.id,delta); toast(`Bewaard: ${c.aantal} ${c.aantal===1?'fles':'flessen'}.`); }
+  else renderWijnDetail(w);
+}
+function annuleerAantal(){ aantalConcept=null; const w=wijnen.find(x=>x.id===viewWijnId); if(w) renderWijnDetail(w); }
+// Sluiten met een gewijzigd aantal: even vragen, zodat er nooit stil iets verloren gaat
+function aantalBeslissen(){
+  if(!aantalOpen()){ aantalConcept=null; return; }
+  if(confirm(`Nieuw aantal bewaren?\n${aantalConcept.aantal} ${aantalConcept.aantal===1?'fles':'flessen'} in plaats van ${wijnen.find(x=>x.id===aantalConcept.id).aantal||0}.`)) bewaarAantal();
+  else aantalConcept=null;
+}
+function detailLinks(){ if(aantalOpen()) annuleerAantal(); else closeSheet('detail'); }
+function detailRechts(){ if(aantalOpen()) bewaarAantal(); else editCurrentWine(); }
 async function updateAantal(id,delta){
   const w=wijnen.find(x=>x.id===id); if(!w) return;
   const oud=w.aantal||0;
@@ -2588,7 +2628,9 @@ function openAddSheet(prefill,opt={}){
   document.getElementById('f-vak').value=rv.vak;
   huidigBarcode=w.barcode||'';
   document.getElementById('f-buy').value=toonGetal(w.aankoopprijs);
-  document.getElementById('f-val').value=toonGetal(w.huidigeWaarde);
+  // Huidige waarde volgt de aankoopprijs, tenzij er een eigen waarde staat
+  waardeEigen=!!(w.huidigeWaarde&&w.huidigeWaarde!==w.aankoopprijs);
+  document.getElementById('f-val').value=toonGetal(waardeEigen?w.huidigeWaarde:w.aankoopprijs);
   document.getElementById('f-from').value=w.drinkenVanaf||'';
   document.getElementById('f-until').value=w.drinkenTot||'';
 
@@ -2898,7 +2940,7 @@ async function saveWine(){
     vak: document.getElementById('f-vak').value.trim(),
     locatie: '',
     aankoopprijs: leesBedrag('f-buy')||null,
-    huidigeWaarde: leesBedrag('f-val')||null,
+    huidigeWaarde: leesBedrag('f-val')||leesBedrag('f-buy')||null,
     drinkenVanaf: parseInt(document.getElementById('f-from').value)||null,
     drinkenTot: parseInt(document.getElementById('f-until').value)||null,
     dwHandmatig: !!(dwForm.gewijzigd||oudeWijn?.dwHandmatig),
@@ -3496,7 +3538,7 @@ async function importCSV(evt){
         ...((r.rek||r.vak)?{rek:(r.rek||'').trim(),vak:(r.vak||'').trim()}:splitLocatie(r.locatie)),
         locatie:'',
         aankoopprijs:parseFloat(String(r.aankoopprijs).replace(',','.'))||null,
-        huidigeWaarde:parseFloat(String(r.waarde||r.huidigeWaarde||'').replace(',','.'))||null,
+        huidigeWaarde:parseFloat(String(r.waarde||r.huidigeWaarde||r.aankoopprijs||r.prijs||'').replace(',','.'))||null,
         drinkenVanaf:parseInt(r.drinken_vanaf)||null,
         drinkenTot:parseInt(r.drinken_tot)||null,
         formaat:csvFormaat(r.fles||r.formaat)||bestaand?.formaat||'standaard',
@@ -3645,7 +3687,7 @@ async function renderWensen(){
   }
   el.innerHTML=`<div class="shdr" style="margin-top:16px"><span>Gewenst</span><span class="mini">${wensen.length} ${wensen.length===1?'wens':'wensen'}</span></div>`+
     wensen.map(w=>`<button class="wens-rij" onclick="wensKeuze('${w.id}')">
-      <span class="wdot ${w.kleur||''}" aria-hidden="true"></span>
+      ${w.foto?`<span class="wdot foto" aria-hidden="true"><img src="${w.foto}" alt="" loading="lazy" decoding="async"></span>`:`<span class="wdot ${w.kleur||''}" aria-hidden="true"></span>`}
       <span class="winfo">
         <span class="wname">${esc(w.naam)}${w.jaargang?` <span class="jr">${w.jaargang}</span>`:''}</span>
         <span class="wmeta">${esc([w.wijnhuis,w.regio||w.land].filter(Boolean).join(' · '))||'&nbsp;'}</span>
@@ -3974,7 +4016,8 @@ async function verwerkInbox(code){
   let r; try{ r=await cloudFetch(`k/${code}/inbox`); }catch(e){ return []; }
   const gedaan=new Set((await dbInstelling('verwerkteIds'))||[]);
   const ids=[], namen=[], nieuw=[];
-  const fotoVan=async ref=>{ try{ const x=await fetch(CLOUD_API+`k/${code}/foto/${ref.slice(5)}`,{cache:'no-store'}); return x.ok?await x.text():null; }catch(e){ return null; } };
+  // Lukt het ophalen van een foto niet (geen bereik), dan blijft het bericht staan voor de volgende keer
+  const fotoVan=async ref=>{ const x=await fetch(CLOUD_API+`k/${code}/foto/${ref.slice(5)}`,{cache:'no-store'}); if(x.status===404) return null; if(!x.ok) throw new Error('foto'); return await x.text(); };
   // beoordelingen na de openingen, zodat een fles altijd eerst uit de voorraad gaat
   const berichten=(r.berichten||[]).slice().sort((a,b)=>(a.soort==='beoordeel')-(b.soort==='beoordeel'));
   for(const e of berichten){
@@ -3987,7 +4030,12 @@ async function verwerkInbox(code){
         namen.push((e.door||'Iemand')+': '+w.naam);
         if(w.verzamel) await nieuweMelding({id:e.id,door:e.door||'',naam:w.naam+(w.jaargang?' '+w.jaargang:''),datum:e.datum});
       }
-    } else if(await pasGebeurtenisToe(e,fotoVan)) namen.push((e.door||'Iemand')+' wijzigde de kelder');
+    } else {
+      let ok;
+      try{ ok=await pasGebeurtenisToe(e,fotoVan); }
+      catch(err){ ids.pop(); nieuw.pop(); continue; } // foto niet binnen: later opnieuw
+      if(ok) namen.push((e.door||'Iemand')+' wijzigde de kelder');
+    }
   }
   await onthoudVerwerkt(nieuw);
   if(namen.length){
@@ -4054,14 +4102,14 @@ async function meekijkVernieuw(forceer){
     const mk=await dbInstelling('meekijkcode');
     const data=await cloudFetch(`m/${mk}/kelder`);
     // Foto's: hergebruik wat al op deze telefoon staat, haal alleen nieuwe op
-    const bekend=new Map();
-    for(const x of [...wijnen,...(await dbWensen())]) if(x.fotoRef&&x.foto) bekend.set(x.fotoRef,x.foto);
+    const bekend=new Map(), vorige=new Map();
+    for(const x of [...wijnen,...(await dbWensen())]){ if(x.fotoRef&&x.foto) bekend.set(x.fotoRef,x.foto); if(x.foto) vorige.set(x.id,x); }
     const metFoto=async x=>{
       if(typeof x.foto==='string'&&x.foto.startsWith('foto:')){
         const ref=x.foto;
         if(bekend.has(ref)) return {...x,foto:bekend.get(ref),fotoRef:ref};
         try{ const r=await fetch(CLOUD_API+`m/${mk}/foto/${ref.slice(5)}`,{cache:'no-store'}); if(!r.ok) throw 0; return {...x,foto:await r.text(),fotoRef:ref}; }
-        catch(e){ return {...x,foto:null}; }
+        catch(e){ const v=vorige.get(x.id); return {...x,foto:v?v.foto:null,fotoRef:v?v.fotoRef:undefined}; } // geen bereik: oude foto houden, volgende keer opnieuw
       }
       return x;
     };
@@ -5326,7 +5374,7 @@ async function vivinoZetOver(knop){
     const aankoopjaar=v.datum?new Date(v.datum).getFullYear():jaarNu;
     const w={id:uid(),naam:v.naam,wijnhuis:v.wijnhuis,jaargang:v.jaargang,druiven:v.druiven,druif:v.druiven.join(', '),
       land:v.land,regio:v.regio,kleur:v.kleur,aantal:v.aantal,rek:'',vak:'',locatie:'',aankoopjaar,
-      aankoopprijs:v.prijs,huidigeWaarde:null,drinkenVanaf:null,drinkenTot:null,dwHandmatig:false,formaat:v.formaat,
+      aankoopprijs:v.prijs,huidigeWaarde:v.prijs||null,drinkenVanaf:null,drinkenTot:null,dwHandmatig:false,formaat:v.formaat,
       notitie:'Uit Vivino',foto:null,barcode:'',proefnotities:[],aangemaaktOp:nu.toISOString()};
     if(w.kleur){ try{ const b=berekenDrinkvenster(w); w.drinkenVanaf=b.van; w.drinkenTot=b.tot; }catch(e){} }
     if(v.score||v.notitie) w.proefnotities.push({id:uid(),datum:v.datum||nu.toISOString(),score:Math.max(0,Math.min(5,Math.round((v.score||0)*10)/10)),notitie:v.notitie||'',gelegenheid:'Uit Vivino',beoordeeldOp:nu.toISOString()});
