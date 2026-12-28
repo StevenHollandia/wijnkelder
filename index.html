@@ -1397,7 +1397,7 @@ input,textarea,select{font-size:max(16px,1em)}
       <div class="fgrp">
         <div class="frow">
           <span class="flbl">Flessen</span>
-          <input class="finput" id="f-count" type="number" inputmode="numeric" placeholder="1" min="0" max="999">
+          <input class="finput getal" id="f-count" type="text" inputmode="numeric" data-soort="heel" maxlength="3" placeholder="1" autocomplete="off">
         </div>
         <div class="rekvak">
           <div class="frow">
@@ -1420,11 +1420,11 @@ input,textarea,select{font-size:max(16px,1em)}
         </div>
         <div class="frow">
           <span class="flbl" id="prijs-lbl">Aankoopprijs</span>
-          <input class="finput" id="f-buy" type="number" placeholder="€ per fles" min="0" step="0.01" oninput="updateDWHint()">
+          <input class="finput getal" id="f-buy" type="text" inputmode="decimal" data-soort="bedrag" placeholder="€ per fles" autocomplete="off" oninput="updateDWHint()">
         </div>
         <div class="frow alleen-kelder">
           <span class="flbl">Huidige waarde</span>
-          <input class="finput" id="f-val" type="number" placeholder="€ per fles" min="0" step="0.01">
+          <input class="finput getal" id="f-val" type="text" inputmode="decimal" data-soort="bedrag" placeholder="€ per fles" autocomplete="off">
         </div>
       </div>
     </div>
@@ -1442,11 +1442,11 @@ input,textarea,select{font-size:max(16px,1em)}
         </div>
         <div class="frow alleen-kelder">
           <span class="flbl">Drinken vanaf</span>
-          <input class="finput" id="f-from" type="number" inputmode="numeric" placeholder="Jaar" min="1900" max="2199" oninput="dwZelf()">
+          <input class="finput getal" id="f-from" type="text" inputmode="numeric" data-soort="heel" maxlength="4" placeholder="Jaar" autocomplete="off" oninput="dwZelf()">
         </div>
         <div class="frow alleen-kelder">
           <span class="flbl">Drinken tot</span>
-          <input class="finput" id="f-until" type="number" inputmode="numeric" placeholder="Jaar" min="1900" max="2199" oninput="dwZelf()">
+          <input class="finput getal" id="f-until" type="text" inputmode="numeric" data-soort="heel" maxlength="4" placeholder="Jaar" autocomplete="off" oninput="dwZelf()">
         </div>
       </div>
       <div class="finfo alleen-kelder" id="dw-hint"></div>
@@ -1636,7 +1636,7 @@ input,textarea,select{font-size:max(16px,1em)}
   </div>
   <div class="yr-type">
     <span>Of typ</span>
-    <input type="number" inputmode="numeric" id="jk-typ" placeholder="jaar" oninput="jaarGetypt()">
+    <input type="text" class="getal" inputmode="numeric" data-soort="heel" maxlength="4" id="jk-typ" placeholder="jaar" autocomplete="off" oninput="jaarGetypt()">
   </div>
   <div style="height:16px"></div>
 </div>
@@ -1905,6 +1905,20 @@ function wisselWaarde(){
   if(openSheets.includes('wensen')) renderWensen();
   if(huidigTab==='dw') renderDrinkvenster();
 }
+// Getalvelden: gewone tekstvelden met cijfertoetsenbord, zodat de cursor achteraan kan staan
+function toonGetal(n){ return n==null||n===''?'':String(n).replace('.',','); }
+function leesBedrag(id){ const v=String(document.getElementById(id).value||'').replace(/\s/g,'').replace(',','.'); const x=parseFloat(v); return isNaN(x)||x<0?null:x; }
+document.addEventListener('focusin',e=>{
+  const el=e.target; if(!el.classList||!el.classList.contains('getal')) return;
+  setTimeout(()=>{ try{ const n=el.value.length; el.setSelectionRange(n,n); }catch(_){} },0); // eerste tik: cursor achteraan
+});
+document.addEventListener('input',e=>{
+  const el=e.target; if(!el.classList||!el.classList.contains('getal')) return;
+  const oud=el.value;
+  let v=oud.replace(/\D/g,'');
+  if(el.dataset.soort==='bedrag'){ const t=oud.replace(/\./g,',').replace(/[^\d,]/g,''), i=t.indexOf(','); v=i<0?t:t.slice(0,i+1)+t.slice(i+1).replace(/,/g,'').slice(0,2); } // één komma, hooguit 2 decimalen
+  if(v!==oud){ const pos=Math.max(0,(el.selectionStart||v.length)-(oud.length-v.length)); el.value=v; try{ el.setSelectionRange(pos,pos); }catch(_){} }
+},true);
 function fmt(n){
   if(waardeVerborgen&&n!=null&&n!=='') return VERBORGEN(); return n!=null&&n!==''?CFG.valuta+' '+Number(n).toLocaleString('nl-NL',{minimumFractionDigits:0,maximumFractionDigits:0}):''; }
 function fmtDecimaal(n){ if(n==null||n==='') return ''; if(waardeVerborgen) return VERBORGEN(); const x=Number(n); return CFG.valuta+' '+x.toLocaleString('nl-NL',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2}); }
@@ -2519,8 +2533,8 @@ function openAddSheet(prefill,opt={}){
   document.getElementById('f-rek').value=rv.rek;
   document.getElementById('f-vak').value=rv.vak;
   huidigBarcode=w.barcode||'';
-  document.getElementById('f-buy').value=w.aankoopprijs||'';
-  document.getElementById('f-val').value=w.huidigeWaarde||'';
+  document.getElementById('f-buy').value=toonGetal(w.aankoopprijs);
+  document.getElementById('f-val').value=toonGetal(w.huidigeWaarde);
   document.getElementById('f-from').value=w.drinkenVanaf||'';
   document.getElementById('f-until').value=w.drinkenTot||'';
 
@@ -2797,7 +2811,7 @@ function dwZelf(){ dwForm.handmatig=true; dwForm.gewijzigd=true; updateDWHint();
 function formWijn(){
   return {naam:document.getElementById('f-name').value.trim(), kleur:getSelectedColor(), regio:fs.regio||'', land:fs.land||'',
     druiven:[...fs.druiven], jaargang:fs.jaargang||null, aankoopjaar:fs.aankoopjaar||new Date().getFullYear(),
-    aankoopprijs:parseFloat(document.getElementById('f-buy').value)||null, formaat:fs.formaat||'standaard'};
+    aankoopprijs:leesBedrag('f-buy')||null, formaat:fs.formaat||'standaard'};
 }
 function startMetFoto(){
   openAddSheet(null);
@@ -2829,8 +2843,8 @@ async function saveWine(){
     rek: document.getElementById('f-rek').value.trim(),
     vak: document.getElementById('f-vak').value.trim(),
     locatie: '',
-    aankoopprijs: parseFloat(document.getElementById('f-buy').value)||null,
-    huidigeWaarde: parseFloat(document.getElementById('f-val').value)||null,
+    aankoopprijs: leesBedrag('f-buy')||null,
+    huidigeWaarde: leesBedrag('f-val')||null,
     drinkenVanaf: parseInt(document.getElementById('f-from').value)||null,
     drinkenTot: parseInt(document.getElementById('f-until').value)||null,
     dwHandmatig: !!(dwForm.gewijzigd||oudeWijn?.dwHandmatig),
@@ -3597,7 +3611,7 @@ async function saveWens(naam){
     wijnhuis:document.getElementById('f-winery').value.trim(),
     jaargang:fs.jaargang||null, druiven:[...fs.druiven],
     land:fs.land||'', regio:fs.regio||'', kleur:getSelectedColor(),
-    aankoopprijs:parseFloat(document.getElementById('f-buy').value)||null,
+    aankoopprijs:leesBedrag('f-buy')||null,
     formaat:fs.formaat||'standaard',
     notitie:document.getElementById('f-notitie').value.trim(),
     foto:huidigFoto, aangemaaktOp:oud?.aangemaaktOp||new Date().toISOString(),
