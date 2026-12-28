@@ -2239,14 +2239,66 @@ function setFilter(el,kleur){
   el.classList.add('on'); filterKleur=kleur; renderKelderLijst();
 }
 
+/* ================================================================
+   SLIM ZOEKEN: elk woord apart, over alle velden, met kleine typefouten
+   ================================================================ */
+const ZOEK_SYN={rood:['rood','red','rouge','rosso','tinto'],wit:['wit','white','blanc','bianco'],rose:['rose','rosé','rosado'],
+  mousserend:['mousserend','bubbels','bubbel','champagne','sparkling','schuimwijn'],dessert:['dessert','zoet','sweet','port']};
+const zoekCache=new WeakMap();
+function zoekWoorden(w){
+  const sig=[w.naam,w.wijnhuis,w.regio,w.notitie,w.rek,w.vak,w.kleur,w.formaat,(w.proefnotities||[]).length].join('|');
+  const c=zoekCache.get(w); if(c&&c.sig===sig) return c.d;
+  const maat={half:'half halve',magnum:'magnum',groter:'groot jeroboam'}[w.formaat]||'';
+  const tekst=normaal([w.naam,w.wijnhuis,w.land,w.regio,w.locatie,w.rek?'rek '+w.rek:'',w.vak?'vak '+w.vak:'',w.notitie,
+    w.jaargang||'',...druivenVan(w),...(ZOEK_SYN[w.kleur]||[]),maat,...(w.proefnotities||[]).map(n=>n.notitie)].join(' '));
+  const woorden=[...new Set(tekst.split(/[^a-z0-9]+/).filter(Boolean))];
+  const d={tekst,woorden};
+  zoekCache.set(w,{sig,d});
+  return d;
+}
+// Afstand tussen twee woorden, met omgewisselde letters als één fout (begrensd: stopt bij > max)
+function zoekAfstand(a,b,max){
+  if(Math.abs(a.length-b.length)>max) return max+1;
+  const m=a.length,n=b.length; let p2=null,p1=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){
+    const r=[i]; let laag=i;
+    for(let j=1;j<=n;j++){
+      let v=Math.min(p1[j]+1,r[j-1]+1,p1[j-1]+(a[i-1]===b[j-1]?0:1));
+      if(p2&&i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]) v=Math.min(v,p2[j-2]+1);
+      r.push(v); if(v<laag) laag=v;
+    }
+    if(laag>max) return max+1;
+    p2=p1; p1=r;
+  }
+  return p1[n];
+}
+// 2 = precies (stuk van een woord), 1 = ongeveer (typefout), 0 = niet
+function zoekWoordScore(q,d){
+  if(q.length>=4?d.tekst.includes(q):d.woorden.some(w=>w.startsWith(q))) return 2; // kort woord of getal: begin van een woord
+  if(/\d/.test(q)||q.length<=3) return 0;
+  const max=q.length>=7?2:1;
+  for(const w of d.woorden){
+    if(w.length<4) continue;
+    if(zoekAfstand(q,w,max)<=max) return 1;
+    if(w.length>q.length&&zoekAfstand(q,w.slice(0,q.length),max)<=max) return 1; // begin van een woord, tijdens het typen
+  }
+  return 0;
+}
+function zoekScore(w,woorden){
+  const d=zoekWoorden(w); let som=0, precies=true;
+  for(const q of woorden){ const s=zoekWoordScore(q,d); if(!s) return 0; if(s<2) precies=false; som+=s; }
+  return precies?1000+som:som;
+}
+function zoekTermen(){ return normaal(zoekQ).split(/[^a-z0-9]+/).filter(Boolean); }
+let zoekScores=new Map();
 function gefilterd(){
+  zoekScores=new Map();
+  const termen=zoekQ?zoekTermen():[];
   return wijnen.filter(w=>{
     if(filterKleur && w.kleur!==filterKleur) return false;
-    if(!zoekQ) return true;
-    const q=normaal(zoekQ);
-    const velden=[w.naam,w.wijnhuis,w.land,w.regio,w.locatie,w.notitie,String(w.jaargang||''),
-      ...druivenVan(w),...(w.proefnotities||[]).map(n=>n.notitie)];
-    return velden.some(v=>normaal(v).includes(q));
+    if(!termen.length) return true;
+    const sc=zoekScore(w,termen); if(sc) zoekScores.set(w.id,sc);
+    return sc>0;
   });
 }
 
@@ -2325,7 +2377,9 @@ function renderKelderLijst(){
     return;
   }
   const volgorde={rood:0,wit:1,rose:2,mousserend:3,dessert:4};
-  lijst.sort((a,b)=>((b.aantal||0)>0)-((a.aantal||0)>0) || (volgorde[a.kleur]??9)-(volgorde[b.kleur]??9) || a.naam.localeCompare(b.naam,'nl'));
+  // Bij zoeken: precieze treffers eerst, daarna wat erop lijkt (typefouten)
+  const zs=w=>zoekQ?(zoekScores.get(w.id)>=1000?1:0):0;
+  lijst.sort((a,b)=>((b.aantal||0)>0)-((a.aantal||0)>0) || zs(b)-zs(a) || (volgorde[a.kleur]??9)-(volgorde[b.kleur]??9) || a.naam.localeCompare(b.naam,'nl'));
   const vol=lijst.filter(w=>(w.aantal||0)>0), op=lijst.filter(w=>!(w.aantal||0));
   const kop=(t,n)=>`<div class="shdr"${t==='Op'?' style="margin-top:22px"':''}><span>${t}</span><span class="mini">${n} ${n===1?'wijn':'wijnen'}</span></div>`;
   document.getElementById('lk-titel').textContent=zoekQ?'Gevonden':'In de kelder';
