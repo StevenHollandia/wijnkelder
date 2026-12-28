@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Bart's Cellar">
@@ -1121,6 +1121,10 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
 .nd-leeg{padding:44px 20px 10px;text-align:center}
 .nd-leeg h2{font-family:var(--f-disp);font-weight:400;font-size:25px;line-height:32px;margin-top:26px}
 .nd-leeg p{max-width:270px;margin:10px auto 0;font-size:17px;line-height:25px;color:var(--rook)}
+
+/* Geen zoom bij dubbeltikken (vegen en knijpen blijven werken); invoervelden minstens 16px zodat iOS niet inzoomt */
+html,body,#app,.content,.sheet,.shbody,#kluis,#uitnodiging{touch-action:manipulation}
+input,textarea,select{font-size:max(16px,1em)}
 </style>
 <style id="toegang-stijl-2"></style>
 </head>
