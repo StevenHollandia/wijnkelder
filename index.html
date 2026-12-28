@@ -1070,6 +1070,10 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
 .dwu-rijen em{flex:none;font-style:normal;font-size:13px;color:var(--goud);text-align:right;max-width:44%}
 .dwu-uit{font-size:15px;margin:10px 0 8px;color:var(--perk)}
 .dwu-model{font-size:13px;line-height:1.45;color:var(--rook)}
+
+.oog{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;margin:-8px 0 -8px 2px;vertical-align:middle;color:#F6E2CB;border-radius:16px}
+.oog svg{width:18px;height:18px}
+.top-pijl{color:var(--goud);font-size:20px;margin-left:2px}
 </style>
 <style id="toegang-stijl-2"></style>
 </head>
@@ -1127,7 +1131,7 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
       <section id="summary-card" class="ecrin summary" style="display:none" aria-label="Totale waarde">
         <div class="sum-top">
           <div>
-            <div class="sum-lbl">Totale waarde</div>
+            <div class="sum-lbl">Totale waarde <button class="oog" id="oog-knop" onclick="event.stopPropagation();wisselWaarde()" aria-label="Bedragen verbergen"></button></div>
             <div class="sum-big" id="sum-value">€ 0</div>
           </div>
           <button class="sum-link" onclick="openStatsSheet('stats')">Statistieken ›</button>
@@ -1821,8 +1825,29 @@ function dbInstelling(sleutel,waarde){
    ================================================================ */
 function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2); }
 function esc(s){ const d=document.createElement('div');d.textContent=s||'';return d.innerHTML; }
-function fmt(n){ return n!=null&&n!==''?CFG.valuta+' '+Number(n).toLocaleString('nl-NL',{minimumFractionDigits:0,maximumFractionDigits:0}):''; }
-function fmtDecimaal(n){ if(n==null||n==='') return ''; const x=Number(n); return CFG.valuta+' '+x.toLocaleString('nl-NL',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2}); }
+// Oogje: bedragen verbergen als je de app aan anderen laat zien (onthouden op deze telefoon)
+let waardeVerborgen=(()=>{ try{ return localStorage.getItem('bcVerborgen')==='1'; }catch(e){ return false; } })();
+const VERBORGEN=()=>CFG.valuta+' ••••';
+const OOG_OPEN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+const OOG_DICHT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 20L20 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+function zetOog(){
+  const k=document.getElementById('oog-knop'); if(!k) return;
+  k.innerHTML=waardeVerborgen?OOG_DICHT:OOG_OPEN;
+  k.setAttribute('aria-label',waardeVerborgen?'Bedragen tonen':'Bedragen verbergen');
+  document.body.classList.toggle('waarde-verborgen',waardeVerborgen);
+}
+function wisselWaarde(){
+  waardeVerborgen=!waardeVerborgen;
+  try{ localStorage.setItem('bcVerborgen',waardeVerborgen?'1':'0'); }catch(e){}
+  zetOog(); renderKelderTab();
+  if(openSheets.includes('detail')&&viewWijnId){ const w=wijnen.find(x=>x.id===viewWijnId); if(w) renderWijnDetail(w); }
+  if(openSheets.includes('stats')) renderStatsBody();
+  if(openSheets.includes('wensen')) renderWensen();
+  if(huidigTab==='dw') renderDrinkvenster();
+}
+function fmt(n){
+  if(waardeVerborgen&&n!=null&&n!=='') return VERBORGEN(); return n!=null&&n!==''?CFG.valuta+' '+Number(n).toLocaleString('nl-NL',{minimumFractionDigits:0,maximumFractionDigits:0}):''; }
+function fmtDecimaal(n){ if(n==null||n==='') return ''; if(waardeVerborgen) return VERBORGEN(); const x=Number(n); return CFG.valuta+' '+x.toLocaleString('nl-NL',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2}); }
 function fmtDatum(iso){ if(!iso)return ''; const d=new Date(iso); return d.toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'}); }
 function fmtKort(iso){ if(!iso)return ''; const d=new Date(iso); return d.toLocaleDateString('nl-NL',{day:'numeric',month:'short',year:'numeric'}); }
 const WOORDEN=['Matig','Aardig','Goed','Uitstekend','Onvergetelijk'];
@@ -2112,9 +2137,11 @@ function toggleZoek(){
 function openSheet(naam){
   const s=document.getElementById('sheet-'+naam);
   const bd=document.getElementById('backdrop');
+  openSheets=openSheets.filter(n=>n!==naam);
+  openSheets.push(naam);
+  s.style.zIndex=201+openSheets.length; // laatst geopende blad ligt bovenop (bijv. wijn vanuit statistieken)
   s.classList.add('on');
   bd.classList.add('on');
-  openSheets.push(naam);
 }
 
 function closeSheet(naam){
@@ -2165,7 +2192,8 @@ function renderSummary(){
   const nu=inKelder.filter(w=>['perfect','bijna'].includes(drinkStatus(w))).length;
   toon('summary-card', wijnen.length>0);
   document.getElementById('sum-bottles').textContent=totaal;
-  document.getElementById('sum-value').textContent=fmt(waarde)||CFG.valuta+' 0';
+  document.getElementById('sum-value').textContent=waardeVerborgen?VERBORGEN():(fmt(waarde)||CFG.valuta+' 0');
+  zetOog();
   document.getElementById('sum-wines').textContent=inKelder.length;
   document.getElementById('sum-nu').textContent=nu;
 }
@@ -3131,7 +3159,7 @@ async function renderStatsBody(){
     ${blok('druif','Flessen per druif',perDruif)}
     ${waardeLand.length?blok('wland','Waarde per land',waardeLand,fmt):''}
     ${blok('jg','Jaargangen',perJaargang.sort((a,b)=>a[0].localeCompare(b[0])).reverse())}
-    ${duurste.length?kaart('Meest waardevol',duurste.map((w,i)=>`<div class="top-row" onclick="openWijnDetail('${w.id}')"><span class="top-rank">#${i+1}</span><div class="top-info"><div class="top-nm">${esc(w.naam)}</div><div class="top-meta">${[w.jaargang,w.land].filter(Boolean).join(' · ')||'&nbsp;'}</div></div><span style="font-weight:600">${fmt(w.huidigeWaarde||w.aankoopprijs)}</span></div>`).join('')):''}
+    ${duurste.length?kaart('Meest waardevol',duurste.map((w,i)=>`<div class="top-row" onclick="openWijnDetail('${w.id}')"><span class="top-rank">#${i+1}</span><div class="top-info"><div class="top-nm">${esc(w.naam)}</div><div class="top-meta">${[w.jaargang,w.land].filter(Boolean).join(' · ')||'&nbsp;'}</div></div><span style="font-weight:600">${fmt(w.huidigeWaarde||w.aankoopprijs)}</span><span class="top-pijl" aria-hidden="true">›</span></div>`).join('')):''}
     ${beoordeeld.length?kaart('Best beoordeeld',beoordeeld.map(({w,gem,n},i)=>`<div class="top-row" onclick="openWijnDetail('${w.id}')"><span class="top-rank">#${i+1}</span><div class="top-info"><div class="top-nm">${esc(w.naam)}</div><div class="top-meta">${[w.wijnhuis,w.jaargang].filter(Boolean).join(' · ')||'&nbsp;'}</div></div><span style="display:flex;align-items:center;gap:6px">${brilHTML(gem)}<span class="mini">(${n})</span></span></div>`).join('')):''}
     <div style="height:32px"></div>`;
 }
@@ -4074,7 +4102,7 @@ function brilHTML(n){
 }
 const VZ_SLOT='<svg class="vz-slot" viewBox="0 0 22 26" aria-label="Verzamelfles"><path d="M5 11V7a6 6 0 0 1 12 0v4" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="2" y="11" width="18" height="14" rx="4" fill="currentColor"/></svg>';
 function prijsNiveau(w){ const p=w.huidigeWaarde||w.aankoopprijs||0; if(!p) return 0; return p<25?1:p<60?2:p<120?3:4; }
-function prijsHTML(w){ const n=prijsNiveau(w); if(!n) return ''; return `<span class="prijsn" aria-label="Prijsniveau ${n} van 4"><em>${CFG.valuta}</em>${[1,2,3,4].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`; }
+function prijsHTML(w){ const n=prijsNiveau(w); if(!n||waardeVerborgen) return ''; return `<span class="prijsn" aria-label="Prijsniveau ${n} van 4"><em>${CFG.valuta}</em>${[1,2,3,4].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`; }
 function vzRijHTML(w){
   if(isMeekijk) return w.verzamel?`<p class="vz-uitleg">${VZ_SLOT} Dit is een verzamelfles van Bart. Open je hem toch, dan krijgt Bart een melding.</p>`:'';
   return `<button class="vz-rij" onclick="zetVerzamel('${w.id}')"><span><b>Verzamelfles</b><small>${w.verzamel?'De sommelier raadt hem niet aan, en voor het openen vraagt de app het eerst.':'Bewaren voor later: de sommelier slaat hem over.'}</small></span><span class="vz-sw ${w.verzamel?'on':''}" role="switch" aria-checked="${!!w.verzamel}"></span></button>`;
