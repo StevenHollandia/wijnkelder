@@ -612,6 +612,7 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
 .aantal-bewaar{display:flex;margin-top:12px;flex-direction:column;align-items:center;gap:2px;padding:10px 0 4px}
 .aantal-bewaar .btn-prim{margin:0;width:100%}
 .aantal-rij{justify-content:space-between}
+.nd-eerste-top,.nd-eerste .nd-reden{cursor:pointer}
 .aantal-rij .cnt-ctrl{gap:4px}
 .aantal-rij #f-count{width:56px;flex:none;text-align:center;font-size:22px;font-weight:600}
 .wname{font-size:20px;line-height:24px}.wmeta{font-size:14px}
@@ -4546,7 +4547,7 @@ function renderSommelier(){
   const sub=[w.regio||w.land,locLabel(w),`${w.aantal} ${w.aantal===1?'fles':'flessen'}`].filter(Boolean).join(' · ');
   html+=`<div class="som-advies">
     <div class="som-lbl">Mijn advies voor vanavond</div>
-    <div class="som-naam">${esc(w.naam)}${w.jaargang?` <span class="jr">${w.jaargang}</span>`:''}</div>
+    <div class="som-naam" onclick="openWijnDetail('${w.id}')" style="cursor:pointer">${esc(w.naam)}${w.jaargang?` <span class="jr">${w.jaargang}</span>`:''}</div>
     <div class="som-sub">${esc(sub)}${prijsHTML(w)}</div>
     <div class="som-uitleg">${esc(somWaarom(w))}</div>
     <div class="som-knoppen"><button class="som-open" onclick="openFlesSheet(event,'${w.id}')">Open deze fles</button><button class="som-meer" onclick="openWijnDetail('${w.id}')">Bekijk</button></div>
@@ -5180,8 +5181,8 @@ function renderNuDrinken(){
       const g=ndGroep(eerste,J);
       const reden=['Het beste moment is net voorbij. Maak deze nu op.','Drink deze dit jaar, daarna gaat hij achteruit.','Drink deze uiterlijk volgend jaar.'][g]||(eerste.drinkenTot?`Nu lekker, en nog goed tot en met ${eerste.drinkenTot}.`:'Nu lekker, en er is geen haast.');
       const plek=[fl(eerste.aantal),locLabel(eerste)].filter(Boolean).join(' · ');
-      html+=`<section class="nd-eerste"><div class="nd-eerste-top">${ndBeeld(eerste,true)}<div><p class="nd-lbl">Als eerste openen</p><h2>${esc(eerste.naam)}${eerste.jaargang?` <span class="nd-jr">${eerste.jaargang}</span>`:''}</h2><p class="nd-sub">${esc(eerste.wijnhuis||'')}${eerste.wijnhuis?'<br>':''}${esc(plek)}</p></div></div>
-        <p class="nd-reden">${esc(reden)}</p><button class="btn-prim" onclick="openFlesSheet(event,'${eerste.id}')">Fles openen</button></section>`;
+      html+=`<section class="nd-eerste"><div class="nd-eerste-top" role="button" tabindex="0" onclick="openWijnDetail('${eerste.id}')">${ndBeeld(eerste,true)}<div><p class="nd-lbl">Als eerste openen</p><h2>${esc(eerste.naam)}${eerste.jaargang?` <span class="nd-jr">${eerste.jaargang}</span>`:''}</h2><p class="nd-sub">${esc(eerste.wijnhuis||'')}${eerste.wijnhuis?'<br>':''}${esc(plek)}</p></div></div>
+        <p class="nd-reden" onclick="openWijnDetail('${eerste.id}')">${esc(reden)}</p><button class="btn-prim" onclick="openFlesSheet(event,'${eerste.id}')">Fles openen</button></section>`;
     }
     ND_TITELS.forEach((titel,i)=>{
       const alle=nu.filter(w=>ndGroep(w,J)===i), rest=alle.filter(w=>w!==eerste);
