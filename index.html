@@ -1074,6 +1074,53 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
 .oog{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;margin:-8px 0 -8px 2px;vertical-align:middle;color:#F6E2CB;border-radius:16px}
 .oog svg{width:18px;height:18px}
 .top-pijl{color:var(--goud);font-size:20px;margin-left:2px}
+
+/* nu drinken */
+.sum-knop{text-align:left;color:inherit;font:inherit;display:flex;flex-direction:column}
+.nd-titel{font-family:var(--f-disp);font-weight:400;font-size:38px;line-height:44px;margin:0 2px}
+.nd-telling{font-size:17px;color:var(--rook);margin:4px 2px 0}
+.nd-chips{display:flex;gap:8px;margin:16px -20px 0 0;padding-right:20px;overflow-x:auto;scrollbar-width:none}
+.nd-chips::-webkit-scrollbar{display:none}
+.nd-chips button{flex:none;height:44px;padding:0 17px;border-radius:22px;background:var(--vat);font-size:16px;color:var(--perk)}
+.nd-chips button.on{background:var(--perk);color:#FBF8F2}
+.nd-eerste{background:var(--kaart);border-radius:24px;box-shadow:var(--zacht);padding:16px;margin-top:18px}
+.nd-eerste-top{display:flex;gap:16px}
+.nd-eerste-top>div{flex:1;min-width:0;align-self:center}
+.nd-lbl{font-size:15px;font-weight:600;color:var(--goud)}
+.nd-eerste h2{font-family:var(--f-disp);font-weight:400;font-size:23px;line-height:28px;margin:6px 0 0}
+.nd-reden{font-size:17px;line-height:24px;margin:14px 0}
+.nd-jr{color:var(--rook)}
+.nd-beeld{flex:none;width:64px;min-height:92px;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#E9E0D2}
+.nd-beeld.groot{width:92px;min-height:148px;border-radius:16px}
+.nd-beeld img{width:100%;height:100%;object-fit:cover;display:block;min-height:inherit}
+.nd-kop{display:flex;justify-content:space-between;align-items:baseline;padding:0 4px 9px;margin-top:26px}
+.nd-kop h2{font-family:var(--f-disp);font-weight:400;font-size:21px;line-height:26px}
+.nd-kop span{font-size:15px;color:var(--rook)}
+.nd-lijst{background:var(--kaart);border-radius:22px;box-shadow:var(--zacht);overflow:hidden}
+.nd-rij{display:flex;gap:14px;width:100%;text-align:left;padding:12px 14px 12px 12px}
+.nd-rij+.nd-rij{border-top:1px solid var(--lijn2)}
+.nd-info{flex:1;min-width:0;align-self:center;display:flex;flex-direction:column}
+.nd-top{display:flex;gap:8px}
+.nd-naam{flex:1;min-width:0;font-family:var(--f-disp);font-size:18px;line-height:23px;color:var(--perk)}
+.nd-aantal{flex:none;align-self:flex-start;min-width:26px;height:28px;padding:0 9px;border-radius:14px;background:var(--vat);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600}
+.nd-sub{display:block;margin-top:2px;font-size:15px;line-height:20px;color:var(--rook)}
+.nd-onder{display:flex;align-items:center;gap:12px;margin-top:8px}
+.nd-tot{flex:none;white-space:nowrap;font-size:15px;font-variant-numeric:tabular-nums}
+.nd-balk{position:relative;display:block;flex:1;height:12px}
+.nd-balk i{position:absolute;left:0;right:0;top:4px;height:4px;border-radius:2px;background:var(--vat)}
+.nd-balk b{position:absolute;top:4px;height:4px;border-radius:2px;background:#D9B48F}
+.nd-balk b.v{background:var(--goud)}
+.nd-balk em{position:absolute;top:0;width:2px;height:12px;border-radius:1px;background:var(--perk)}
+.nd-meer{width:100%;height:50px;border-top:1px solid var(--lijn2);font-size:16px;color:var(--goud)}
+.nd-over{margin-top:26px;border-radius:22px;background:var(--vat);overflow:hidden}
+.nd-over-kop{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:12px 16px;text-align:left}
+.nd-over-kop span{flex:1;display:flex;flex-direction:column}
+.nd-over-kop b{font-family:var(--f-disp);font-weight:400;font-size:19px}
+.nd-over-kop small{font-size:15px;color:#5F5146;margin-top:2px}
+.nd-over .nd-lijst{margin:0 6px 6px;box-shadow:none}
+.nd-leeg{padding:44px 20px 10px;text-align:center}
+.nd-leeg h2{font-family:var(--f-disp);font-weight:400;font-size:25px;line-height:32px;margin-top:26px}
+.nd-leeg p{max-width:270px;margin:10px auto 0;font-size:17px;line-height:25px;color:var(--rook)}
 </style>
 <style id="toegang-stijl-2"></style>
 </head>
@@ -1139,7 +1186,7 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
         <div class="sum-row">
           <div class="sum-s"><span class="sum-v" id="sum-bottles">0</span><span class="sum-l">Flessen</span></div>
           <div class="sum-s"><span class="sum-v" id="sum-wines">0</span><span class="sum-l">Wijnen</span></div>
-          <div class="sum-s"><span class="sum-v" id="sum-nu">0</span><span class="sum-l">Nu drinken</span></div>
+          <button class="sum-s sum-knop" onclick="openNuDrinken()" aria-label="Nu drinken: bekijk wat je als eerste opent"><span class="sum-v" id="sum-nu">0</span><span class="sum-l">Nu drinken ›</span></button>
         </div>
       </section>
       <button class="wensregel" onclick="openWensen()" id="wensregel" hidden>
@@ -1501,6 +1548,15 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
   <div class="shbody" id="inst-body"></div>
 </div>
 <div id="uitnodiging" role="dialog" aria-label="Uitnodiging"></div>
+<div class="sheet" id="sheet-nudrinken" style="height:96svh">
+  <div class="shdl"></div>
+  <div class="shhdr">
+    <button class="shbtn" onclick="closeSheet('nudrinken')">‹ Kelder</button>
+    <span class="shtitle"></span>
+    <div style="min-width:44px"></div>
+  </div>
+  <div class="shbody" id="nd-body-wrap"><h1 class="nd-titel">Nu drinken</h1><div id="nd-body"></div></div>
+</div>
 <div class="sheet" id="sheet-dwuitleg" style="height:88svh">
   <div class="shdl"></div>
   <div class="shhdr">
@@ -2183,13 +2239,14 @@ function renderKelderTab(){
   renderSummary();
   renderKelderLijst();
   checkBackupBanner();
+  if(openSheets.includes('nudrinken')) renderNuDrinken();
 }
 
 function renderSummary(){
   const inKelder=wijnen.filter(w=>(w.aantal||0)>0);
   const totaal=inKelder.reduce((s,w)=>s+(w.aantal||0),0);
   const waarde=inKelder.reduce((s,w)=>s+((w.aantal||0)*(w.huidigeWaarde||w.aankoopprijs||0)),0);
-  const nu=inKelder.filter(w=>['perfect','bijna'].includes(drinkStatus(w))).length;
+  const nu=nuDrinken('').nu.length;
   toon('summary-card', wijnen.length>0);
   document.getElementById('sum-bottles').textContent=totaal;
   document.getElementById('sum-value').textContent=waardeVerborgen?VERBORGEN():(fmt(waarde)||CFG.valuta+' 0');
@@ -4925,6 +4982,86 @@ function dwModelHTML(){
     ${tab('Oogstjaar',['Soort jaar','Begin','Einde'],Object.entries(DW_J).map(([k,f])=>[k,x(f.van),x(f.tot)]))}
     ${tab(`Grote en zwakke jaren (tot en met ${DW_JAREN_TOT})`,['Gebied','Groot','Zwak'],DW_JAREN.map(g=>[g.naam,g.groot.join(', ')||'–',g.zwak.join(', ')||'–']))}
     ${tab('Fles',['Maat','Begin','Einde'],Object.entries(DW_F).map(([k,f])=>[k,x(f.van),x(f.tot)]))}`;
+}
+
+
+/* ================================================================
+   NU DRINKEN: overzicht van wat op dronk is, op volgorde van haast (alleen lezen)
+   ================================================================ */
+// Voorstel (nog niet door Steven bevestigd): wijnen waarvan het laatste jaar vorig jaar was,
+// staan bovenaan als "Nu echt opmaken". Zet op false om dat terug te draaien.
+const NUDRINK_JAARWISSEL=true;
+const ND_STIP={rood:'#B4344A',wit:'#C9B262',rose:'#D98C7C',mousserend:'#D4C08C',dessert:'#C2842F'};
+const ND_GLAS={rood:'#4A2A26',wit:'#A9A05C',rose:'#DDA092',mousserend:'#5E6A48',dessert:'#B98238'};
+const ND_CAPS={rood:'#7E2434',wit:'#7F7738',rose:'#B9705F',mousserend:'#C2A25A',dessert:'#6E3514'};
+const ND_VLAK={rood:'#F0E1DB',wit:'#F0EAD3',rose:'#F6E4DD',mousserend:'#EFE9D8',dessert:'#F3E5CF'};
+const ND_SOORT={rood:'Rood',wit:'Wit',rose:'Rosé',mousserend:'Bubbels',dessert:'Zoet'};
+let ndSoort='', ndOpen=false, ndAlles=false;
+// Eén functie voor teller en scherm, zodat ze nooit verschillen
+function nuDrinken(soort){
+  const J=new Date().getFullYear();
+  const heeft=w=>(w.aantal||0)>0&&(w.drinkenVanaf||w.drinkenTot)&&(!soort||w.kleur===soort);
+  const lijst=wijnen.filter(heeft);
+  const tot=w=>w.drinkenTot?+w.drinkenTot:Infinity;
+  const haast=(a,b)=>tot(a)-tot(b)||(b.aantal||0)-(a.aantal||0);
+  const grens=NUDRINK_JAARWISSEL?J-1:J;
+  const nu=lijst.filter(w=>(!w.drinkenVanaf||+w.drinkenVanaf<=J)&&tot(w)>=grens).sort(haast);
+  const over=lijst.filter(w=>tot(w)<grens).sort(haast);
+  const straks=lijst.filter(w=>w.drinkenVanaf&&+w.drinkenVanaf>J).sort((a,b)=>a.drinkenVanaf-b.drinkenVanaf);
+  return {nu,over,straks,J};
+}
+function ndGroep(w,J){ const t=w.drinkenTot?+w.drinkenTot:Infinity; return t<J?0:t===J?1:t===J+1?2:t<=J+3?3:4; }
+const ND_TITELS=['Nu echt opmaken','Dit jaar nog','Volgend jaar op','Binnen 2 tot 3 jaar','Geen haast'];
+function ndFles(k,w,h){ return `<svg width="${w}" height="${h}" viewBox="0 0 40 120" aria-hidden="true"><path d="M15 6h10v29c0 9 9 11 9 23v55a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V58c0-12 9-14 9-23z" fill="${ND_GLAS[k]||'#7C6C5E'}"/><path d="M14.5 3.5a1.5 1.5 0 0 1 1.5-1.5h8a1.5 1.5 0 0 1 1.5 1.5V25h-11z" fill="${ND_CAPS[k]||'#9C5524'}"/><rect x="6" y="66" width="28" height="32" fill="#FBF8F2"/><path d="M11 74h18M14 80h12M16 91h8" stroke="#9C5524" stroke-width="1.2" fill="none"/></svg>`; }
+function ndBeeld(w,groot){
+  if(w.foto) return `<span class="nd-beeld${groot?' groot':''}"><img src="${w.foto}" alt=""></span>`;
+  return `<span class="nd-beeld${groot?' groot':''}" style="background:${ND_VLAK[w.kleur]||'#E9E0D2'}">${groot?ndFles(w.kleur,41,123):ndFles(w.kleur,25,74)}</span>`;
+}
+function ndSub(w){ const maat={half:'halve fles',magnum:'magnum',groter:'grote fles'}[w.formaat]||''; return [w.wijnhuis,maat,locLabel(w)].filter(Boolean).join(' · '); }
+function ndBalk(w,J){
+  const VAN=J-9, TOT=J+13, pct=x=>100*(Math.min(TOT,Math.max(VAN,x))-VAN)/(TOT-VAN);
+  const v=w.drinkenVanaf?+w.drinkenVanaf:VAN, t=w.drinkenTot?+w.drinkenTot:TOT, nu=pct(J+.99);
+  const l1=pct(v), eind=pct(t+1), l2=Math.max(l1,nu);
+  return `<span class="nd-balk" aria-hidden="true"><i></i><b style="left:${l1}%;width:${Math.max(0,Math.min(eind,nu)-l1)}%"></b><b class="v" style="left:${l2}%;width:${Math.max(0,eind-l2)}%"></b><em style="left:calc(${nu}% - 1px)"></em></span>`;
+}
+function ndRij(w,J,i){
+  return `<button class="nd-rij" onclick="openWijnDetail('${w.id}')">${ndBeeld(w)}
+    <span class="nd-info"><span class="nd-top"><span class="nd-naam">${esc(w.naam)}${w.jaargang?` <span class="nd-jr">${w.jaargang}</span>`:''}${w.verzamel?VZ_SLOT:''}</span><span class="nd-aantal" aria-label="${w.aantal} ${w.aantal===1?'fles':'flessen'}">× ${w.aantal}</span></span>
+    ${ndSub(w)?`<span class="nd-sub">${esc(ndSub(w))}</span>`:''}
+    <span class="nd-onder"><span class="nd-tot">${w.drinkenTot?'Drinken tot '+w.drinkenTot:'Geen haast'}</span>${ndBalk(w,J)}</span></span></button>`;
+}
+function openNuDrinken(){ ndSoort=''; ndOpen=false; ndAlles=false; renderNuDrinken(); openSheet('nudrinken'); document.getElementById('nd-body').scrollTop=0; }
+function renderNuDrinken(){
+  const el=document.getElementById('nd-body'); if(!el) return;
+  const alleNu=nuDrinken('').nu, {nu,over,straks,J}=nuDrinken(ndSoort);
+  const fl=n=>n+(n===1?' fles':' flessen'), wn=n=>n+(n===1?' wijn':' wijnen');
+  const som=l=>l.reduce((s,w)=>s+(w.aantal||0),0);
+  const chips=['','rood','wit','rose','mousserend','dessert'].map(k=>`<button class="${ndSoort===k?'on':''}" onclick="ndSoort='${k}';ndAlles=false;renderNuDrinken()">${ND_SOORT[k]||'Alles'}</button>`).join('');
+  let html=`<p class="nd-telling">${wn(nu.length)} · ${fl(som(nu))}</p><div class="nd-chips" role="group" aria-label="Filter op soort">${chips}</div>`;
+  if(!nu.length){
+    const heel=!alleNu.length;
+    html+=`<section class="nd-leeg">${ndFles('',46,138).replace(/fill="#7C6C5E"/,'fill="none" stroke="#9C5524" stroke-width="1.1"')}<h2>Er is nu niets dat haast heeft</h2><p>${heel?'Geen van je wijnen hoeft nu open. Rustig laten liggen.':'In deze soort ligt niets dat je nu moet openen.'}</p></section>`;
+    if(straks.length) html+=`<div class="nd-kop"><h2>Straks aan de beurt</h2><span>${wn(straks.length)}</span></div><div class="nd-lijst">${straks.slice(0,5).map((w,i)=>ndRij(w,J,i).replace(/Drinken tot \d+|Geen haast/,'Op dronk vanaf '+w.drinkenVanaf)).join('')}</div>`;
+  } else {
+    const eerste=nu.find(w=>!w.verzamel);
+    if(eerste){
+      const g=ndGroep(eerste,J);
+      const reden=['Het beste moment is net voorbij. Maak deze nu op.','Drink deze dit jaar, daarna gaat hij achteruit.','Drink deze uiterlijk volgend jaar.'][g]||(eerste.drinkenTot?`Nu lekker, en nog goed tot en met ${eerste.drinkenTot}.`:'Nu lekker, en er is geen haast.');
+      const plek=[fl(eerste.aantal),locLabel(eerste)].filter(Boolean).join(' · ');
+      html+=`<section class="nd-eerste"><div class="nd-eerste-top">${ndBeeld(eerste,true)}<div><p class="nd-lbl">Als eerste openen</p><h2>${esc(eerste.naam)}${eerste.jaargang?` <span class="nd-jr">${eerste.jaargang}</span>`:''}</h2><p class="nd-sub">${esc(eerste.wijnhuis||'')}${eerste.wijnhuis?'<br>':''}${esc(plek)}</p></div></div>
+        <p class="nd-reden">${esc(reden)}</p><button class="btn-prim" onclick="openFlesSheet(event,'${eerste.id}')">Fles openen</button></section>`;
+    }
+    ND_TITELS.forEach((titel,i)=>{
+      const alle=nu.filter(w=>ndGroep(w,J)===i), rest=alle.filter(w=>w!==eerste);
+      if(!rest.length) return;
+      const kort=i===4&&!ndAlles&&rest.length>2;
+      const telling=alle.length>rest.length?rest.length+(rest.length===1?' andere wijn':' andere wijnen'):wn(rest.length);
+      html+=`<section><div class="nd-kop"><h2>${titel}</h2><span>${telling}</span></div><div class="nd-lijst">${(kort?rest.slice(0,2):rest).map((w,j)=>ndRij(w,J,j)).join('')}${kort?`<button class="nd-meer" onclick="ndAlles=true;renderNuDrinken()">Toon alle ${rest.length}</button>`:''}</div></section>`;
+    });
+  }
+  if(over.length) html+=`<section class="nd-over"><button class="nd-over-kop" aria-expanded="${ndOpen}" onclick="ndOpen=!ndOpen;renderNuDrinken()"><span><b>Over het hoogtepunt</b><small>${wn(over.length)}. Proef er eerst één.</small></span><svg width="16" height="9" viewBox="0 0 16 9" aria-hidden="true" style="transform:rotate(${ndOpen?180:0}deg)"><path d="M1 1l7 7 7-7" fill="none" stroke="#9C5524" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>${ndOpen?`<div class="nd-lijst">${over.map((w,i)=>ndRij(w,J,i)).join('')}</div>`:''}</section>`;
+  html+='<div class="mb32"></div>';
+  el.innerHTML=html;
 }
 
 /* ================================================================
