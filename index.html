@@ -611,6 +611,9 @@ svg [stroke="#C8A564"]{stroke:#9C5524}svg [fill="#C8A564"]{fill:#9C5524}svg [fil
 .det-dl dd .was{font-size:14px;color:var(--rook);font-weight:400}
 .aantal-bewaar{display:flex;margin-top:12px;flex-direction:column;align-items:center;gap:2px;padding:10px 0 4px}
 .aantal-bewaar .btn-prim{margin:0;width:100%}
+.aantal-rij{justify-content:space-between}
+.aantal-rij .cnt-ctrl{gap:4px}
+.aantal-rij #f-count{width:56px;flex:none;text-align:center;font-size:22px;font-weight:600}
 .wname{font-size:20px;line-height:24px}.wmeta{font-size:14px}
 .wright{flex-direction:row;align-items:center}
 .wcnt{min-width:38px;height:30px;padding:0 10px;border-radius:15px;background:var(--vat);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600}
@@ -1348,6 +1351,18 @@ input,textarea,select{font-size:max(16px,1em)}
       <input type="file" accept="image/*" capture="environment" onchange="onPhotoSelected(event)" id="photo-input">
       <button class="photo-del" id="photo-del-btn" onclick="clearPhoto(event)" style="display:none">✕</button>
     </div>
+    <div class="fsec alleen-kelder">
+      <div class="fgrp">
+        <div class="frow aantal-rij">
+          <span class="flbl">Aantal flessen</span>
+          <div class="cnt-ctrl">
+            <button type="button" class="cnt-btn" onclick="stapFlessen(-1)" aria-label="Eén fles minder">−</button>
+            <input class="finput getal" id="f-count" type="text" inputmode="numeric" data-soort="heel" maxlength="3" placeholder="1" autocomplete="off" aria-label="Aantal flessen">
+            <button type="button" class="cnt-btn" onclick="stapFlessen(1)" aria-label="Eén fles erbij">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
     <div class="fsec">
       <div class="fsec-l">Wijn</div>
       <div class="fgrp">
@@ -1398,12 +1413,8 @@ input,textarea,select{font-size:max(16px,1em)}
       </div>
     </div>
     <div class="fsec alleen-kelder">
-      <div class="fsec-l">Voorraad &amp; plek in de kelder</div>
+      <div class="fsec-l">Plek in de kelder</div>
       <div class="fgrp">
-        <div class="frow">
-          <span class="flbl">Flessen</span>
-          <input class="finput getal" id="f-count" type="text" inputmode="numeric" data-soort="heel" maxlength="3" placeholder="1" autocomplete="off">
-        </div>
         <div class="rekvak">
           <div class="frow">
             <span class="flbl">Rek</span>
@@ -2557,6 +2568,7 @@ function renderWijnDetail(w){
 
 // Plus en min kiezen eerst een nieuw aantal; pas "Bewaar" zet het in de kelder (één regel in de tijdlijn)
 let aantalConcept=null;
+function stapFlessen(d){ const i=document.getElementById('f-count'); i.value=Math.max(0,Math.min(999,(parseInt(i.value)||0)+d)); }
 function aantalOpen(){ const w=aantalConcept&&wijnen.find(x=>x.id===aantalConcept.id); return !!(w&&aantalConcept.aantal!==(w.aantal||0)); }
 function kiesAantal(id,d){
   const w=wijnen.find(x=>x.id===id); if(!w) return;
